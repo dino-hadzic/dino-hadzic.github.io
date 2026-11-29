@@ -547,7 +547,7 @@ def editorial_page(year, entry, meta, blocks, score, day_label):
     else:
         p.append('            <p>Tekst je prijevod službene japanske prezentacije rješenja, preoblikovan u članak. '
                  'Slajdovi su ugrađeni kao slike; natpis pod svakim slajdom je prijevod teksta na njemu. '
-                 'Dijelovi označeni kao <b>trenerska napomena</b> nisu u izvornoj prezentaciji — dodani su da popune '
+                 'Dijelovi označeni kao <b>dodatna napomena</b> nisu u izvornoj prezentaciji — dodani su da popune '
                  'korake koje slajdovi preskaču ili samo skiciraju.</p>')
     p.append('        </div>')
     p.append(body)
