@@ -32,28 +32,6 @@ PROBLEMS = [
         r'''<p>Promatraj kako se boje mijenjaju duž ciklusa u vremenu: boja $1$ počinje u $s$ i može putovati oko ciklusa, a iza nje po želji „gasimo” elemente natrag na $0$. Tako svaki element ciklusa doživi niz izmjena $0 \to 1 \to 0 \to 1 \dots$; broj takvih izmjena je ključan parametar.</p>''',
         r'''<p>U podstablu koje visi na čvoru ciklusa svaki čvor može preuzeti boju roditelja u trenutku kad mu odgovara. Ako podstablo želi iskoristiti $k$ „slojeva” izmjena (npr. neki potomci boje $1$, neki $0$, pa opet $1$ …), ciklus se na tom mjestu mora promijeniti barem $k$ puta. Definiraj DP po podstablima: najbolji rezultat uz najviše $k$ izmjena.</p>''',
     ],
-    'coach': [
-        ('Kamo boja uopće može putovati? Što je s elementima izvan komponente od $s$?',
-         r'''
-<p>Operacija $c_i \leftarrow c_{a_i}$ prenosi boju iz $a_i$ u $i$, dakle <em>suprotno</em> smjeru pokazivača. Graf pokazivača je funkcijski graf (svaki vrh ima točno jedan izlazni brid), pa je svaka komponenta ciklus sa stablima „nakačenima” na njega, s bridovima usmjerenima prema ciklusu. Jedinica kreće iz $s$ i može teći samo prema vrhovima koji pokazuju na već obojene vrhove: ako je $s$ u stablu, samo u njegovo podstablo; ako je $s$ na ciklusu, oko ciklusa i u sva stabla. Sve ostalo zauvijek ostaje $0$, pa te vrhove možemo zaboraviti.</p>
-'''),
-        ('Kako izgleda skup jedinica na ciklusu u svakom trenutku i koje su jedine promjene moguće?',
-         r'''
-<p>Na ciklusu jedan vrh mijenja boju samo ako se razlikuje od prethodnika. Ako jedinice čine jedan neprekinuti blok, jedini vrh s bojom $0$ i prethodnikom $1$ je vrh odmah ispred bloka (blok se produlji sprijeda), a jedini vrh s bojom $1$ i prethodnikom $0$ je zadnji vrh bloka (blok se skrati straga). Blok dakle ostaje neprekinut i „vrti se” u smjeru toka; svaki vrh ciklusa doživljava izmjene $0 \to 1 \to 0 \to \dots$ i svaka ga izmjena košta $p_v$. Kad blok nestane ili prekrije cijeli ciklus, više se ništa ne događa.</p>
-'''),
-        ('Što vidi podstablo koje visi na vrhu $v$ ciklusa, i zašto je broj izmjena boje jedini bitan parametar?',
-         r'''
-<p>Dijete $c$ vrha $v$ može u bilo kojem trenutku kopirati <em>trenutnu</em> boju od $v$, pa je niz boja djeteta podniz niza boja roditelja (počevši od $0$). Ako roditelj promijeni boju $k$ puta, dijete ju može promijeniti najviše $k$ puta (a bilo koji manji broj također), i to vrijedi rekurzivno prema dolje. Dakle je za podstablo bitno samo koliko izmjena „sloj iznad” nudi: definiramo $f_v[k]$ = najbolji doprinos podstabla vrha $v$ ako $v$ promijeni boju točno $k$ puta, i $g_v[K] = \max_{k \le K} f_v[k]$.</p>
-'''),
-        ('Zašto DP po stablu nije preskup ako svaki vrh nosi tablicu duljine do $n$?',
-         r'''
-<p>Podstablo visine $h$ ne može iskoristiti više od $h + 1$ izmjena vrha $v$: list mijenja boju najviše jednom korisno ($0 \to 1$), a vrh iznad njega treba najviše jednu izmjenu više od svoje djece (npr. $0 \to 1 \to 0$ da bi dijete pokupilo jedinicu, a on sam ostao $0$). Zato je tablica vrha duga $h_v + 2$, a zbroj $\sum_v (h_v + 2)$ ne prelazi $O(n^2)$ ni u najgorem (lančastom) slučaju; tablice djece oslobađamo čim ih roditelj obradi.</p>
-'''),
-        ('Kako u $O(n^2)$ pobrojati sva moguća stanja ciklusa?',
-         r'''
-<p>Stanje ciklusa određeno je s tri broja: koliko je puta prednji kraj bloka obišao ciklus ($q$), te gdje su stali prednji i stražnji kraj u posljednjem, nedovršenom obilasku ($r$ i $r'$). Vrhovi ciklusa tada se dijele na tri susjedna segmenta s brojevima izmjena $2q+2$, $2q+1$ i $2q$ (ili $2q+1$, $2q$, $2q-1$, ovisno o tome završava li $s$ bojom $0$ ili $1$). Za fiksan $q$ vrijednost svakog vrha za svaki od tri režima je poznata, pa maksimum po $(r, r')$ nalazimo prefiksnim zbrojevima u $O(L)$. Kako $q$ ne treba premašiti polovicu najveće korisne kapacitete, ukupno je $O(n \cdot n)$.</p>
-'''),
-    ],
     'tips': [
         r'''Graf u kojem svaki vrh ima točno jedan izlazni brid je <em>funkcijski graf</em>: uvijek ga rastavi na ciklus + stabla i posebno riješi stablo (DP od listova) i ciklus (enumeracija stanja). Prvo provjeri u kojem smjeru „teče” informacija — ovdje suprotno od pokazivača.''',
         r'''Kad neki proces može ponavljati izmjene $0 \to 1 \to 0 \to \dots$, uvedi broj izmjena kao dimenziju DP-a i ograniči ga strukturno (ovdje visinom podstabla) — to često pretvara naizgled beskonačan prostor u $O(n^2)$.''',
@@ -130,28 +108,6 @@ PROBLEMS = [
         r'''<p>Promatraj <em>blokove</em> — maksimalne segmente jednakih znakova duljine barem $2$. Usporedi gdje je blok nula nakon jedne sekunde: $\dots 0101\underline{000000}101 \dots \to \dots 1010\underline{000000}1010 \dots$ — cijeli se blok pomaknuo za jedno mjesto ulijevo. Blok jedinica se pomiče udesno. Sve između blokova je „pozadina” $0101\dots$ koja se samo pomiče.</p>''',
         r'''<p>Što se dogodi kad blok jedinica neposredno slijedi blok nula ($\dots 0\underline{1111}\underline{0000}1 \dots$)? Oba se svake sekunde skrate za $1$, dok kraći ne postane duljine $1$ i „nestane” u pozadini. Uvedi <em>masu</em> bloka (duljina $-1$): razlika ukupne mase jedinica i nula se čuva, pa bez smanjenja općenitosti (komplement + obrat) nestanu svi blokovi nula.</p>''',
         r'''<p>Blokovi ne mogu mijenjati redoslijed, pa se sudari odvijaju kao uparivanje zagrada: blok nula udara u najbliži živi blok jedinica lijevo od sebe. Odaberi početak kruga nakon kojeg svaki prefiks ima masu jedinica $\ge$ masi nula i simuliraj stogom — trenutak svakog dodira računa se iz početnih položaja i dosad izgubljenih masa. Kad nestane posljednji blok nula, niz se samo rotira: odgovor je taj trenutak plus najmanji ciklički period niza u njemu.</p>''',
-    ],
-    'coach': [
-        ('Što se u jednoj sekundi dogodi s maksimalnim segmentom nula duljine barem $2$, a što sa segmentom jedinica? Zašto je ostatak niza „dosadan”?',
-         r'''
-<p>Neka je $0^L$, $L \ge 2$, maksimalan segment nula: neposredno lijevo od njega je $1$, neposredno desno također $1$. Na desnom kraju imamo par $01$ koji se zamjenjuje, pa segment gubi krajnju desnu nulu. Lijevo od segmenta stoji jedinica; ako je ispred nje $0$, par $01$ se zamijeni i ta nula dolazi tik do segmenta — segment dobiva novu nulu slijeva. Dakle blok nula putuje ulijevo brzinom $1$ zadržavajući duljinu (dokle god je ispred njegove lijeve jedinice nula, tj. dok ta jedinica nije dio bloka jedinica). Zrcalno, blok jedinica $1^L$ putuje udesno: uvijek gubi krajnju lijevu jedinicu (ispred nje je $0$), a dobiva jednu zdesna kad iza njega slijedi $01$. Segmenti duljine $1$ čine izmjeničnu pozadinu $\dots 0101 \dots$ u kojoj se svaki par $01$ zamijeni u $10$, što je samo pomak. Blok ne može nastati „ni iz čega”: dva jednaka znaka postanu susjedna jedino ako je jedan od njih već bio u bloku, pa je svaki blok u trenutku $t$ potomak nekog početnog bloka.</p>
-'''),
-        ('Što se događa kad blok jedinica neposredno slijedi blok nula, $\\dots 1111\\,0000 \\dots$? Koja se veličina pritom čuva i zašto smijemo pretpostaviti da nestanu baš blokovi nula?',
-         r'''
-<p>Na spoju stoji par $10$, koji se ne mijenja: blok jedinica ne može dobiti novu jedinicu zdesna, a blok nula ne može dobiti nulu slijeva. Njihovi „slobodni” krajevi ipak se i dalje miču (lijevi kraj bloka jedinica udesno, desni kraj bloka nula ulijevo), pa se oba bloka svake sekunde skrate za $1$. Blok duljine $2$ tako postaje jedan znak — dio pozadine — i kažemo da je nestao. Definirajmo <em>masu</em> bloka kao duljinu umanjenu za $1$: slobodno gibanje masu ne mijenja, a sudar oduzima po $1$ objema stranama, pa je $M_1 - M_0$ (ukupna masa blokova jedinica minus nula) invarijanta. Proces sudara traje dok postoje i jedni i drugi, dakle ako je $M_1 \ge M_0$, nestanu svi blokovi nula. U suprotnom niz komplementiramo i obrnemo: komplement pretvara pravilo $01 \to 10$ u $10 \to 01$, obrat vraća smjer, pa kompozicija komutira s jednim korakom procesa i ne mijenja broj različitih nizova, a zamjenjuje uloge nula i jedinica.</p>
-'''),
-        ('Koji blok jedinica „pojede” zadani blok nula, i kako to odrediti jednim prolazom po krugu?',
-         r'''
-<p>Blokovi su maksimalni segmenti, pa ne mogu jedan drugoga preskočiti: njihov ciklički poredak je očuvan. Blok nula putuje ulijevo, a blok jedinica udesno; blok nula se stoga uvijek sudari s najbližim <em>živim</em> blokom jedinica lijevo od sebe (svi blokovi između njih moraju već biti nestali da bi se dodirnuli). To je točno pravilo uparivanja zagrada: blok jedinica je otvorena zagrada s masom, blok nula zatvorena. Da bi se na krugu sve uparilo unutar jednog prolaza, krenimo od bloka iza kojeg prefiksni zbroj $\sum(\pm \text{masa})$ postiže minimum — tada svaki prefiks ima masu jedinica $\ge$ masi nula (jer je $M_1 \ge M_0$), pa pri obradi bloka nula stog živih blokova jedinica uvijek ima dovoljno mase da ga proguta: skidamo s vrha stoga dok se masa bloka nula ne potroši.</p>
-'''),
-        ('Kako iz početnih položaja izračunati trenutak dodira para (blok jedinica $P$, blok nula $Q$) bez simulacije sekundu po sekundu?',
-         r'''
-<p>Lijevi kraj bloka jedinica $P$ pomiče se udesno <em>svake</em> sekunde: $x_P(t) = x_P(0) + t$. Desni kraj $e_P$ pomiče se udesno u svakoj sekundi osim onih u kojima je $P$ u sudaru, a takvih je sekundi točno onoliko koliko je mase $P$ dosad izgubio: $e_P(t) = e_P(0) + t - \ell_P$. Zrcalno, lijevi kraj bloka nula $Q$ je $f_Q(t) = f_Q(0) - t + \ell_Q$. Blokovi se dodiruju kad je $f_Q - e_P = 1$, pa je trenutak dodira $T = \bigl(f_Q(0) - e_P(0) - 1 + \ell_P + \ell_Q\bigr)/2$, gdje su $\ell_P, \ell_Q$ mase izgubljene u ranijim sudarima (svi su ranije završili, jer su se odvijali s blokovima koji su stajali između $P$ i $Q$). Sudar traje $\min(a, b)$ sekundi (preostale mase); ako je $b \le a$, $Q$ nestaje u trenutku $T + b$, inače $P$ nestaje, a $Q$ nastavlja s masom $b - a$ prema sljedećem bloku na stogu. Trenutak stabilizacije $t^*$ je najveći trenutak nestanka nekog bloka nula.</p>
-'''),
-        ('Zašto je odgovor točno $t^* + $ (najmanji ciklički period niza u trenutku $t^*$)?',
-         r'''
-<p>Nakon $t^*$ niz čine blokovi jedinica i izmjenične praznine $010\dots10$ između njih; jedan korak pomiče sve za jedno mjesto udesno (lijevi kraj svakog bloka napreduje, desni kraj napreduje jer iza bloka slijedi $01$, a u pozadini se svaki par $01$ zamijeni). Stanja od $t^*$ nadalje su dakle rotacije istog niza i ima ih točno onoliko koliki je najmanji ciklički period $p$ tog niza (prefiksna funkcija). Sva ranija stanja sadrže barem jedan blok nula, a nijedna rotacija završnog niza ga ne sadrži, pa rep i ciklus nemaju zajedničkih stanja; stanja repa su međusobno različita jer bi ponavljanje značilo da se deterministički proces zauvijek vrti među nizovima s blokom nula. Ukupno: $t^* + p$.</p>
-'''),
     ],
     'tips': [
         r'''Kad pravilo lokalno zamjenjuje susjedne znakove, promotri maksimalne segmente (blokove): često se translatiraju konstantnom brzinom, a sva „prava” dinamika su sudari blokova suprotnog tipa. Prije toga iskoristi simetrije (komplement, obrat, rotacija) — ali provjeri da doista komutiraju s jednim korakom procesa.''',
@@ -296,24 +252,6 @@ PROBLEMS = [
         r'''<p>Najmanji $y$ znači: što manje znamenki, a zatim leksikografski najmanje od najviše znamenke. Za svako stanje (pozicija, broj dosad ostvarenih prijenosa, dolazi li prijenos) pamti najmanju vrijednost sufiksa $y$ koja ga ostvaruje.</p>''',
         r'''<p>Pazi na rubne slučajeve: $y$ mora biti pozitivan (poseban slučaj $k = 0$ kad $x$ završava nizom devetki), a odgovor može premašiti $10^{18}$ — npr. $x = 10^{17}$, $k = 18$. Ukloni završne nule iz $x$ ili koristi 128-bitne cijele brojeve.</p>''',
     ],
-    'coach': [
-        ('O čemu ovisi hoće li na poziciji $i$ nastati prijenos, i što se od odluke na toj poziciji „vidi” dalje?',
-         r'''
-<p>Prijenos na poziciji $i$ nastaje točno kad je $x_i + y_i + c_i \ge 10$, gdje je $c_i \in \{0, 1\}$ prijenos s niže pozicije. Jedino što viša pozicija vidi jest bit $c_{i+1}$. Ukupan broj prijenosa je zbroj po pozicijama. To je točno oblik u kojem se koristi <em>DP po znamenkama</em>: stanje je (pozicija, broj dosad nastalih prijenosa, ulazni prijenos).</p>
-'''),
-        ('Kako u DP-u osigurati da je $y$ najmanji, a ne samo da postoji?',
-         r'''
-<p>Obrađujemo pozicije od najniže prema najvišoj i za svako stanje pamtimo najmanji broj sastavljen od dosad odabranih znamenaka. Dva izbora koja vode u isto stanje imaju identičnu budućnost (iste dopuštene nastavke na višim pozicijama), a viša pozicija dodaje isti iznos objema granama, pa je manji djelomični broj uvijek bolji. Na pojedinoj poziciji dovoljno je isprobati dvije znamenke: najmanju koja ne stvara prijenos ($0$) i najmanju koja ga stvara ($10 - x_i - c_i$).</p>
-'''),
-        ('Zašto rješenje može imati više znamenaka od $x$, i koliko najviše?',
-         r'''
-<p>Iznad najviše znamenke od $x$ sve su znamenke $x$ nule. Ondje prijenos nastaje samo ako je $y_i = 9$ i dolazi prijenos odozdo — ali svaki takav korak <em>jest</em> jedan prijenos, kojih je najviše $k \le 18$. Dakle znamenke od $y$ sežu najviše do pozicije $17 + 17 = 34$, tj. $y$ ima do $35$ znamenaka i odgovor je reda $10^{35}$ (npr. $x = 10^{17}$, $k = 18$ daje $y = 10^{35} - 10^{17}$: $18$ devetki iza kojih slijedi $17$ nula). 64 bita nije dovoljno: koristi <code>__int128</code> ili ukloni završne nule od $x$.</p>
-'''),
-        ('Kako riješiti uvjet $y > 0$ bez posebnog slučaja izvan DP-a?',
-         r'''
-<p>Dodaj u stanje bit „je li $y$ već pozitivan”. Na poziciji na kojoj prijenos ne želimo, uz znamenku $0$ isprobaj i znamenku $1$ (ako ne izaziva prijenos, tj. $x_i + c_i \le 8$); ona postavlja bit. Znamenka koja stvara prijenos uvijek je $\ge 1$, pa također postavlja bit. Na kraju uzmi najbolje stanje s točno $k$ prijenosa i postavljenim bitom — time je i slučaj $k = 0$ pokriven automatski.</p>
-'''),
-    ],
     'tips': [
         r'''Zadaci o pisanom zbrajanju, prijenosima i zbroju znamenaka gotovo su uvijek DP po znamenkama sa stanjem (pozicija, prijenos, brojač); minimizaciju broja postiži obradom od najniže znamenke uz pamćenje najmanje djelomične vrijednosti po stanju.''',
         r'''Prije kodiranja procijeni najveći mogući odgovor na ekstremnom ulazu (ovdje $x = 10^{17}$, $k = 18$) — to otkriva potrebu za 128-bitnim brojevima prije nego što padne test.''',
@@ -381,28 +319,6 @@ PROBLEMS = [
         r'''<p>Izravan problem (dan $s$, traži se $p$) rješava se <em>Lyndonovom faktorizacijom</em> i Duvalovim algoritmom u linearnom vremenu. Razmisli što Duvalov algoritam radi s vrijednostima $p_j$: kada je $p_j$ jednak nekom ranijem $p$, a kada „skoči”?</p>''',
         r'''<p>Niz $p$ zapravo opisuje Lyndonovu faktorizaciju svakog prefiksa: $p_j = p_{j-1}$ znači da se trenutni Lyndonov faktor nastavlja, a $p_j = j$ znači da počinje novi faktor. Iz toga se dobivaju relacije oblika „$s[a] = s[b]$” i „$s[a] < s[b]$” među znakovima.</p>''',
         r'''<p>Unutar jednog Lyndonovog faktora sve relacije idu „prema naprijed” (uspoređuju se pozicije s početkom faktora), pa se faktor može puniti greedy slijeva nadesno. Između faktora vrijedi da je svaki faktor $\ge$ sljedećeg — obradi ih zdesna nalijevo.</p>''',
-    ],
-    'coach': [
-        ('Kako bismo riješili izravan problem — za dani niz naći početak najmanjeg sufiksa svakog prefiksa? Što nam to govori o inverznom?',
-         r'''
-<p>Najmanji sufiks niza je posljednji faktor njegove Lyndonove faktorizacije $s = w_1 w_2 \cdots w_k$ ($w_1 \ge w_2 \ge \dots \ge w_k$, svaki $w_i$ Lyndonova riječ). Duvalov algoritam faktorizaciju računa slijeva nadesno održavajući „pre-Lyndonov” segment $u^t u'$ i uspoređujući svaki novi znak sa znakom jedan period ranije. Ako nam je dan $p$, možemo taj algoritam „odvrtjeti unatrag”: svaki $p_m$ govori koja se od tri grane usporedbe dogodila, a to je relacija među dva znaka.</p>
-'''),
-        ('Gdje su granice Lyndonovih faktora cijelog niza?',
-         r'''
-<p>$p_n$ je početak posljednjeg faktora $w_k$. Prefiks $s[1..p_n - 1]$ ima faktorizaciju $w_1 \cdots w_{k-1}$, pa je $p_{p_n - 1}$ početak $w_{k-1}$, i tako dalje. Granice su dakle jednoznačno određene: $e = n$, $b = p_e$, $e \leftarrow b - 1$, … To ujedno nameće $p_e = b$ za svaki kraj faktora i $p_b = b$ za svaki početak (jednoslovna riječ je Lyndonova).</p>
-'''),
-        ('Što unutar faktora $[b, e]$ znači $p_m = b$, a što $p_m = p_{m-P} + P$?',
-         r'''
-<p>Prefiks $s[b..m]$ Lyndonove riječi $w$ ima oblik $u^t u'$ s periodom $P = |u|$. Ako je $s[m] > s[m - P]$, cijeli $s[b..m]$ postaje Lyndonova riječ i najmanji sufiks prefiksa $s[1..m]$ počinje na $b$ (jer je $s[b..m] \le w \le w_{k'}$ za prethodne faktore); novi period je $m - b + 1$. Ako je $s[m] = s[m - P]$, struktura $u^t u'$ se nastavlja i najmanji sufiks je najmanji sufiks od $u'$, koji se zbog periodičnosti nalazi točno $P$ mjesta iza onoga za prefiks $s[1..m-P]$: $p_m = p_{m-P} + P$. Slučaj $s[m] < s[m-P]$ zatvorio bi faktor prije $e$, pa je nemoguć. Svaki drugi $p_m$ (npr. $p_m < b$) je proturječje i odgovor je $-1$.</p>
-'''),
-        ('Zašto greedy slijeva nadesno unutar faktora daje najmanju riječ, i zašto faktore obrađujemo zdesna nalijevo?',
-         r'''
-<p>Sve relacije unutar faktora glase „$s[m] = s[r]$” ili „$s[m] > s[r]$” s $r < m$, pa su pri obradi pozicije $m$ sve referirane vrijednosti već poznate i najmanji dopušteni znak je $s[r]$ odnosno $s[r] + 1$; svaki veći izbor daje leksikografski veću riječ bez koristi. Između faktora vrijedi $w_j \ge w_{j+1}$. Funkcija „najmanja riječ koja poštuje relacije i $\ge v$” je monotona u $v$, pa minimizacija $w_k$, zatim $w_{k-1} \ge w_k$, … daje svaki faktor pojedinačno najmanji mogući — a to je istodobno i leksikografski najmanji cijeli niz.</p>
-'''),
-        ('Kako u linearnom vremenu naći najmanju riječ koja poštuje relacije i nije manja od zadane $v$?',
-         r'''
-<p>Prati $v$ znak po znak dok je to moguće (na „slobodnim” pozicijama s relacijom „$>$” stavi točno $v_m$ ako je dopušteno, na „kopirajućim” provjeri jednakost). Ako u nekom trenutku najmanji dopušteni znak premaši $v_m$ ili je $v$ pravi prefiks od $w$, ostatak popuni najmanjim znakovima — riječ je već veća. Ako kopirajuća pozicija prisilno daje znak manji od $v_m$ ili je $w$ pravi prefiks od $v$, vrati se na <em>posljednju slobodnu</em> poziciju na kojoj smo se poklopili s $v$, povećaj ondje znak za $1$ i ostatak popuni najmanjim znakovima. Početak faktora je uvijek slobodan, pa takva pozicija postoji.</p>
-'''),
     ],
     'tips': [
         r'''„Najmanji sufiks svakog prefiksa”, „najmanja ciklička rotacija” i „Lyndonova faktorizacija” su isti krug ideja: najmanji sufiks je posljednji Lyndonov faktor, a Duvalov algoritam sve to računa u $O(n)$. Kad vidiš inverzni zadatak, odvrti algoritam unatrag i pretvori svaki korak u relaciju među znakovima.''',
@@ -482,24 +398,6 @@ PROBLEMS = [
         r'''<p>Pokaži zamjenom redoslijeda da je optimalno: najprije se iz $s$ teleportirati $i$ puta „u kartu” (smanjivanje), zatim hodati, pa se $j$ puta teleportirati „iz karte” (uvećavanje) do $t$. Hodanje u sredini jednako je hodanju $f^{-i}(s) \to f^{-j}(t)$.</p>''',
         r'''<p>Sličnost ravnine najlakše je zapisati kompleksnim brojevima: $f(z) = Az + b$ (uz očuvanu orijentaciju) ili $f(z) = A\bar z + b$ (zrcalna). Iz para odgovarajućih vrhova odredi $A$ i $b$.</p>''',
     ],
-    'coach': [
-        ('Što teleport radi s udaljenostima, a ne samo s točkama?',
-         r'''
-<p>Sličnost $f$ množi sve udaljenosti s $r \ge 1$, a $f^{-1}$ ih dijeli s $r$. Ako Mio stoji u $x$ i želi u $y$, nakon što <em>obje</em> točke preslikamo s $f^{-1}$ hodanje između njih traje $r$ puta kraće. Dakle teleport „u kartu” prije hodanja štedi vrijeme hodanja, ali košta $k$; teleport „iz karte” nakon hodanja samo vraća u prave koordinate cilja. Pitanje je koliko puta isplati skupljati.</p>
-'''),
-        ('Zašto ne bismo hodali između teleporta ili miješali smjerove teleporta?',
-         r'''
-<p>Argument zamjene: „hod pa $f^{-1}$” zamijeni s „$f^{-1}$ pa hod” — novi hod ide od $f^{-1}(x)$ do $f^{-1}(y)$, obje točke su na karti (konveksnoj), a duljina mu je $|x - y| / r \le |x - y|$. Simetrično, „$f$ pa hod” zamijeni s „hod pa $f$” — hod od $x$ do $f^{-1}(y)$ ostaje na karti i kraći je $r$ puta. Ponavljanjem sve hodanje skupimo u jedan blok; teleporti prije bloka bez hodanja među njima ne smiju sadržavati par $f^{-1}f$ ili $ff^{-1}$ (identitet uz cijenu $2k$), a zadnji je $f^{-1}$, pa su svi $f^{-1}$; simetrično su svi nakon bloka $f$. Optimalan put je oblika $s \xrightarrow{(f^{-1})^i} \cdot \xrightarrow{\text{hod}} \cdot \xrightarrow{f^j} t$.</p>
-'''),
-        ('Kako iz oblika puta dobiti formulu i koliko kandidata treba provjeriti?',
-         r'''
-<p>Hod u sredini vodi od $s_i = f^{-i}(s)$ do točke koja nakon $j$ teleporta $f$ završi u $t$, dakle do $t_j = f^{-j}(t)$. Ukupno vrijeme je $(i + j)k + |s_i - t_j|$ uz $i + j \le n$, $i, j \ge 0$. Slučaj $i = j = 0$ je čisto hodanje. Kandidata je $O(n^2) \le 5151$, pa ih sve isprobamo; točke $s_i$, $t_j$ dobivamo uzastopnim primjenama $f^{-1}$.</p>
-'''),
-        ('Kako iz četiriju parova vrhova dobiti $f$, uključujući zrcalnu kartu?',
-         r'''
-<p>Svaka sličnost ravnine je $f(z) = Az + b$ (čuva orijentaciju) ili $f(z) = A\bar z + b$ (zrcalna), $A, b \in \mathbb{C}$. Orijentaciju očitamo iz predznaka vektorskog produkta $(P_2 - P_1) \times (P_3 - P_1)$ i istoga za kartu: različiti predznaci znače zrcaljenje. Zatim $A = (P_2 - P_1) / (M_2 - M_1)$ (u zrcalnom slučaju s $\overline{M_2 - M_1}$) i $b = P_1 - A M_1$ (odnosno $P_1 - A \overline{M_1}$). Inverz je $f^{-1}(w) = (w - b)/A$, u zrcalnom slučaju konjugiran.</p>
-'''),
-    ],
     'tips': [
         r'''Kad operacija množi sve udaljenosti konstantom (skaliranje, sličnost), promatraj njen učinak na <em>cijeli preostali put</em>, a ne na trenutnu točku: „skupi prije hodanja, raširi poslije” je tipičan oblik optimuma, a dokazuje se zamjenom susjednih koraka.''',
         r'''Sličnosti ravnine zapisuj kompleksnim brojevima: kompozicija, inverz i zrcaljenje svode se na množenje, dijeljenje i konjugiranje; <code>std::complex&lt;long double&gt;</code> ima sve potrebno.''',
@@ -572,28 +470,6 @@ PROBLEMS = [
         r'''<p>Označi $f(l, r)$ = odgovor na upit. Izrazi $[p_l > p_r]$ preko $f$ na četiri intervala (princip uključivanja–isključivanja po inverzijama koje uključuju obje krajnje točke).</p>''',
         r'''<p>Usporedba dvaju elemenata košta do četiri upita; obično sortiranje ($n \log n$ usporedbi) time premašuje limit. Koristi <em>sortiranje umetanjem s binarnim pretraživanjem</em>: kad umećeš $p_i$, prefiks $p_1..p_{i-1}$ već je poznat, pa neke vrijednosti $f$ možeš izračunati sam.</p>''',
         r'''<p>Pri usporedbi $p_j$ s $p_i$ (za $j < i$) vrijednosti $f(j, i-1)$ i $f(j+1, i-1)$ računaš iz poznatog prefiksa, a $f(j, i)$ i $f(j+1, i)$ pitaš — dva upita po usporedbi, ukupno $\approx 2 n \log_2 n \le 4 \cdot 10^4$.</p>''',
-    ],
-    'coach': [
-        ('Što od parnosti inverzija na intervalima uopće možemo saznati o pojedinim elementima?',
-         r'''
-<p>Broj inverzija na $[l, r]$ je (inverzije unutar $[l+1, r]$) + (unutar $[l, r-1]$) − (unutar $[l+1, r-1]$, brojane dvaput) + $[p_l > p_r]$. Ta formula uključivanja–isključivanja vrijedi za brojeve, pa i modulo $2$: $[p_l > p_r] \equiv f(l,r) + f(l+1,r) + f(l,r-1) + f(l+1,r-1) \pmod 2$. Parnosti dakle omogućuju <em>usporedbu bilo kojih dvaju elemenata</em> — imamo komparator, a ne samo globalnu statistiku.</p>
-'''),
-        ('Koliko usporedbi smijemo potrošiti i zašto naivno sortiranje ne prolazi?',
-         r'''
-<p>Limit je $4 \cdot 10^4$ upita, a usporedba košta četiri upita, dakle najviše $10^4$ usporedbi. Svako sortiranje usporedbama treba $\log_2(n!) \approx n \log_2 n - 1.44n \approx 19\,000$ usporedbi za $n = 2000$. Nema izlaza osim da usporedba postane jeftinija: treba iskoristiti da neke od četiriju vrijednosti $f$ već znamo.</p>
-'''),
-        ('Koje vrijednosti $f$ možemo izračunati sami ako poznajemo relativni poredak nekog dijela permutacije?',
-         r'''
-<p>Parnost inverzija na $[l, r]$ ovisi samo o relativnom poretku elemenata $p_l, \dots, p_r$. Ako obrađujemo elemente redom i već znamo poredak prefiksa $p_1, \dots, p_{i-1}$, sve vrijednosti $f(l, r)$ s $r \le i - 1$ možemo izračunati offline. Pri usporedbi $p_j$ s $p_i$ su nam nepoznati samo $f(j, i)$ i $f(j+1, i)$ — dva upita umjesto četiri. To prirodno vodi na <em>sortiranje umetanjem</em>: novi element binarnim pretraživanjem umećemo u poznati poredak prefiksa.</p>
-'''),
-        ('Zašto binarno umetanje staje u limit, a običan merge sort ne bi?',
-         r'''
-<p>Umetanje $i$-tog elementa binarnim pretraživanjem treba $\lceil \log_2 i \rceil$ usporedbi, ukupno $\sum_{i=1}^{2000} \lceil \log_2 i \rceil = 19\,953$, dakle najviše $39\,906$ upita — ispod $40\,000$ za svaki ulaz. Kod merge sorta uspoređujemo elemente iz raznih dijelova niza, pa za njih nije poznat poredak <em>svih</em> elemenata između, i jeftini komparator ne radi. Trik je da uspoređujemo samo novi element $p_i$ s elementima prefiksa čiji poredak već znamo.</p>
-'''),
-        ('Kako brzo dobiti $f(j, i-1)$ za sve $j$, a da ukupno vrijeme ostane maleno?',
-         r'''
-<p>Za fiksan desni kraj $i - 1$ idemo $l = i-1, i-2, \dots, 1$ i održavamo parnost $\pi_l$ inverzija na $[l, i-1]$: $\pi_l = \pi_{l+1} \oplus (\text{broj elemenata } p_m < p_l,\ m \in (l, i-1]) \bmod 2$. Broj manjih elemenata dobivamo Fenwickovim stablom nad rangovima u prefiksu, $O(\log n)$ po koraku, dakle $O(n \log n)$ po umetanju i $O(n^2 \log n) \approx 4 \cdot 10^7$ ukupno. Čak i $O(n^2)$ po umetanju ($8 \cdot 10^9$) bi bilo previše, ali $O(n)$ po umetanju s BIT-om je sasvim udobno.</p>
-'''),
     ],
     'tips': [
         r'''Kad upit vraća zbroj/parnost po intervalu, princip uključivanja–isključivanja s četiri intervala $[l,r],[l+1,r],[l,r-1],[l+1,r-1]$ izolira doprinos para krajnjih točaka — to je opći trik za „2D” statistike na intervalima.''',
@@ -669,28 +545,6 @@ PROBLEMS = [
         r'''<p>Podijeli po tipu trojke: tri okomita pravca, tri vodoravna, dva okomita + jedan vodoravni, jedan okomiti + dva vodoravna. Slučajevi su simetrični (zamjena osi), pa treba riješiti samo dva.</p>''',
         r'''<p>Tri paralelna pravca: to je jednodimenzionalan problem na projekcijama (intervalima). Enumeriraj položaj srednjeg pravca; lijevi pravac mora pokriti sve intervale lijevo od srednjeg koje on ne dodiruje, a desni sve takve desno — svaki od ta dva uvjeta određuje interval dopuštenih položaja (presjek intervala).</p>''',
         r'''<p>Jedan vodoravni + dva okomita: sweep line po vodoravnom pravcu; pravokutnici koje on dodiruje nestaju, a za preostale intervale $[l_i, r_i]$ trebaš broj parova $(L, R)$ koji ih sve pokrivaju. Za fiksirano $L$ gornja granica za $R$ je sufiksni minimum $\min\{r_i : l_i > L\}$, koji se mijenja pri dodavanju/brisanju — zbroj takvih sufiksnih minimuma održava segmentno stablo tehnikom „rekonstrukcije zgrada” (楼房重建), $O(\log^2 n)$ po promjeni.</p>''',
-    ],
-    'coach': [
-        ('Kako razbiti trojku pravaca na slučajeve koje možemo brojati odvojeno, bez preklapanja?',
-         r'''
-<p>Svaki pravac je okomit ($x = a$) ili vodoravan ($y = a$), pa trojka po broju okomitih pripada točno jednoj od četiri klase: $3+0$, $0+3$, $2+1$, $1+2$. Klase su disjunktne, zbrajaju se, a zamjenom koordinata $x \leftrightarrow y$ klasa $0+3$ postaje $3+0$, a $1+2$ postaje $2+1$. Treba dakle riješiti samo dva potproblema: „tri paralelna pravca” i „dva paralelna + jedan okomit”.</p>
-'''),
-        ('Tri okomita pravca dodiruju pravokutnik čim dodiruju njegovu projekciju na os $x$ — kako brojati trojke točaka koje pogađaju sve intervale?',
-         r'''
-<p>Fiksiraj srednju točku $b$. Interval koji ne sadrži $b$ leži ili cijeli lijevo ($r_i < b$) ili cijeli desno ($l_i > b$). Sve lijeve mora pogoditi točka $a < b$, dakle $a$ leži u presjeku lijevih intervala (ili u $[1, b-1]$ ako lijevih nema); simetrično za $c$. Broj trojki s danim $b$ je umnožak duljina tih dvaju dopuštenih raspona. Skupovi „lijevi” i „desni” mijenjaju se samo u $2n$ točaka ($b = r_i + 1$ i $b = l_i$); između njih je svaki faktor afina funkcija od $b$ (konstanta ili $b - 1$ odnosno $10^9 - b$), pa se zbroj po $b$ računa zatvorenim formulama za $\sum b$ i $\sum b^2$.</p>
-'''),
-        ('Dva okomita pravca $L < R$ i jedan vodoravni $h$: koji je parametar prirodno „pomicati”?',
-         r'''
-<p>Vodoravni pravac $h$: pravokutnici koje dodiruje ($y_{i,1} \le h \le y_{i,2}$) su riješeni, a preostale mora pokriti par $(L, R)$ preko projekcija $[l_i, r_i]$ na os $x$. Dok $h$ prolazi $[1, 10^9]$, skup preostalih intervala mijenja se samo u $2n$ događaja (pravokutnik „nestaje” na $y_{i,1}$ i „vraća se” na $y_{i,2} + 1$). Odgovor ovog slučaja je $\sum_h \text{pairs}(h)$, pa trebamo strukturu koja nakon svakog umetanja/brisanja intervala brzo daje broj valjanih parova $(L, R)$.</p>
-'''),
-        ('Za fiksan skup intervala, kako izgleda skup parova $(L, R)$ koji ih sve pokrivaju?',
-         r'''
-<p>Neka je $M = \max l_i$ i $m = \min r_i$. Nužno je $L \le m$ (inače interval s najmanjim $r$ ne sadrži ništa). Ako je $L \ge M$, $L$ je u svim intervalima i svaki $R > L$ prolazi: $10^9 - L$ parova. Ako je $L < M$, intervali s $l_i > L$ ne sadrže $L$, pa $R$ mora biti u njihovu presjeku: $M \le R \le g(L) := \min\{r_i : l_i > L\}$, tj. $\max(0, g(L) - M + 1)$ parova. Funkcija $g$ je stepenasta: sortiramo intervale po $l$, a za $L$ u „komadu” između dvaju uzastopnih $l$-ova $g$ je sufiksni minimum $r$-ova od sljedeće pozicije. Traženi zbroj je $\sum_j \text{len}_j \cdot (\text{sufmin}_j - M + 1)$ po komadima s $\text{sufmin}_j \ge M$ (sufiksni minimumi su monotoni, pa je to sufiks komada), obrezano na $L \le m$.</p>
-'''),
-        ('Koja struktura podataka održava $\\sum_j \\text{len}_j \\cdot \\min(w_j, w_{j+1}, \\dots)$ uz promjene pojedinih $w_j$?',
-         r'''
-<p>Segmentno stablo tehnikom „rekonstrukcije zgrada”: čvor pamti $\min$ svojih $w$ i zbroj $\text{len}_j \cdot (\text{sufiksni minimum unutar čvora})$. Pri spajanju desni dio ostaje netaknut, a lijevi treba preračunati uz ograničenje $\text{bound} = \min$ desnog djeteta: funkcija $\text{calc}(\text{čvor}, \text{bound})$ silazi samo u jedno dijete (ako je minimum desnog djeteta $\le$ bound lijevi dio već pamtimo, inače je desni dio cijeli jednak $\text{bound} \cdot \sum \text{len}$), pa košta $O(\log n)$, a ažuriranje $O(\log^2 n)$. Upit za raspon komada obilazimo zdesna nalijevo prenoseći bound. Brisanje intervala je postavljanje $w_j = \infty$ (komadi ostaju definirani $l$-ovima svih intervala). Ukupno $O(n \log^2 n)$ po testu.</p>
-'''),
     ],
     'tips': [
         r'''Kad brojiš kombinacije objekata dvaju tipova (okomiti/vodoravni), podijeli po broju objekata svakog tipa i iskoristi simetriju zamjene osi — rješavaš pola slučajeva, a disjunktnost jamči ispravan zbroj.''',
@@ -777,24 +631,6 @@ PROBLEMS = [
         r'''<p>Ploča ima samo $121$ polje; za svaku figuru koja se pomiče skup dostižnih polja u jednom potezu je malen. Kako bi izgledao BFS po položajima figure $a$?</p>''',
         r'''<p>Najveći dio posla je geometrija ploče: prikaži šesterokutnu mrežu u koordinatama u kojima su tri osi jednostavni pomaci (npr. „aksijalne” koordinate $(q, r)$ s smjerovima $(1,0)$, $(0,1)$, $(1,-1)$) i unaprijed izgradi skup valjanih polja.</p>''',
     ],
-    'coach': [
-        ('Što točno razlikuje dva poteza — i zašto je to dobra vijest?',
-         r'''
-<p>Potez je određen skupom zauzetih polja nakon njega: $S \setminus \{a\} \cup \{X\}$, gdje je $a$ početno polje pomaknute figure i $X$ njeno završno polje ($X \notin S$). Dva takva skupa jednaka su samo ako je $a = a'$ i $X = X'$ — vađenje različitih figura ostavlja različite rupe. Dakle potezi su u bijekciji s parovima (figura, završno polje $\ne$ početno), a redoslijed skokova unutar poteza ne igra ulogu. Umjesto brojanja nizova skokova brojimo <em>dostižna polja</em>.</p>
-'''),
-        ('Kako brojati dostižna polja jedne figure ako se tijekom poteza mijenja samo njezin položaj?',
-         r'''
-<p>Sve ostale figure su nepomične, a početno polje pomaknute figure je prazno od prvog koraka. Graf stanja je stoga graf na poljima ploče (najviše $121$ vrh) čiji su bridovi dopušteni skokovi uz fiksni skup „stožera”. BFS ili DFS iz početnog polja obiđe sve dostižne vrhove; rezultat za tu figuru je broj obiđenih polja bez početnog. Zabrana povratka na početno polje samo znači da ga ne smijemo dodati kao cilj — preskakivanje preko njega (prazno je) ostaje dopušteno.</p>
-'''),
-        ('Kako u kodu predstaviti šesterokutnu ploču da provjera „na istoj osi” i „simetrično polje” bude trivijalna?',
-         r'''
-<p>Redak $r$ ima $c_r$ polja; koordinatu $x$ zadamo u „pola koraka”: polja retka duljine $c$ imaju $x = -(c-1), -(c-3), \dots, c-1$. Tada su tri osi ploče vektori $(0, \pm 2)$, $(\pm 1, \pm 1)$, a polje je na ploči točno kad je $|x| \le c_r - 1$ i $x \equiv c_r - 1 \pmod 2$. Skok u smjeru $d$: idi korak po korak dok ne naiđeš na prvu figuru (stožer na udaljenosti $k$), zatim provjeri da je sljedećih $k$ polja na ploči i prazno; posljednje je cilj. Alternativa su kubne koordinate $(x, y, z)$, $x + y + z = 0$, gdje je ploča unija dvaju velikih trokuta — korisno za neovisnu provjeru.</p>
-'''),
-        ('Je li „idi ravno dok ne naiđeš na figuru” ispravno, ili pravac može napustiti ploču i vratiti se na nju?',
-         r'''
-<p>Ploča je pravilna šesterokraka zvijezda, simetrična na rotacije za $60^\circ$ koje permutiraju tri osi. Vodoravni redak je očito neprekinut, pa je zbog simetrije neprekinut i presjek ploče sa svakim pravcem paralelnim bilo kojoj osi. Kad pretraga izađe s ploče, može stati — ne postoji stožer „iza rupe”.</p>
-'''),
-    ],
     'tips': [
         r'''Kad se brojanje odnosi na <em>rezultate</em> (skupove, stanja), a ne na nizove poteza, prvo dokaži da rezultat jednoznačno određuje ono što ćeš nabrajati — obično se zadatak tada svede na dostižnost u malom grafu.''',
         r'''Za šesterokutne ploče izaberi koordinate u kojima su sve osi cjelobrojni vektori: „pola koraka” po retku ili kubne koordinate $(x, y, z)$, $x+y+z=0$. Provjera pripadnosti ploči i pomaci postaju aritmetika bez tablica.''',
@@ -855,24 +691,6 @@ PROBLEMS = [
         r'''<p>Što se dogodi nakon što Pang teleportira u Shouov vrh? Od tog trenutka Pang je uvijek na udaljenosti $1$ (ili se ponovno teleportira ako je $d = 1$), pa je šteta po koraku konstantna i optimalno je ići najkraćim putem do $n$.</p>''',
         r'''<p>Dok Pang stoji u $k$, šteta u vrhu $v$ ovisi samo o $\mathrm{dist}(k, v)$. Dakle stanje je samo trenutni vrh i „je li se teleport već dogodio” — a nakon teleporta odgovor je zatvorena formula.</p>''',
         r'''<p>Napravi BFS iz $k$ i iz $n$, zatim Dijkstra iz $1$ s težinom vrha $v$ jednakom $d - \mathrm{dist}(k, v)$ ako je to $\gt 0$; ulazak u vrh s $\mathrm{dist}(k, v) \ge d$ znači teleport, pa dodaj $d$ plus (preostali koraci do $n$) $\cdot$ (šteta po koraku) i ne nastavljaj dalje.</p>''',
-    ],
-    'coach': [
-        ('Što se zapravo promijeni u trenutku kad se Pang prvi put teleportira?',
-         r'''
-<p>Do teleporta Pang miruje u $k$, pa šteta pri ulasku u vrh $v$ ovisi samo o $v$: iznosi $d - \operatorname{dist}(k, v)$, uvijek strogo pozitivna. Nakon teleporta Pang stoji točno na Shouovu vrhu i sve što slijedi ovisi samo o tome kamo Shou ide dalje — prošlost je nebitna. Zadatak se prirodno dijeli na „prije prvog teleporta” (fiksni Pang, težine na vrhovima) i „nakon prvog teleporta” (stanje potpuno opisano Shouovim vrhom).</p>
-'''),
-        ('Nakon teleporta u vrh $v$, zašto Shou ne može učiniti ništa bolje nego hodati najkraćim putem do $n$?',
-         r'''
-<p>Pang je u $v$. Nakon $i$ koraka Shou je od $v$ udaljen najviše $i$, pa je šteta $i$-tog koraka barem $d - \min(i, d-1)$ dok nema teleporta, a korak koji izazove novi teleport košta $d$ i moguć je tek kad udaljenost dosegne $d$, dakle najranije u koraku $d$. Odatle indukcijom po broju teleporta slijedi donja granica $g(L)$ za svaki put duljine $\ge L = \operatorname{dist}(v, n)$: blok od $d$ koraka košta barem $(d-1) + (d-2) + \dots + 1 + d = \frac{d(d+1)}{2}$, a ostatak od $r$ koraka barem $(d-1) + \dots + (d-r)$. Hodanje najkraćim putem postiže točno te vrijednosti jer je udaljenost od Panga nakon $i$ koraka točno $i$. Duži put nikad ne pomaže jer su svi članovi donje granice pozitivni.</p>
-'''),
-        ('Kako izgleda formula za cijenu ostatka i zašto ne treba simulirati korak po korak?',
-         r'''
-<p>Ako je $L = qd + r$ s $0 \le r < d$, onda $g(L) = q \cdot \frac{d(d+1)}{2} + rd - \frac{r(r+1)}{2}$. Svakih $d$ koraka slika je ista (Pang se teleportira na Shoua), pa zbrajamo $q$ punih blokova i jedan nepotpun. Formula je $O(1)$, a vrijednosti do $\approx 10^5 \cdot 2 \cdot 10^5$ traže 64-bitni tip.</p>
-'''),
-        ('Kako optimalno odabrati gdje će se prvi teleport dogoditi, ili hoće li se dogoditi uopće?',
-         r'''
-<p>Prije teleporta Shou se kreće samo po vrhovima s $\operatorname{dist}(k, v) < d$ i plaća $d - \operatorname{dist}(k, v) > 0$ pri svakom ulasku. To je najkraći put s pozitivnim težinama na vrhovima: Dijkstra iz vrha $1$ daje $D(u)$ za sve takve vrhove. Kandidati za odgovor su $D(n)$ (bez teleporta) i, za svaki brid $u \to v$ s $\operatorname{dist}(k, v) \ge d$, vrijednost $D(u) + d + g(\operatorname{dist}(v, n))$ — teleport u $v$ pa najkraći put. Minimum kandidata je odgovor jer smo pokrili sve moguće oblike optimalne strategije.</p>
-'''),
     ],
     'tips': [
         r'''Kad se pravila igre „resetiraju” nekim događajem (teleport, obnova, prelazak granice), razdvoji problem na fazu prije događaja i fazu nakon njega i pitaj se je li stanje nakon događaja opisano malo brojem parametara — često je faza nakon događaja zatvorena formula.''',
@@ -944,24 +762,6 @@ PROBLEMS = [
         r'''<p>Kada Pang sigurno hvata Shoua? Ako je Shou u listu, a Pang u njegovu susjedu, Shou je uhvaćen odmah. Pokušaj tu situaciju poopćiti: koji uvjet na zatvorene susjedstva $N[v] \subseteq N[u]$ znači da je vrh $v$ „stjeran u kut”?</p>''',
         r'''<p>Nije dovoljno spojiti list samo s njegovim „bratom” (listom istog roditelja): Pang u roditelju i dalje hvata. Iz toga slijedi da zvijezda nema rješenja. Što s ostalim stablima?</p>''',
         r'''<p>Neka je $s$ broj listova, a $mx$ najveći broj listova s istim roditeljem. Donja granica je $\max\!\left(\lceil s/2 \rceil, mx\right)$ — i može se dostići uparivanjem listova različitih roditelja.</p>''',
-    ],
-    'coach': [
-        ('Kada, na proizvoljnom grafu, Pang uspijeva uhvatiti Shoua iz nekog početnog para?',
-         r'''
-<p>Nazovimo vrh $v$ <em>kutom</em> ako postoji $u \ne v$ s $N[v] \subseteq N[u]$ (zatvorena susjedstva). Ako Shou stoji u kutu $v$, a Pang u $u$, Shou na potezu ostaje u $N[v] \subseteq N[u]$ i Pang ga sljedećim potezom hvata. Obratno, ako kutova nema, Shou iz položaja $s$ uz Panga u $p \ne s$ uvijek ima potez u $w \in N[s] \setminus N[p]$ — takav $w$ postoji jer $N[s] \not\subseteq N[p]$ — pa nakon Pangova poteza opet nisu u istom vrhu i situacija se ponavlja zauvijek. Dakle: Pang hvata iz nekog para točno kad graf ima kut, a zadatak traži najmanje bridova čije dodavanje uklanja <em>sve</em> kutove.</p>
-'''),
-        ('Koji su vrhovi stabla kutovi i zašto je zvijezda beznadna?',
-         r'''
-<p>List $\ell$ s roditeljem $p$ ima $N[\ell] = \{\ell, p\} \subseteq N[p]$ — kut. Vrh $v$ stupnja $\ge 2$ nije kut: $u$ bi morao biti susjed $v$-a i svih ostalih susjeda $v$-a, što bi dalo trokut, a stablo ga nema. U zvijezdi sa središtem $c$ vrijedi $N[c] = V$, pa je svaki drugi vrh kut bez obzira na dodane bridove — odgovor $-1$ (uključivo $n = 2$). Za ostala stabla treba „izvući iz kuta” svaki list, a pri tome ne stvoriti nove kutove.</p>
-'''),
-        ('Što jedan dodani brid može popraviti, a što ne može?',
-         r'''
-<p>List $\ell$ prestaje biti kut u odnosu na $p$ točno kad dobije susjeda $w \notin N[p]$. Brid koji ne dira $\ell$ ništa ne mijenja za $\ell$, pa svaki brid popravlja najviše dva lista: barem $\lceil s/2 \rceil$ bridova. Brid između dvaju listova istog roditelja $p$ ne popravlja nijedan (oba nova susjeda su u $N[p]$), pa za grupu od $mx$ listova istog roditelja treba barem $mx$ bridova s po jednim krajem u grupi. Donja granica: $\max(\lceil s/2 \rceil, mx)$.</p>
-'''),
-        ('Kako dostići granicu i istodobno se uvjeriti da nismo stvorili novi kut?',
-         r'''
-<p>Dodajemo samo bridove list–list između različitih roditelja. Ako je $mx \le s/2$, poredaj listove po grupama i upari $i$-ti s $(i + \lceil s/2 \rceil)$-tim — parovi su iz različitih grupa jer nijedna grupa nije veća od $s/2$; eventualni neuparen list spoji s već uparenim listom druge grupe. Ako je $mx > s/2$, svaki list izvan najveće grupe upari s listom najveće grupe, a preostalih $2mx - s$ listova najveće grupe spoji s bilo kojim listom druge grupe (postoji jer stablo nije zvijezda). Provjera kutova: listu $\ell$ svaki novi susjed je list drugog roditelja, koji nije u $N[p]$, a $p \notin N[\text{novi susjed}]$; vrh stupnja $\ge 2$ bio bi kut samo ako su dva njegova susjeda spojena — to bi bila dva brata, koje nikad ne spajamo. Ukupno točno $\max(\lceil s/2 \rceil, mx)$ bridova.</p>
-'''),
     ],
     'tips': [
         r'''Igre potjere s jednim lovcem i potpunom informacijom rješavaju se lokalnim uvjetom na zatvorena susjedstva: bjegunac gubi točno kad postoji vrh $v$ s $N[v] \subseteq N[u]$ („kut”, isti pojam kao u karakterizaciji <em>cop-win</em> grafova). Kad zadatak pita „za svaki početni par”, traži se graf bez kutova.''',
@@ -1046,28 +846,6 @@ PROBLEMS = [
         r'''<p>Promijeni perspektivu: granica $a_i \ne a_{i+1}$ može nastati samo na krajnjoj točki nekog intervala ($i = l_j$ ili $i = r_j$), i to samo ako je taj kraj „vidljiv” na kraju — interval $j$ je izveden nakon svih intervala koji tu točku pokrivaju iznutra. Koje skupove krajnjih točaka možemo istodobno učiniti vidljivima?</p>''',
         r'''<p>Ako se intervali $[l_1, r_1]$ i $[l_2, r_2]$ križaju ($l_1 < l_2 < r_1 < r_2$), vidljivost točke $l_2$ zahtijeva „$1$ prije $2$”, a vidljivost $r_1$ zahtijeva „$2$ prije $1$”. Dakle $r_1$ i $l_2$ su nekompatibilni — spoji ih bridom. Odabrani skup mora biti nezavisan skup u tom grafu.</p>''',
         r'''<p>Graf je bipartitan (bridovi idu samo između lijevih i desnih krajeva). Pokaži da nezavisnost dovoljna (poredak koji ostvaruje sve zahtjeve nema ciklus). Najveći nezavisan skup u bipartitnom grafu $= 2n - $ najveće sparivanje. Pazi na memoriju od $16$ MB — graf može imati $\Theta(n^2)$ bridova!</p>''',
-    ],
-    'coach': [
-        ('Gdje uopće može nastati granica $a_i \\ne a_{i+1}$ i što je odlučuje?',
-         r'''
-<p>Susjedne ćelije $x - 1$ i $x$ pokrivaju isti intervali osim onih s krajem točno u $x$; kako su svi $2n$ krajevi različiti i leže u $[1, 2n]$, svaki $x \in [1, 2n]$ je kraj točno jednog intervala $j$, a kandidati za granicu su točno $2n$ mjesta. Intervali koji strogo sadrže $x$ ($l < x < r$) pokrivaju obje ćelije. Konačna vrijednost ćelije je posljednja operacija koja je pokriva, pa se ćelije razlikuju točno kad je $j$ izveden <em>nakon</em> svih intervala koji strogo sadrže $x$ — tada jedna ćelija ima vrijednost $j$, a druga ne. Kraj $x$ je tada „vidljiv”.</p>
-'''),
-        ('Koje kombinacije vidljivih krajeva su međusobno proturječne?',
-         r'''
-<p>Vidljivost kraja $x$ intervala $j$ zahtijeva „$a$ prije $j$” za svaki $a$ koji strogo sadrži $x$. Za ugniježđene intervale $b \subset a$ svi zahtjevi glase „$a$ prije $b$”, a disjunktni intervali nemaju zahtjeva — nema proturječja. Za križajuće $l_a < l_b < r_a < r_b$ kraj $l_b$ je unutar $a$ (zahtjev $a$ prije $b$), a kraj $r_a$ unutar $b$ (zahtjev $b$ prije $a$): $r_a$ i $l_b$ ne mogu biti vidljivi zajedno. Skup vidljivih krajeva mora biti nezavisan skup u grafu s bridom $r_a$–$l_b$ za svaki križajući par.</p>
-'''),
-        ('Zašto je nezavisnost i dovoljna — kako iz nezavisnog skupa izgraditi redoslijed?',
-         r'''
-<p>Treba pokazati da uvijek postoji interval koji smije ići prvi („izvor”): nijedan njegov odabrani kraj ne leži strogo unutar drugog preostalog intervala. Krenemo od intervala $z$ s najmanjim $l$; smeta samo njegov odabrani $r_z$ ako je unutar nekih intervala, a svi oni križaju $z$, pa im lijevi krajevi <em>nisu</em> odabrani. Uzmemo među njima onaj s najvećim $r$ i ponovimo: opet mu smeta samo desni kraj, opet ga sadrže samo intervali koji ga križaju (interval koji bi ga obuhvaćao bio bi kandidat u prethodnom koraku s većim $r$). Desni krajevi strogo rastu, pa postupak stane na izvoru. Uklanjanjem izvora i ponavljanjem dobivamo redoslijed koji ostvaruje sve odabrane krajeve.</p>
-'''),
-        ('Koji je najveći nezavisan skup u ovom grafu i kako ga izračunati?',
-         r'''
-<p>Bridovi spajaju isključivo desne krajeve s lijevima — graf je bipartitan. Po Kőnigovu teoremu najveći nezavisan skup bipartitnog grafa ima $2n - \nu$ vrhova, gdje je $\nu$ najveće sparivanje. Preostaje sparivanje na grafu s do $\Theta(n^2) \approx 10^7$ bridova.</p>
-'''),
-        ('Kako provesti sparivanje u $16$ MB memorije kad graf ima $10^7$ bridova?',
-         r'''
-<p>Ne pohranjujemo bridove — susjed desnog kraja $r_a$ je svaki interval $b$ s $l_a < l_b < r_a$ i $r_b > r_a$, što je raspon pozicija u poretku po $l$ uz uvjet na $r$. Segmentno stablo maksimuma $r$ nad tim poretkom u $O(\log n)$ nađe bilo koju neposjećenu poziciju u rasponu s $r_b > r_a$; posjećene brišemo postavljanjem na $-\infty$. Kuhnov algoritam tako po fazi troši $O(n \log n)$ i $O(n)$ memorije: ukupno $O(n^2 \log n)$, što za $n = 5000$ prolazi (lokalno $0.5$ s).</p>
-'''),
     ],
     'tips': [
         r'''Kad operacije „prebojavaju” intervale, razmišljaj o <em>krajevima</em>: konačna slika ovisi samo o tome koje su krajnje točke vidljive, a vidljivost je uvjet „izvedi nakon svih koji te strogo sadrže”. Time se redoslijed operacija pretvara u skup relacija prethodnosti.''',
@@ -1156,28 +934,6 @@ PROBLEMS = [
         r'''<p>Za $n, m \ge 4$ granica $nm - \min_c |\{(i,j): (i+j) \bmod 4 = c\}|$ je dostižna, i to periodičnim uzorkom $4 \times 4$. Ne moraš ga pogađati: isprobaj sve uzorke $4 \times 4$ s točno četiri nule i lokalno provjeri povezanost i valjanost za nekoliko dimenzija.</p>''',
         r'''<p>Za $n \le 3$ (ili $m \le 3$) okomitih $1 \times 4$ nema, pa argument ne prolazi doslovno; potrebna je zasebna analiza. Posebno je slučaj $3 \times (4k + 3)$ — tu treba posebna konstrukcija.</p>''',
     ],
-    'coach': [
-        ('Kako dobiti gornju granicu za broj jedinica — što svaki komad ploče „mora” sadržavati?',
-         r'''
-<p>Svaki pravokutnik $1 \times 4$ (u retku ili stupcu) sadrži barem jednu nulu, pa je nula barem koliko i disjunktnih pravokutnika $1 \times 4$ koje možemo smjestiti na ploču. Koliko ih najviše ima? Obojimo ćeliju $(i, j)$ bojom $(i + j) \bmod 4$: svaki $1 \times 4$ pokriva po jednu ćeliju svake boje, pa ih je najviše $\min_c k_c$, gdje je $k_c$ broj ćelija boje $c$. Za $n, m \ge 4$ toliko ih se doista može smjestiti (dokaz: skidanjem traka širine $4$ svodimo se na $4 \le n, m \le 7$ i tamo eksplicitno slažemo, npr. „vjetrenjačom” za $7 \times 7$). Dakle jedinica je najviše $nm - \min_c k_c$.</p>
-'''),
-        ('Zašto nule ne smijemo jednostavno staviti na sve ćelije jedne boje?',
-         r'''
-<p>Nule na cijeloj klasi $(i + j) \bmod 4 = c$ čine dijagonale koje presijecaju ploču — jedinice između susjednih dijagonala nisu povezane. Trebamo drugi raspored s istim brojem nula: po jednoj nuli u svaka četiri uzastopna polja retka i stupca, ali tako da jedinice ostanu povezane. Prirodni kandidat je periodičan uzorak $4 \times 4$ s po jednom nulom u svakom retku i stupcu (permutacijska matrica), obrezan na $n \times m$.</p>
-'''),
-        ('Kako se uvjeriti da obrezani periodični uzorak ima točno $nm - \\min_c k_c$ jedinica?',
-         r'''
-<p>Napišimo $n = 4a + r$, $m = 4b + s$ ($0 \le r, s \le 3$). Broj nula je $nb + as + t$, gdje je $t$ broj nula uzorka u kutnom bloku $r \times s$; s druge strane $\min_c k_c = (nm - rs)/4 + k_{\min}(r \times s)$ jer pune trake širine $4$ svakoj boji daju jednako. Uvjet je stoga $t = k_{\min}(r \times s)$, a to je konačna provjera: za oblike do $3 \times 3$ treba prozor uzorka s $0$, $1$ odnosno $2$ nule, što naš uzorak ima. Pomak (faza) uzorka bira se od $16$ mogućih, a povezanost se provjerava BFS-om.</p>
-'''),
-        ('Što se mijenja kad je $n \\le 3$ i zašto $3 \\times 7$ ne dostiže $18$?',
-         r'''
-<p>Okomitih $1 \times 4$ nema, pa je gruba granica samo $\lfloor m/4 \rfloor$ nula po retku. Za $m \equiv 2, 3 \pmod 4$ redak s točno $\lfloor m/4 \rfloor$ nula ima gotovo nametnut raspored nula, i pokazuje se da tada u nekom paru susjednih stupaca <em>svaki</em> redak ima nulu — granicu između tih stupaca nijedan put jedinica ne može prijeći, a jedinica ima s obje strane. Zato treba barem jedna nula više: optimum je $2m - \lfloor m/2 \rfloor$ za $n = 2$ i $3m - \lfloor m/4 \rfloor - \lfloor m/2 \rfloor$ za $n = 3$ ($3 \times 7 \to 17$), a dostiže ga jednostavan uzorak: nule na $j \equiv 3$ u gornjim redcima i $j \equiv 1 \pmod 4$ u zadnjem retku.</p>
-'''),
-        ('Kako implementaciju učiniti sigurnom kad je dokaz dug i pun slučajeva?',
-         r'''
-<p>Program prije ispisa sam provjeri ploču (pravilo $4$ uzastopnih, povezanost BFS-om, broj jedinica jednak formuli) i za guste ploče isproba faze dok jedna ne prođe. Ukupni trošak je $O(nm)$ po testu, a takva samoprovjera hvata svaku grešku u konstrukciji umjesto da je proslijedi sucu.</p>
-'''),
-    ],
     'tips': [
         r'''Gornje granice za „bez $k$ uzastopnih” zadatke dobivaju se pakiranjem disjunktnih $1 \times k$ pravokutnika, a njihov broj ograničava bojanje $(i + j) \bmod k$ — svaki pravokutnik pokriva svaku boju točno jednom.''',
         r'''Konstrukcije za velike ploče tražite kao periodične uzorke $k \times k$; kad uzorak pogađaš, napiši program koji enumerira sve kandidate i lokalno provjerava sve uvjete, umjesto da ga dokazuješ na papiru.''',
@@ -1263,24 +1019,6 @@ PROBLEMS = [
     'hints': [
         r'''<p>Zamijeni perspektivu: umjesto po profesorima, računaj doprinos svakog <em>jela</em>. Neljuto jelo na poziciji $i$ zadovoljava sva tri profesora koji ga dosežu; ljuto jelo zadovoljava samo one među njima koji jedu ljuto.</p>''',
         r'''<p>Doprinosi pozicija su neovisni, a broj ljutih jela je fiksan ($a$). Greedy: ljuta jela stavi na $a$ pozicija na kojima najviše od trojice dosežućih profesora jede ljuto.</p>''',
-    ],
-    'coach': [
-        ('Zbroj zadovoljstava zadan je po profesorima — može li se isti zbroj napisati po jelima?',
-         r'''
-<p>Zadovoljstvo profesora $p$ je broj jela koja doseže i smije jesti. To je zbroj indikatora po parovima (profesor, jelo koje doseže), pa zbroj po profesorima možemo preurediti u zbroj po jelima: jelo na poziciji $i$ doprinosi brojem profesora među $i - 1, i, i + 1$ (ciklički) koji ga smiju jesti. Zamjena redoslijeda zbrajanja je ključni korak jer profesori ovise o tri jela, a jela o tri profesora — no odluku donosimo po jelima.</p>
-'''),
-        ('Koliko doprinosi neljuto, a koliko ljuto jelo na poziciji $i$?',
-         r'''
-<p>Neljuto jelo smiju jesti svi, pa doprinosi točno $3$ bez obzira gdje stoji. Ljuto jelo na poziciji $i$ smiju jesti samo profesori koji jedu ljuto: doprinos je $c_i = b_{i-1} + b_i + b_{i+1} \in \{0, 1, 2, 3\}$. Doprinos svake pozicije ovisi samo o tome je li na njoj ljuto jelo — ne o rasporedu ostalih jela.</p>
-'''),
-        ('Zašto je optimalno ljuta jela staviti na pozicije s najvećim $c_i$, bez ikakve interakcije?',
-         r'''
-<p>Ako je $S$ skup pozicija s ljutim jelima ($|S| = a$), ukupni zbroj je $3(n - a) + \sum_{i \in S} c_i$: prvi član je konstanta, drugi je zbroj $a$ članova iz fiksnog niza $c$, a različiti $S$ se razlikuju samo po tome koje članove biraju. Zbroj $a$ članova je najveći kad biramo $a$ najvećih — zamjena bilo kojeg odabranog manjeg za neodabrani veći strogo povećava zbroj (argument zamjene). Nema drugih ograničenja: svaki podskup veličine $a$ je ostvariv raspored jer su jela međusobno zamjenjiva.</p>
-'''),
-        ('Treba li sortirati $n = 10^5$ vrijednosti?',
-         r'''
-<p>Vrijednosti $c_i$ su iz $\{0, 1, 2, 3\}$, pa dovoljno je prebrojati koliko pozicija ima svaku vrijednost i uzimati od $3$ prema $0$ dok ne podijelimo svih $a$ ljutih jela — $O(n)$ (sortiranje bi bilo $O(n \log n)$, također prolazi).</p>
-'''),
     ],
     'tips': [
         r'''Kad je cilj zbroj doprinosa preko parova (agent, resurs), zamijeni redoslijed zbrajanja i računaj po onoj strani na kojoj donosiš odluke — ovdje po jelima, jer je vrsta jela ono što biramo.''',

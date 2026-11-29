@@ -42,28 +42,6 @@ PROBLEMS = [
 <p>Sve operacije su invarijantne na pomak $(L, m) \mapsto (L + t, m + t)$, a ovise o $\delta = L - m$. Kompozicija niza operacija zapisiva je kao oznaka s tri grane ($\bot$ / „umrli” s $\delta \lt K$ / „preživjeli” s $\delta \ge K$) fiksne veličine – lijeno segmentno stablo s kompozicijom oznaka u $O(1)$.</p>
 ''',
     ],
-    'coach': [
-        (r'Skup ljutih razina može biti velik. Što od njega stvarno treba pamtiti?',
-         r'''
-<p>Ljuti Mofunfuni su uvijek na razinama $\le L$ (dublji nestaju pri povratku). <em>Odmazda</em> vraća Monifanta na najmanju ljutu razinu $m$, smiruje tog Mofunfuna, a svi dublji (dakle svi ostali ljuti) nestaju – nakon nje ljutih nema. <em>Buđenje</em> uklanja samo Mofunfuna razine $L$; minimum $m$ preživi osim ako je $m = L$, a tada nestaju svi. <em>Uvreda</em> dodaje $L \ge m$ i ne mijenja minimum ako on postoji. Dakle o skupu treba znati samo njegov minimum: stanje je $(L, m)$ ili $(L, \bot)$, s invarijantom $m \le L$.</p>
-'''),
-        (r'Zašto se kompozicija operacija ne može zapisati kao obična funkcija „po komponentama”, i što ju ipak čini malom?',
-         r'''
-<p>Operacija $2$ grana se po $\delta = L - m$: element s $\delta = 0$ gubi $m$ („umire”), ostali samo pomaknu $L$. Kroz niz operacija bez odmazde $\delta$ se mijenja za neto pomak $s$ operacija $1$/$2$; element umire pri prvom buđenju u trenutku kad je $\delta + s = 0$. Postoji prag $K$ takav da umiru točno elementi s $\delta \lt K$, jer $\delta + s$ prolazi kroz $0$ točno kad je $\delta \lt \max_t(-s_t)$ po buđenjima $t$. Ključna lema: <strong>svi elementi koji umru prije prve odmazde završe u istom stanju</strong> (relativno prema $L$).</p>
-'''),
-        (r'Zašto vrijedi lema o umrlima?',
-         r'''
-<p>Neka element $1$ umre prije elementa $2$ (dakle $\delta_1 \lt \delta_2$). U trenutku smrti oba imaju isti $L$ (isti početni $L$ plus isti pomak). Element $2$ umire prvi put kad pomak $s$ padne na $-\delta_2$ buđenjem. Do tog trenutka $s \ge -\delta_2$. Element $1$ između svoje i njegove smrti može uvredom dobiti novo $m = L$ pri pomaku $s_3 \ge -\delta_2$; ako je $s_3 \gt -\delta_2$, pomak mora buđenjem proći $s_3 \to s_3 - 1$ prije nego dođe do $-\delta_2$, pa element $1$ opet umre; ako je $s_3 = -\delta_2$, umre istim buđenjem kao element $2$. U trenutku smrti elementa $2$ oba su $\bot$ s istim $L$, a dalje se razvijaju jednako. Odmazda je jedina operacija koja to kvari – zato ju oznaka bilježi posebno.</p>
-'''),
-        (r'Kako onda izgleda oznaka (lijena operacija) i kako se dvije komponiraju?',
-         r'''
-<p>Oznaka opisuje što niz operacija radi trima klasama ulaznih stanja: (i) $\bot$: $L' = L + a$, $m' = L + b$ ili $\bot$; (ii) živi s $\delta \lt K$ (umiru): $L' = L + c$, $m' = L + d$ ili $\bot$; (iii) živi s $\delta \ge K$: bez odmazde $L' = L + e$, $m' = m$; s odmazdom $L' = m + e$, $m' = m + f$ ili $\bot$ (nakon odmazde svi preživjeli su u istom stanju <em>relativno prema $m$</em>). Kompozicija $t_1$ pa $t_2$: granu (i) i granu (ii) od $t_1$ provučemo simbolički kroz $t_2$; prag postaje $K = \max(K_1, K_2 - e_1)$ – ako je $K_2 - e_1 \gt K_1$, novi umrli dolaze iz $t_2$ i po lemi svi umrli dijele stanje $t_2$-ovih umrlih; preživjeli se slažu po tome ima li $t_1$ ili $t_2$ odmazdu. Sve su to $O(1)$ operacije nad desetak brojeva.</p>
-'''),
-        (r'Kako iz oznaka dobiti odgovor na upit $5$?',
-         r'''
-<p>Segmentno stablo nad Monifantima čuva u svakom čvoru oznaku koja još nije spuštena djeci; pri djelomičnom preklapanju oznaku spustimo (komponiramo u djecu). Upit za poziciju $l$ krene od početnog stanja $(500000, \bot)$ i primijeni oznake na putu od lista prema korijenu (dublje oznake su starije). Sve zajedno $O((n + q) \log n)$.</p>
-'''),
-    ],
     'tips': [
         r'''Kad je stanje složeno (skup), prvo dokaži da je dovoljan sažetak (ovdje minimum) – tek onda traži lijenu strukturu. Sažetak mora biti zatvoren na sve operacije.''',
         r'''Za lijeno segmentno stablo nije nužno da operacije budu linearne: dovoljno je da se <em>kompozicija</em> proizvoljnog niza operacija zapiše u ograničeno mnogo parametara. Traži klase ulaza koje niz obrađuje jednako (ovdje $\bot$, umrli, preživjeli).''',
@@ -140,24 +118,6 @@ PROBLEMS = [
 <p>Za pokretne krugove gledaj samo presjek vremenskih intervala: u njemu središte prijeđe pod-segment putanje (prije $u$ stoji u $S$, poslije $v$ u $T$). Za dva pokretna kruga relativno gibanje je po dijelovima linearno – razdvoji ga u trenucima $u_1, v_1, u_2, v_2$ i skaliraj s $(v_1 - u_1)(v_2 - u_2)$ da ostaneš u cijelim brojevima (<code>__int128</code>).</p>
 ''',
     ],
-    'coach': [
-        (r'Koji su objekti u igri i kad se dva „preklapaju”?',
-         r'''
-<p>Tri vrste: krug (točka $c$, prisutan na $[t-d, t+d]$), okvir klizača (kapsula polumjera $r$ oko segmenta $ST$, prisutan na $[u-d, v+d]$) i pokretni krug klizača (središte $p(t)$: $S$ za $t \le u$, jednoliko od $S$ do $T$ na $[u, v]$, $T$ za $t \ge v$; prisutan na $[u-d, v+d]$). Krug i okvir istog klizača su zasebni objekti i također tvore par (uvijek se sijeku). Dva objekta se sijeku ako u nekom zajedničkom trenutku njihovi oblici imaju zajedničku točku – za krug polumjera $r$ i kapsulu polumjera $r$ to je: udaljenost jezgri (točka/segment) $\le 2r$.</p>
-'''),
-        (r'Kako svaki od šest tipova parova svesti na cjelobrojnu provjeru?',
-         r'''
-<p>Ako se vremenski intervali ne presijecaju, par se ne siječe. Inače: krug–krug: $|c_1 - c_2|^2 \le (2r)^2$. Krug–okvir: udaljenost točke od segmenta $\le 2r$. Okvir–okvir: udaljenost segmenata $\le 2r$ – segmenti se sijeku ili je neki kraj jednog blizu drugog. Statični objekt–pokretni krug: u presjeku vremena $[lo, hi]$ središte prijeđe segment $p(lo)\,p(hi)$ (stegnuto na $[u,v]$), pa je to ponovno točka–segment odnosno segment–segment. Pokretni–pokretni: relativni položaj $p_1(t) - p_2(t)$ je po dijelovima linearan.</p>
-'''),
-        (r'Kako točno odgovoriti „postoji li $s \in [0, \ell]$ s $|P + w s| \le R$” bez realnih brojeva?',
-         r'''
-<p>$f(s) = |P + ws|^2 = A s^2 + B s + C$ s $A = w \cdot w$, $B = 2 P \cdot w$, $C = P \cdot P$. Provjerimo krajeve $f(0) \le R^2$ i $f(\ell) \le R^2$. Ako oba ne prolaze, minimum je unutar intervala samo ako je $B \lt 0$ i $-B \lt 2A\ell$ (tjeme $s^* = -B/(2A) \in (0, \ell)$); tada je $f(s^*) = C - B^2/(4A) \le R^2 \iff B^2 \ge 4A(C - R^2)$. Sve su veličine cijeli brojevi; kad položaje skaliramo s $D = v - u$ (ili s $D_1 D_2$), koordinate su do $10^{10}$, a umnošci do $\sim 10^{35}$ – stane u <code>__int128</code>.</p>
-'''),
-        (r'Zašto skaliranje s $D = v-u$ i kako se ponaša udaljenost točke od segmenta?',
-         r'''
-<p>Položaj $p(t) = S + (T - S)\frac{t-u}{v-u}$ nije cjelobrojan; pomnožen s $D = v-u$ jest: $D\,p(t) = SD + (T-S)(t-u)$. Uvjet „udaljenost $\le 2r$” skaliramo isto: $\le 2rD$. Udaljenost točke $P$ od segmenta $AB$ je $\min_{s\in[0,1]} |A - P + (B - A)s|$ – isti kvadratni test s $\ell = 1$. Za dva pokretna kruga skaliramo s $D_1 D_2$: $P = p_1 D_2 - p_2 D_1$, $w = (T_1 - S_1)D_2$ ako se prvi giba, minus $(T_2 - S_2)D_1$ ako se drugi giba, na svakom dijelu $[t_0, t_1]$ između točaka prekida.</p>
-'''),
-    ],
     'tips': [
         r'''Geometriju s krugovima jednakih polumjera svedi na udaljenosti jezgri (točaka/segmenata) i prag $2r$ – kapsula je Minkowskijev zbroj segmenta i kruga.''',
         r'''Jednoliko gibanje na intervalu s racionalnom brzinom skaliraj nazivnikom da sve ostane cjelobrojno; prije toga procijeni najveće međurezultate i po potrebi uzmi <code>__int128</code>.''',
@@ -225,28 +185,6 @@ PROBLEMS = [
         r'''
 <p>Heavy-light dekompozicija: lagana djeca svakog vrha grupirana su po ključu (boja vrha, boja brida) u multisete; teški lanac je u segmentnom stablu s $(\max, +)$ funkcijama $y \mapsto \max(y + \alpha, \beta)$ i najboljim odgovorom. Promjena košta $O(\log^2 n)$.</p>
 ''',
-    ],
-    'coach': [
-        (r'Kako izgleda statički DP za najdulji dobar put?',
-         r'''
-<p>Brid $(u, p(u))$ je <em>uporabljiv</em> ako je $a_u = a_{p(u)}$. Za vrh $v$ neka je $D[v]$ najdulji dobar put od $v$ prema dolje koji koristi samo bridove boje $fc_v$ (boja brida $v$–roditelj): $D[v] = \max(0, \max\{ fw_u + D[u] \})$ po djeci $u$ s $a_u = a_v$ i $fc_u = fc_v$. Put s najvišim vrhom $v$ i bojom bridova $c$ sastoji se od najviše dva „kraka” u djecu $u$ s $a_u = a_v$, $fc_u = c$; njegova duljina je zbroj dva najveća $fw_u + D[u]$ (ili jedan krak, ili $0$). Odgovor je maksimum po svim $v$ i $c$.</p>
-'''),
-        (r'Zašto obično prebrojavanje ne prolazi i što HLD daje?',
-         r'''
-<p>Promjena $a_x$ mijenja $D$ na svim precima do korijena – $O(n)$ po upitu. Heavy-light dekompozicija: svaki vrh ima najviše jedno teško dijete, a put do korijena prolazi $O(\log n)$ lanaca. Doprinos <em>laganih</em> djece držimo u strukturama u roditelju; doprinos teškog djeteta ne držimo eksplicitno, nego lanac opisujemo funkcijom „što lanac daje roditelju kao funkcija vrijednosti koja dolazi s dna”.</p>
-'''),
-        (r'Što točno pamti vrh $v$ o laganoj djeci?',
-         r'''
-<p>Za ključ $(\text{boja vrha } col, \text{boja brida } c)$ multiset vrijednosti $fw_u + D[u]$ laganih djece $u$ s $a_u = col$, $fc_u = c$; uz to po boji vrha $col$ multiset „zbroja para” (dva najveća) svake grupe te boje. Iz toga u $O(\log n)$ čitamo: $L = $ najbolje lagano dijete s ključem $(a_v, fc_v)$ (nastavak prema gore), $L_2$ s ključem $(a_v, fc_h)$ (partner teškog djeteta $h$ po boji njegova brida) i $\gamma_0 = $ najbolji par laganih djece boje $a_v$ s jednakom bojom brida.</p>
-'''),
-        (r'Kako lanac opisati elementom segmentnog stabla koji se može spajati?',
-         r'''
-<p>Za vrh $v$ neka $y = fw_h + D[h]$ dolazi od teškog djeteta $h$. Tada $fw_v + D[v] = \max(y + \alpha_v, \beta_v)$ gdje je $\alpha_v = fw_v$ ako $h$ smije nastaviti kroz $v$ prema gore ($a_h = a_v$ i $fc_h = fc_v$), inače $-\infty$, a $\beta_v = fw_v + L$. Najbolji put kroz $v$ koji koristi teško dijete je $y + \delta_v$, $\delta_v = L_2$ ako $a_h = a_v$ (i tada bridovi imaju boju $fc_h$), inače $-\infty$; $\gamma_v = \gamma_0$ je najbolji odgovor bez teškog djeteta. Segment lanca (gornji dio $U$ iznad donjeg $Lo$) spaja se: $\alpha = \alpha_{Lo} + \alpha_U$, $\beta = \max(\beta_U, \beta_{Lo} + \alpha_U)$, $\delta = \max(\delta_{Lo}, \alpha_{Lo} + \delta_U)$, $\gamma = \max(\gamma_{Lo}, \gamma_U, \beta_{Lo} + \delta_U)$ – to je asocijativno, pa ide u segmentno stablo.</p>
-'''),
-        (r'Što se sve mijenja pri promjeni boje vrha $x$?',
-         r'''
-<p>List za $x$ (ovisi o $a_x$) i list za roditelja ako je $x$ teško dijete (ovisi o $a_h$). Zatim za lanac koji sadrži $x$: ponovno pročitaj cijeli lanac iz segmentnog stabla – njegov $\gamma$ ide u globalni multiset odgovora, a njegov $\beta$ (vrijednost koju vrh lanca $t$ daje roditelju $p$) zamjenjuje staru vrijednost u grupama od $p$ pod ključem $(a_t, fc_t)$; onda osvježi list od $p$ i nastavi s lancem od $p$. $O(\log n)$ lanaca, svaki s $O(\log n)$ rada: $O(\log^2 n)$ po upitu.</p>
-'''),
     ],
     'tips': [
         r'''Dinamički DP na stablu = HLD + segmentno stablo nad lancem s $(\max,+)$ matricama/funkcijama koje su zatvorene na kompoziciju; lagana djeca idu u multisete u roditelju.''',
@@ -326,24 +264,6 @@ PROBLEMS = [
 <p>Bob dobiva točno permutacije u kojima je $p_1 = \min(p_1, \dots, p_{p_1})$. Prebroji ih po vrijednosti $i = p_1$: pozicije $2, \dots, i$ pune se elementima iz $\{i+1, \dots, n\}$, a ostatak proizvoljno.</p>
 ''',
     ],
-    'coach': [
-        (r'Prvi potez je prisilan: Alice mora odigrati s $p_1 = v$. Što ako je $v$ najmanji element prefiksa $p_1, \dots, p_v$?',
-         r'''
-<p>Alice preslaže samo pozicije $1, \dots, v$ i dobiva neku permutaciju s $p_1 = x \ge v$ (svi elementi prefiksa su $\ge v$). Bob tada smije preslagati pozicije $1, \dots, x \supseteq 1, \dots, v$, pa može <strong>vratiti početnu permutaciju</strong>. Alice je opet pred $p_1 = v$, a $v$ je već potrošila – gubi odmah. Bob je potrošio samo jednu vrijednost, pa mu ništa ne prijeti.</p>
-'''),
-        (r'Što ako prefiks $p_1, \dots, p_v$ sadrži element manji od $v$? Zašto Alice bira baš najmanji takav?',
-         r'''
-<p>Neka je $u = \min(p_1, \dots, p_v) \lt v$. Alice stavi $u$ na prvo mjesto i na pozicije $2, \dots, u$ stavi $u - 1$ elemenata prefiksa koji su veći od $u$, ali <em>različiti od $v$</em>: takvih ima $v - 2 \ge u - 1$, jer je $u$ minimum. Sada je Bob u „zatvorenoj” poziciji: $p_1 = u$ je minimum svog prefiksa, a prefiks duljine $u$ ne sadrži $v$.</p>
-'''),
-        (r'Zašto Bob iz te pozicije gubi, tj. zašto Alice može primijeniti isti argument vraćanja?',
-         r'''
-<p>Bob preslaže pozicije $1, \dots, u$ i dobiva $p_1 = x$ iz tog prefiksa, dakle $x \ne v$. Alice smije odigrati s $x$ (potrošila je samo $v$) i vratiti Bobovu permutaciju natrag. Bob je opet pred $p_1 = u$ koje je već potrošio – gubi. Posebno, za $u = 1$ nema što preslagati: Bob troši $1$, Alice troši $1$, Bob mora ponovno igrati s $1$.</p>
-'''),
-        (r'Kako prebrojiti permutacije u kojima je $p_1$ minimum prefiksa $p_1, \dots, p_{p_1}$?',
-         r'''
-<p>Fiksiramo $p_1 = i$. Pozicije $2, \dots, i$ moraju sadržavati $i - 1$ različitih vrijednosti iz $\{i+1, \dots, n\}$ (ima ih $n - i$, pa treba $i - 1 \le n - i$, tj. $2i - 1 \le n$), u proizvoljnom redoslijedu: $\binom{n-i}{i-1}(i-1)!$ načina. Preostalih $n - i$ vrijednosti proizvoljno popunjava ostatak: $(n-i)!$. Ukupno $\frac{(n-i)!\,(n-i)!}{(n-2i+1)!}$; zbrajamo po svim $i$ s $2i - 1 \le n$ uz predračun faktorijela i inverznih faktorijela do $n = 10^7$.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Strategija vraćanja (mirroring).</strong> Kad protivnik smije mijenjati samo podskup pozicija koji je sadržan u onome što ti smiješ mijenjati, često možeš „poništiti” njegov potez – a pravilo o ponavljanju tada kažnjava njega, ne tebe.''',
         r'''Za igre na permutacijama prvo napiši brute force nad cijelim stanjem (permutacija + iskorištene vrijednosti oba igrača + tko je na potezu) za $n \le 6$ i pogodi karakterizaciju dobitnih pozicija; formulu zatim dokaži.''',
@@ -397,28 +317,6 @@ PROBLEMS = [
         r'''
 <p>Sqrt-dekompozicija po blokovima: svaki blok ima sortiranu kopiju i lijeni pomak; dodavanje na cijeli blok je $O(1)$, na dio bloka se sortirana kopija popravlja spajanjem (merge) u $O(S)$; upit je binarno pretraživanje po blokovima. Veličine komponenata se po razinama polove, pa je ukupno $O((n+q)\sqrt{n}\log n)$ – u granici $10$ s.</p>
 ''',
-    ],
-    'coach': [
-        (r'Kako bi zadatak riješio bez operacija tipa 1?',
-         r'''
-<p>Centroidnom dekompozicijom. Svaki vrh $x$ ima $O(\log n)$ centroidnih predaka $c$; za par $(x, y)$ postoji jedinstveni „najviši” centroid $c$ koji je na putu $x \to y$ (najbliži zajednički predak u centroidnom stablu), i za njega vrijedi $\mathrm{dist}(x,y) = \mathrm{dist}(x,c) + \mathrm{dist}(c,y)$. Za svaki centroid pamtimo udaljenosti do svih vrhova njegove komponente; upit $(x, d)$ za svaki predak $c$ broji $y$ s $\mathrm{dist}(c,y) \le d - \mathrm{dist}(c,x)$ u komponenti od $c$, i <em>oduzima</em> isti broj u pod-komponenti (dijelu nakon uklanjanja $c$) koja sadrži $x$ – ti su $y$ pogrešno prebrojeni (put $x \to y$ ne ide kroz $c$) i točno se broje na dubljim razinama.</p>
-'''),
-        (r'Zašto je „oduzimanje pod-komponente” točno?',
-         r'''
-<p>Fiksirajmo $y$. Neka je $c^*$ najviši centroid na putu $x \to y$ – to je LCA od $x$ i $y$ u centroidnom stablu. Za pretka $c$ od $x$ strogo iznad $c^*$ vrh $y$ je u istoj pod-komponenti kao $x$, pa ga zbrajanje i oduzimanje ponište – ali samo ako u obje sume koristimo <em>isti</em> prag. Prag je $d - \mathrm{dist}(c, x)$ u oba slučaja, pa se poništavaju. Za $c = c^*$ je $y$ u drugoj pod-komponenti (ili $y = c^*$), broji se jednom, i to s ispravnim uvjetom $\mathrm{dist}(c^*, x) + \mathrm{dist}(c^*, y) = \mathrm{dist}(x,y) \le d$. Za pretke ispod $c^*$ (dublje) $y$ nije u komponenti – ne broji se. Ukupno točno jedan doprinos po $y$.</p>
-'''),
-        (r'Što se dogodi s tim udaljenostima kad se promijeni težina brida $e = (u, v)$ za $\Delta$?',
-         r'''
-<p>Za centroid $c$ čija komponenta sadrži $e$: $\mathrm{dist}(c, y)$ poraste za $\Delta$ točno za $y$ u podstablu (unutar komponente, korijenjene u $c$) ispod dubljeg kraja $e$. Ako udaljenosti po komponenti zapišemo u DFS poretku iz $c$, to je interval $[\mathrm{tin}, \mathrm{tout}]$ toga kraja. Brid pripada $O(\log n)$ komponentama (po jednoj na svakoj razini dok ga neki centroid ne razdvoji), pa za svaki brid pamtimo popis (struktura, interval).</p>
-'''),
-        (r'Koja struktura podržava „dodaj na interval” i „prebroji $\le T$ na intervalu” dovoljno brzo?',
-         r'''
-<p>Blokovi veličine $S \approx \sqrt m$. Za svaki blok: sortirana kopija vrijednosti (s indeksima) i lijeni pomak <code>lazy</code>. Dodavanje na interval: rubne blokove popravimo – izdvojimo pogođene elemente (već sortirane), dodamo im $\Delta$, i spojimo (merge) natrag s nepogođenima u $O(S)$; unutarnjim blokovima samo <code>lazy += Δ</code>. Prebrojavanje $\le T$: rubni blokovi linearno, unutarnji binarnim pretraživanjem s pragom $T - \text{lazy}$. Obje operacije $O(\sqrt m \log m)$ za niz duljine $m$.</p>
-'''),
-        (r'Kako iz toga izlazi ukupna složenost i stane li u $10$ s?',
-         r'''
-<p>Komponente na razini $i$ imaju veličinu $\le n/2^i$, pa upit i promjena obrađuju $O(\log n)$ struktura s ukupnim troškom $\sum_i O(\sqrt{n/2^i}\log n) = O(\sqrt n \log n)$ – geometrijski niz. Ukupno $O((n + q)\sqrt n \log n) \approx 4\cdot10^5 \cdot 450 \cdot 18 \approx 3\cdot10^9$ vrlo jednostavnih operacija na gornjoj granici, u praksi ispod $5$ s uz $O(n \log n)$ memorije (oko $280$ MB, ispod $1024$ MiB). Gradnju radimo iterativno (eksplicitni stog) zbog dubine.</p>
-'''),
     ],
     'tips': [
         r'''Centroidna dekompozicija za upite oblika „koliko $y$ ima $\mathrm{dist}(x,y) \le d$”: zbroji po centroidnim precima, oduzmi pod-komponentu s $x$ – isti prag u obje sume jamči da se svaki $y$ broji točno jednom.''',
@@ -487,24 +385,6 @@ PROBLEMS = [
 <p>Obradi vrhove od listova prema korijenu; kad je $F[x]$ gotov, dodaj $e_x(c)$ na cijelo podstablo djeteta $c$ (Fenwick nad Eulerovim poretkom). Vrijednost puta $(a,b,w)$ s LCA-om $v$ tada je $w + F[a] + \text{fen}(a) + F[b] + \text{fen}(b)$.</p>
 ''',
     ],
-    'coach': [
-        (r'Zašto grupiranje po LCA-u i što se točno odlučuje u vrhu $v$?',
-         r'''
-<p>Bridovi koje put pokriva su bridovi na putu $a \to b$; taj put ima najviši vrh $\mathrm{LCA}(a,b) = v$ i silazi u najviše dvoje djece od $v$. Različiti putovi s LCA-om $v$ ne smiju dijeliti brid, posebno ne brid $(v, \text{dijete})$; dakle skup odabranih putova s LCA-om $v$ određuje <em>disjunktne</em> podskupove djece veličine 1 ili 2 – uparivanje na $\le 12$ djece. Za svaku masku $M$ djece neka je $P[M]$ najbolji jedan put s LCA-om $v$ koji koristi točno bridove prema djeci iz $M$; $g[M]$ = najbolji zbroj putova koji točno pokrivaju $M$ (DP po podskupovima: uzmi najniži bit $i \in M$ i uparuj ga sam ili s nekim $j$).</p>
-'''),
-        (r'Put s LCA-om $v$ silazi do $a$. Što to znači za vrhove između $v$ i $a$, i kako izbjeći $O(\text{dubina})$ po putu?',
-         r'''
-<p>Za svaki vrh $x$ na lancu strogo ispod $v$ i iznad $a$, brid $(x, x')$ prema sljedećem vrhu lanca je zauzet, pa putovi s LCA-om $x$ ne smiju koristiti to dijete: vrijednost podstabla $x$ je tada $\max_{M \not\ni x'} dp[x][M]$ umjesto $F[x]$, gdje $dp[x][M] = g[M] + \sum_{c \notin M} F[c]$. Ključ: ta vrijednost <strong>ne ovisi o putu</strong>, samo o paru $(x, x')$. Definiramo $e_{x'} = \max_{M \not\ni x'} dp[x][M] - F[x']$ – „koliko podstablo $x$ vrijedi bez doprinosa $F[x']$, uz zabranjen brid $(x,x')$”. Vrijednost lanca do $a$ je onda $F[a] + \sum_{x' \text{ na lancu ispod } v} e_{x'}$, jer teleskopski $F[a]$ ulazi u $e$ svog roditelja, itd.</p>
-'''),
-        (r'Kako zbroj $e$ duž lanca dobiti u $O(\log n)$?',
-         r'''
-<p>Obrađujemo vrhove od listova prema korijenu (obrnuti preorder). Kad je $F[x]$ izračunat, za svako dijete $c$ dodamo $e_c$ na cijelo podstablo od $c$ (interval $[\mathrm{tin}_c, \mathrm{tout}_c]$, Fenwick s dodavanjem na interval i upitom u točki). Kad kasnije obrađujemo $v$, <code>fen(a)</code> je zbroj $e$ po svim precima od $a$ koji su <em>već obrađeni</em> – to su točno vrhovi lanca ispod $v$ (preci iznad $v$ još nisu obrađeni, drugi vrhovi ne pokrivaju $\mathrm{tin}_a$).</p>
-'''),
-        (r'Koja je ukupna složenost i zašto stane u limit?',
-         r'''
-<p>Za vrh s $d$ djece: $P$ iz putova ($O(1)$ po putu, uz $O(\log n)$ za LCA i skok do djeteta), $g$ u $O(2^d d)$, $dp$ i najbolje po isključenom djetetu u $O(2^d d)$. Broj vrhova s $d$ djece je $\le 2n/(d+1)$, pa je $\sum 2^{d} d \le n \cdot 2^{11}$ za $k = 12$ (ne-korijen ima $\le 11$ djece) – oko $2\cdot10^8$ jednostavnih operacija; s $m \le 5\cdot10^5$ putova i $O(m\log n)$ za LCA sve zajedno ispod $0.5$ s.</p>
-'''),
-    ],
     'tips': [
         r'''Zadaci s putovima koji se ne smiju preklapati na stablu: grupiraj po LCA-u, u LCA-u odluči koje bridove prema djeci putovi zauzimaju; mali stupanj $\Rightarrow$ DP po maskama djece (uparivanje).''',
         r'''Kad odabir u pretku „rezervira” nešto u potomcima, izrazi cijenu rezervacije kao razliku (vrijednost s ograničenjem $-$ vrijednost bez), pa je zbroj cijena duž lanca teleskopski i može se držati prefiksno (Fenwick nad Eulerovim poretkom).''',
@@ -571,24 +451,6 @@ PROBLEMS = [
 <p>U BFS-u svaku ćeliju treba posjetiti samo prvi put. Po svakoj dijagonali drži strukturu „sljedeća neposjećena ćelija” (union-find s kompresijom putova) i preskači posjećene – ukupno $O(n^2 \alpha(n^2))$.</p>
 ''',
     ],
-    'coach': [
-        (r'Kamo vodi $f_i$? Kako iz rekurzije $f_i(x,y) = f_{i-1}(y+1, x)$ dobiti zatvorenu formulu?',
-         r'''
-<p>$f_1(x,y) = (y+1, x)$; $f_2(x,y) = f_1(y+1, x) = (x+1, y+1)$; $f_3(x,y) = f_2(y+1, x) = (y+2, x+1)$. Indukcijom: ako je $f_{2j}(x,y) = (x+j, y+j)$, onda je $f_{2j+1}(x,y) = f_{2j}(y+1, x) = (y+1+j, x+j)$ i $f_{2j+2}(x,y) = f_{2j+1}(y+1, x) = (x+1+j, y+1+j)$. Parni indeksi klize po glavnoj dijagonali kroz $(x,y)$ za $j = 1, \dots, \lfloor k/2 \rfloor$; neparni po dijagonali kroz $(y+1, x)$ za $j = 0, \dots, \lfloor (k-1)/2 \rfloor$. Sve su to ćelije na dvije dijagonale smjera $(+1, +1)$, i to <em>uzastopne</em>.</p>
-'''),
-        (r'Zašto obični BFS s popisom svih $k+1$ teleporta nije dovoljan?',
-         r'''
-<p>Za $n = k = 5000$ ima $2.5 \cdot 10^7$ ćelija i po $5000$ prijelaza – $10^{11}$ operacija. No BFS nikad ne treba dvaput obraditi istu ćeliju: kad iz $(x,y)$ „pometemo” odsječak dijagonale, zanimaju nas samo <strong>još neposjećene</strong> ćelije u njemu; posjećene (i neprohodne) treba preskočiti u $O(1)$ amortizirano.</p>
-'''),
-        (r'Kako preskakati posjećene ćelije na dijagonali?',
-         r'''
-<p>Svaku dijagonalu $d = x - y + n - 1$ linearno indeksiramo i držimo niz <code>nxt[p]</code> s union-find semantikom: <code>find(p)</code> vraća prvu neposjećenu poziciju $\ge p$ (na kraju svake dijagonale stoji stražar). Kad ćelija postane posjećena (ili je neprohodna od početka), postavimo <code>nxt[p] = p + 1</code>. Pometanje odsječka $[t_1, t_2]$: $p = \text{find}(t_1)$; dok je $p \le t_2$ posjeti ćeliju, stavi u red i skoči na $\text{find}(p+1)$. Svaka ćelija ulazi u red najviše jednom, a s kompresijom putova ukupni je trošak $O(n^2 \alpha)$.</p>
-'''),
-        (r'Što još treba paziti da BFS bude ispravan i dovoljno brz?',
-         r'''
-<p>Četiri susjeda obrađujemo obično (provjera granica i polja <code>vis</code>). Odsječke dijagonala stegnemo na dio unutar mreže; za neparne teleporte ishodište je $(y+1, x)$ pa zahtijeva $y + 1 \le n$. Neprohodne ćelije i početnu ćeliju označimo posjećenima prije BFS-a. Red je jedan niz od $n^2$ <code>int</code>-ova, <code>vis</code> je $n^2$ bajtova, <code>nxt</code> ima $n^2 + 2n$ zapisa – ukupno oko $225$ MB za $n = 5000$, unutar $1024$ MiB.</p>
-'''),
-    ],
     'tips': [
         r'''Rekurzivno zadane funkcije oblika $f_i = f_{i-1} \circ g$ raspiši za nekoliko $i$ i traži period: zamjena koordinata s pomakom ima period $2$, pa $f_{2j}$ i $f_{2j+1}$ imaju zatvorene formule.''',
         r'''<strong>BFS s intervalnim prijelazima:</strong> kad iz stanja vodi prijelaz u cijeli interval stanja, koristi „sljedeći neposjećeni” (DSU/pokazivače) po tom intervalu – svako stanje se otvara jednom, pa je ukupno $O(\text{stanja} \cdot \alpha)$.''',
@@ -648,24 +510,6 @@ PROBLEMS = [
 <p>Svi potrebni argumenti su oblika $\lfloor n/d \rfloor$ – ima ih $O(\sqrt n)$. Sumu po $k$ računaj po blokovima jednakih kvocijenata $\lfloor m/k \rfloor$; ukupno $O(n^{3/4})$.</p>
 ''',
     ],
-    'coach': [
-        (r'Definicija je $f(x) = 1 + \sum_{k=2}^{A} f(kx)$ uz $f(x) = 0$ za $x \gt n$. O čemu $f(x)$ zapravo ovisi?',
-         r'''
-<p>Član $f(kx)$ je nenul samo za $kx \le n$, tj. $k \le \lfloor n/x \rfloor =: m$. Nadalje, $f(kx)$ na isti način ovisi o $\lfloor n/(kx) \rfloor = \lfloor m/k \rfloor$ (standardni identitet za ugniježđena cjelobrojna dijeljenja). Dakle $f(x) = g(\lfloor n/x \rfloor)$ gdje je $g(0) = 0$ i $g(m) = 1 + \sum_{k=2}^{\min(m, A)} g(\lfloor m/k \rfloor)$; traži se $g(n)$.</p>
-'''),
-        (r'Koliko različitih vrijednosti $g$ se pojavljuje u rekurziji i zašto?',
-         r'''
-<p>Krenemo od $m = n$; djeca su $\lfloor n/k \rfloor$, a njihova djeca $\lfloor \lfloor n/k \rfloor / k' \rfloor = \lfloor n/(kk') \rfloor$ – opet oblik $\lfloor n/d \rfloor$. Skup $\{\lfloor n/d \rfloor : d \ge 1\}$ ima najviše $2\sqrt n$ elemenata: za $d \le \sqrt n$ ima ih $\sqrt n$, a za $d \gt \sqrt n$ kvocijent je $\lt \sqrt n$. Memoiziramo ih u dva niza: po vrijednosti $m$ kad je $m \le \sqrt n$, inače po $d = \lfloor n/m \rfloor$ (tada je $m = \lfloor n/d \rfloor$).</p>
-'''),
-        (r'Kako izračunati $\sum_{k=2}^{\min(m,A)} g(\lfloor m/k \rfloor)$ brže nego u $O(m)$?',
-         r'''
-<p>Kvocijent $q = \lfloor m/k \rfloor$ konstantan je za $k \in [k, \lfloor m/q \rfloor]$, pa sumu računamo po blokovima: $(k_2 - k + 1) \cdot g(q)$, gdje je $k_2 = \min(\lfloor m/q \rfloor, \min(m, A))$. Blokova je $O(\sqrt m)$. Gornja granica $A = 20210926$ bitna je samo za $m \gt A$, tj. za $m = \lfloor n/d \rfloor$ s $d \le 49$.</p>
-'''),
-        (r'Kolika je ukupna složenost?',
-         r'''
-<p>Za argumente $m \le \sqrt n$ trošimo $\sum_{m \le \sqrt n} \sqrt m = O(n^{3/4})$; za $m = \lfloor n/d \rfloor \gt \sqrt n$ trošimo $\sum_{d \le \sqrt n} \sqrt{n/d} = O(n^{3/4})$. Za $n = 10^9$ to je reda $10^7$ operacija, a rekurzija je duboka najviše $O(\log n)$.</p>
-'''),
-    ],
     'tips': [
         r'''Kad se funkcija poziva na $\lfloor n/x \rfloor$, $\lfloor n/(kx) \rfloor, \dots$, gotovo uvijek pomaže identitet $\lfloor \lfloor n/a \rfloor / b \rfloor = \lfloor n/(ab) \rfloor$: sve vrijednosti žive u skupu $\{\lfloor n/d \rfloor\}$ veličine $O(\sqrt n)$.''',
         r'''Memoizacija „po $\lfloor n/d \rfloor$” u dva niza (mali argumenti izravno, veliki preko $d$) izbjegava <code>unordered_map</code> i njegove konstante.''',
@@ -720,24 +564,6 @@ PROBLEMS = [
         r'''
 <p>Sva dostižna stanja su oblika $n \cdot 2^a 3^b 5^c 7^d \le N$ (množitelji $d + 1 \in \{2, \dots, 10\}$ su 7-glatki). Takvih brojeva do $10^{18}$ ima nekoliko desetaka tisuća – memoiziraj po $(a, b, c, d)$.</p>
 ''',
-    ],
-    'coach': [
-        (r'Kako postaviti jednadžbu za očekivani broj poteza $E(n)$?',
-         r'''
-<p>Uvjetujemo po prvom potezu. Ako $n$ ima $k$ znamenki, svaka se bira s vjerojatnošću $1/k$ (znamenke se biraju po pozicijama, jednake znamenke se broje višestruko), pa je $E(n) = 1 + \frac{1}{k}\sum_{\text{pozicije}} E(n(d+1))$, uz $E(m) = 0$ za $m \gt N$ (proces je već završio). Za $n = 1$, $N = 10$: $E(1) = 1 + E(2)$, $E(2) = 1 + E(3)$, …, $E(9) = 1 + E(10)$, $E(10) = ?$ – tu ulazi znamenka $0$.</p>
-'''),
-        (r'Znamenka $0$ vraća isti $n$. Kako se riješiti $E(n)$ na desnoj strani?',
-         r'''
-<p>Ako je $z$ znamenki jednako $0$, jednadžba glasi $E(n) = 1 + \frac{z}{k}E(n) + \frac{1}{k}\sum_{d \ne 0} E(n(d+1))$. Prebacimo: $E(n)\,(1 - z/k) = 1 + \frac1k \sum_{d\ne0} E(n(d+1))$, tj. $E(n) = \dfrac{k + \sum_{d \ne 0} E(n(d+1))}{k - z}$. Nazivnik $k - z \ge 1$ jer vodeća znamenka nije $0$. Modulo $998244353$ dijeljenje je množenje inverzom od $k - z \le 19$. Provjera na primjeru $n = 1$, $N = 10$: $E(6) = (1 + E(42))/1 = 1$, $E(3) = 1 + E(12) = 1$, $E(2) = 1 + E(6) = 2$, $E(1) = 1 + E(2) = 3$, kako i piše u primjeru.</p>
-'''),
-        (r'Koliko stanja rekurzija posjećuje i kako ih memoizirati bez hash-tablice?',
-         r'''
-<p>Svaki potez množi $n$ s $d + 1 \in \{2, 3, 4, 5, 6, 7, 8, 9, 10\}$, a to su brojevi oblika $2^a 3^b 5^c 7^d$. Zato je svako stanje $n \cdot 2^a 3^b 5^c 7^d \le N \le 10^{18}$, s $a \le 59$, $b \le 37$, $c \le 25$, $d \le 21$. Različitih 7-glatkih brojeva do $10^{18}$ ima nekoliko desetaka tisuća, a stanje je jednoznačno određeno četvorkom $(a,b,c,d)$ – memoiziramo u 4D polju s „pečatom” broja testa (bez brisanja između $T \le 200$ testova).</p>
-'''),
-        (r'Kako ostati u 64 bita i koliko sve to traje?',
-         r'''
-<p>Prije množenja $n \cdot (d+1)$ provjeri $n \gt N / (d+1)$ – tada je umnožak $\gt N$ i $E = 0$, bez prelijevanja (<code>unsigned long long</code>). Po stanju radimo $O(19)$ operacija (znamenke i rekurzivni pozivi), pa je ukupno $O(T \cdot \#\text{stanja} \cdot 19)$, u praksi ispod $0.5$ s za $T = 200$ najgorih testova ($n = 1$, $N = 10^{18}$).</p>
-'''),
     ],
     'tips': [
         r'''Očekivanja s „prijelazom u samog sebe” (znamenka $0$, promašaj, ponavljanje) rješavaj algebarski: $E = 1 + pE + \dots \Rightarrow E = \frac{1 + \dots}{1 - p}$; modulo prost broj to je množenje inverzom.''',
@@ -797,24 +623,6 @@ PROBLEMS = [
 <p>$S[v][j]$ = leksikografski najmanji niz listova podstabla $v$ s točno $j$ zamjena u podstablu. Sve varijante podstabla imaju istu duljinu, pa je za fiksnu raspodjelu zamjena među djecu najbolja konkatenacija najboljih dijelova; za vrh $v$ isprobaj i redoslijed s zamjenom i bez nje.</p>
 ''',
     ],
-    'coach': [
-        (r'Zamjene se izvode točno $m$ puta. Što je zapravo bitno na kraju?',
-         r'''
-<p>Konačni raspored listova ovisi samo o tome koji su unutarnji vrhovi zamijenjeni <em>neparan</em> broj puta – skup $F$. Skup $F$ je dostižan s točno $m$ zamjena ako i samo ako je $|F| \le m$ i $m - |F|$ paran: preostale $m - |F|$ zamjene odigramo u parovima na bilo kojem unutarnjem vrhu (postoji, jer $m \ge 1$ povlači $n \ge 3$). Obrat: svaka zamjena mijenja parnost ukupnog broja, pa je $|F| \equiv m$, a $|F| \le m$ očito.</p>
-'''),
-        (r'Zašto se problem razbija po podstablima i što točno pamtimo?',
-         r'''
-<p>Niz listova podstabla $v$ je konkatenacija nizova lijevog i desnog djeteta (u zamijenjenom redoslijedu ako je $v \in F$). Pamtimo $S[v][j]$ = leksikografski najmanji niz listova podstabla $v$ koji se može dobiti s točno $j$ zamijenjenih vrhova <em>unutar</em> podstabla, za $0 \le j \le \min(\text{broj unutarnjih vrhova}, m)$.</p>
-'''),
-        (r'Zašto smijemo uzeti „najbolji lijevi dio ++ najbolji desni dio” umjesto da gledamo sve kombinacije?',
-         r'''
-<p>Svi nizovi podstabla $l$ imaju istu duljinu (broj listova podstabla je fiksan). Leksikografska usporedba dviju konkatenacija $A \,{+}{+}\, B$ i $A' \,{+}{+}\, B'$ s $|A| = |A'|$ najprije uspoređuje $A$ i $A'$, a tek pri jednakosti $B$ i $B'$. Zato je za fiksni $a$ najbolji izbor $S[l][a] \,{+}{+}\, S[r][j-a]$ (bez zamjene u $v$) odnosno $S[r][a] \,{+}{+}\, S[l][j-1-a]$ (sa zamjenom u $v$); $S[v][j]$ je minimum tih kandidata po svim $a$.</p>
-'''),
-        (r'Koliko to košta i kako stati u 64 MiB?',
-         r'''
-<p>Za vrh $v$ s $L_v$ listova i $I_v$ unutarnjih vrhova tablica $S[v]$ ima $\min(I_v, m) + 1$ nizova duljine $L_v$; gradnja košta $O(m \cdot \min(I_v, m) \cdot L_v)$. Za $n \le 1000$ ($\le 500$ listova, $m \le 499$) najgori slučajevi (dugačka „gusjenica” ili puno stablo) ostaju daleko ispod $10^9$ jednostavnih operacija, a mjerenja daju $\lt 0.1$ s. Memorija: tablice djece brišemo čim je roditelj izračunat, pa istodobno živi tek $O(\text{dubina})$ tablica – ukupno nekoliko MB.</p>
-'''),
-    ],
     'tips': [
         r'''Kad se operacija poništava sama sa sobom (zamjena, XOR), „točno $m$ puta” znači „najviše $m$ puta uz istu parnost” – provjeri postoji li mjesto na kojem se višak može potrošiti.''',
         r'''Leksikografski minimum konkatenacije dijelova <em>fiksnih duljina</em> je konkatenacija minimuma dijelova; kad duljine nisu fiksne, ta tvrdnja pada.''',
@@ -869,24 +677,6 @@ PROBLEMS = [
         r'''
 <p>Dijagonala kvadrata $s \times s$ ($s = \min(N, M)$) napuni cijeli kvadrat. Preostali „rep” pokrij tako da u zadnjem retku (ili stupcu) napuniš svaku drugu ćeliju, počevši od kraja.</p>
 ''',
-    ],
-    'coach': [
-        (r'Koja se veličina lijepo ponaša pod pravilom „ćelija s barem dva puna susjeda se puni”?',
-         r'''
-<p>Opseg $P$ skupa punih ćelija: broj parova (puna ćelija, njezin brid) kojima je na drugoj strani prazna ćelija ili rub matrice. Kad se napuni ćelija s $t \ge 2$ punih susjeda, ona donosi $4 - t$ novih rubnih bridova, a poništava $t$ starih, pa je $\Delta P = 4 - 2t \le 0$. Opseg <strong>nikad ne raste</strong>.</p>
-'''),
-        (r'Kako iz toga dobiti donju granicu za broj početnih ćelija $c$?',
-         r'''
-<p>Na početku je $P \le 4c$ (svaka ćelija ima $4$ brida). Na kraju je puna cijela matrica, pa je $P = 2(N + M)$. Iz monotonosti $2(N+M) \le 4c$, tj. $c \ge (N+M)/2$, dakle $c \ge \lceil (N+M)/2 \rceil$ jer je $c$ cijeli broj.</p>
-'''),
-        (r'Kako dijagonala puni kvadrat, i zašto je to dobra baza konstrukcije?',
-         r'''
-<p>U kvadratu $s \times s$ napunimo $(i, i)$ za $i = 0, \dots, s-1$. Ćelija $(i, j)$ s $|i - j| = t \ge 1$ ima susjede $(i, j \mp 1)$ i $(i \pm 1, j)$ (prema dijagonali) na udaljenosti $t - 1$ od dijagonale; indukcijom po $t$ oni su puni, pa se puni i $(i, j)$. Dijagonala troši $s$ ćelija za kvadrat čija je „polovica opsega” $s$ – točno onoliko koliko donja granica dopušta.</p>
-'''),
-        (r'Kako riješiti ostatak kad je $N \ne M$, a da ukupno bude točno $\lceil (N+M)/2 \rceil$?',
-         r'''
-<p>Neka je $N \le M$, $s = N$. U zadnjem retku napunimo stupce $M-1, M-3, \dots$ dok su $\ge s$. Stupac $s - 1$ je pun (kvadrat). Ćelija zadnjeg retka u stupcu $j \ge s$ koja nije početna ima oba horizontalna susjeda puna (početna ili iz kvadrata), pa se cijeli zadnji redak napuni; zatim se stupci $s, s+1, \dots$ pune odozdo prema gore jer ćelija $(i, j)$ ima puna $(i+1, j)$ i $(i, j-1)$. Broj početnih ćelija je $s + \lceil (M - s)/2 \rceil = \lceil (N+M)/2 \rceil$. Za $N \gt M$ simetrično u zadnjem stupcu.</p>
-'''),
     ],
     'tips': [
         r'''<strong>Monotona veličina = donja granica.</strong> Za procese širenja u mreži (perkolacija, „bootstrap” punjenje) potraži veličinu koja pod pravilom ne raste – opseg, broj komponenata, zbroj po rubu – i usporedi početnu i konačnu vrijednost.''',
@@ -943,24 +733,6 @@ PROBLEMS = [
 <p>Za $y \le x$ odgovor je $x - y$. Za $y \gt x$ usporedi $u_x = c_x - r_x$ i $u_y = c_y - r_y$: ako je $u_x \ge u_y$, skoči do retka $r_y$ i spusti se u retku; inače prvo siđi na kraj prethodnog retka (dijagonala $u = 0$), pa skoči i spusti se.</p>
 ''',
     ],
-    'coach': [
-        (r'Kako „ukrotiti” operaciju $x \mapsto x + \lfloor \sqrt{2x} + 1.5 \rfloor$?',
-         r'''
-<p>Poredamo brojeve u trokut: redak $r$ čine brojevi $T(r-1) + 1, \dots, T(r)$, $T(r) = \frac{r(r+1)}{2}$; broj $x = T(r-1) + c$ ima redak $r$ i stupac $c \in [1, r]$. Za takav $x$ je $r^2 - r + 2 \le 2x \le r^2 + r$, a $(r - 0.5)^2 = r^2 - r + 0.25$ i $(r + 0.5)^2 = r^2 + r + 0.25$, pa je $r - 0.5 \le \sqrt{2x} \lt r + 0.5$, tj. $\lfloor \sqrt{2x} + 1.5 \rfloor = r + 1$. Skok vodi u $x + r + 1 = T(r) + c + 1$, dakle iz $(r, c)$ u $(r+1, c+1)$: <em>jedan redak niže, ista dijagonala</em> $u = c - r$.</p>
-'''),
-        (r'A operacija $x - 1$? Što se događa s retkom i dijagonalom?',
-         r'''
-<p>Iz $(r, c)$ s $c \gt 1$ idemo u $(r, c-1)$: redak isti, $u$ se smanji za $1$. Iz $(r, 1)$ idemo u $T(r-1) = (r-1, r-1)$: redak se smanji za $1$, a $u$ skoči s $1 - r$ na $0$ („omotavanje”). Skok povećava redak za $1$ i čuva $u$; dekrement čuva redak ili ga smanjuje za $1$. Zato je za put od $x$ do $y$ broj skokova $J$ i broj omotavanja $W$ vezan s $J - W = r_y - r_x$.</p>
-'''),
-        (r'Zašto je za $y \le x$ odgovor $x - y$, a za $y \gt x$ i $u_x \ge u_y$ odgovor $2(r_y - r_x) + (c_x - c_y)$?',
-         r'''
-<p>Za $y \le x$ svaki skok samo povećava vrijednost, pa treba barem $x - y$ dekremenata; toliko i dostaje. Za $y \gt x$ neka put ima $J$ skokova i $D$ dekremenata, od čega $W$ omotavanja. Dijagonala se mijenja samo dekrementima: običan je smanji za $1$, omotavanje u retku $r'$ poveća je za $r' - 1 \ge 1$. Dakle $D = (u_x - u_y) + W + \sum (\text{dobici}) \ge (u_x - u_y) + 2W$, a ukupno $J + D \ge (r_y - r_x) + (u_x - u_y) + 3W$. Minimum je za $W = 0$: $(r_y - r_x) + (u_x - u_y) = 2(r_y - r_x) + c_x - c_y$, a postiže se s $r_y - r_x$ skokova pa $c_x + (r_y - r_x) - c_y \ge 0$ dekremenata unutar retka $r_y$.</p>
-'''),
-        (r'Što kad je $u_x \lt u_y$, tj. $y$ je na dijagonali „desno” od $x$?',
-         r'''
-<p>Dijagonalu možemo povećati samo omotavanjem, pa je $W \ge 1$. Prvo omotavanje događa se u nekom retku $r_1 \ge r_x$ (prije njega redak samo raste), s dobitkom $r_1 - 1 \ge r_x - 1$. Iz ocjene $J + D = (r_y - r_x) + (u_x - u_y) + 2W + \sum(\text{dobici})$ dobivamo $J + D \ge (r_y - r_x) + (u_x - u_y) + 2 + (r_x - 1) = c_x + (r_y - r_x + 1) + (r_y - c_y)$, uz jednakost za $W = 1$ i $r_1 = r_x$. Taj put postoji: $c_x - 1$ dekremenata do $(r_x, 1)$, jedno omotavanje na $(r_x - 1, r_x - 1)$, $r_y - r_x + 1$ skokova do $(r_y, r_y)$ i $r_y - c_y$ dekremenata. (Ovdje je $c_x \lt r_x$, pa je $r_x \ge 2$ i omotavanje ne izlazi iz prirodnih brojeva.)</p>
-'''),
-    ],
     'tips': [
         r'''Operacije s $\lfloor \sqrt{\cdot} \rfloor$ često imaju skrivenu strukturu trokutnih brojeva: provjeri kamo operacija vodi brojeve $T(r-1)+1, \dots, T(r)$ i traži invarijantu (ovdje dijagonala $c - r$).''',
         r'''Donje granice u ovakvim „najmanji broj operacija” zadacima dokazuj knjigovodstvom: izrazi ukupni pomak dvaju parametara (redak, dijagonala) preko broja operacija svake vrste i minimiziraj.''',
@@ -1012,24 +784,6 @@ PROBLEMS = [
         r'''
 <p>Centroidna dekompozicija daje svakom vrhu razinu (dubinu u centroidnom stablu), najviše $\lfloor \log_2 500 \rfloor + 1 = 9$ razina. Briši razine od najdublje prema korijenu: dva vrha iste razine razdvaja centroid manje razine koji je još prisutan.</p>
 ''',
-    ],
-    'coach': [
-        (r'Što operacija radi s grafom? Kako opisati bridove nakon brisanja skupa $S$?',
-         r'''
-<p>Tvrdnja: nakon brisanja skupa $S$ (u bilo kojem broju operacija), preostali vrhovi $x \ne y$ su susjedni točno kad su <em>svi unutarnji vrhovi puta $x \to y$ u izvornom stablu</em> u $S$. Dokaz indukcijom po broju izbrisanih vrhova: brisanjem $v$ novi brid $x$–$y$ nastaje samo za susjede $x, y$ od $v$, tj. kad su putovi $x \to v$ i $v \to y$ imali sve unutarnje vrhove izbrisane – tada i put $x \to y$ (koji u stablu prolazi kroz $v$, jer je $v$ jedini novi izbrisani vrh na spoju) ima sve unutarnje vrhove izbrisane. Obrat je isti argument unatrag; višestruki bridovi ne mijenjaju susjedstvo.</p>
-'''),
-        (r'Koji je uvjet da skup vrhova smijemo izbrisati u istoj operaciji?',
-         r'''
-<p>Odabrani vrhovi moraju biti međusobno nesusjedni u <em>trenutnom</em> grafu, tj. za svaka dva odabrana $x, y$ na putu $x \to y$ u stablu mora postojati vrh koji <strong>još nije izbrisan</strong>. Pri tome brisanje unutar iste operacije ne smeta (zadatak jamči da redoslijed u operaciji nije bitan – nesusjednost se provjerava prije operacije).</p>
-'''),
-        (r'Zašto centroidna dekompozicija daje dobar redoslijed, i zašto stane u 10 operacija?',
-         r'''
-<p>Centroid $c$ dijeli komponentu na dijelove veličine $\le n/2$; rekurzivno svaki vrh dobiva razinu $=$ dubina u centroidnom stablu. Za $n \le 500$ veličine komponenata su $500, 250, 125, 62, 31, 15, 7, 3, 1$, dakle najviše $9$ razina $\le 10$. Ako su $x, y$ iste razine $\ell$, u centroidnom stablu imaju najbližeg zajedničkog pretka $c$ razine $\lt \ell$; $x$ i $y$ su bili u komponenti od $c$ i razdvojilo ih je uklanjanje $c$, pa $c$ leži na putu $x \to y$ u stablu. Brišemo razine od najveće prema $0$: kad brišemo razinu $\ell$, vrh $c$ (razina $\lt \ell$) još postoji, pa $x$ i $y$ nisu susjedni.</p>
-'''),
-        (r'Kako to izgleda u kodu?',
-         r'''
-<p>Standardna centroidna dekompozicija u $O(n \log n)$ (za $n \le 500$ i naivno $O(n^2)$ prolazi): izračunaj veličine podstabala, nađi centroid (vrh čije su sve „strane” $\le n/2$), zapiši mu razinu, označi ga uklonjenim i rekurzivno obradi susjedne komponente s razinom $+1$. Ispiši broj razina $L$, pa za $\ell = L-1, \dots, 0$ popis vrhova razine $\ell$.</p>
-'''),
     ],
     'tips': [
         r'''Operacija „izbriši vrh i spoji mu susjede” (eliminacija vrha) uvijek ima opis preko puteva: $x$ i $y$ su spojeni kad su svi vrhovi između njih eliminirani. Isti argument stoji iza eliminacijskih stabala, treewidth-a i Gaussove eliminacije na grafovima.''',

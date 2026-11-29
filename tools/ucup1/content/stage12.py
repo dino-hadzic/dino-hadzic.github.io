@@ -26,28 +26,6 @@ PROBLEMS = [
         r'''<p>Boja vrha $v$ na kraju ovisi samo o tome koliko je listova iz podstabla vrha $v$ odabrano — točnije, o <em>parnosti</em> tog broja.</p>''',
         r'''<p>DP po stablu sa stanjem (vrh, parnost broja odabranih listova u podstablu). Kako se spajaju djeca? Parnosti djece se zbrajaju modulo $2$.</p>''',
     ],
-    'coach': [
-        ('Što se točno događa s vrhom $v$ kad odaberemo neki list $x$?',
-         r'''
-<p>Boja vrha $v$ promijeni se točno onda kad put od korijena do $x$ prolazi kroz $v$, a to je točno onda kad je $x$ u podstablu vrha $v$. Dakle, nakon svih operacija vrh $v$ je promijenio boju onoliko puta koliko je odabranih listova (s ponavljanjem) u njegovu podstablu. Boja ovisi samo o tom broju, ne o redoslijedu.</p>
-'''),
-        ('Ima li smisla isti list odabrati dvaput? Koja je veličina koja jedino odlučuje o boji?',
-         r'''
-<p>Dva odabira istog lista promijene svaki vrh na putu dvaput – to je identitet. Zato je za svaki list bitno samo je li odabran neparan broj puta ($1$) ili paran ($0$), a za vrh $v$ bitna je samo <em>parnost</em> $p_v$ broja odabranih listova u podstablu. Konačna boja je $A_v \oplus p_v$. Time smo beskonačan prostor nizova operacija sveli na $2^{\#\text{listova}}$ konačnih izbora, a i to je previše za pretragu – treba struktura.</p>
-'''),
-        ('Kako je parnost $p_v$ unutarnjeg vrha povezana s parnostima njegove djece?',
-         r'''
-<p>Skup listova u podstablu vrha $v$ disjunktna je unija skupova listova podstabala djece, pa je broj odabranih listova zbroj po djeci, a parnost zbroja je XOR parnosti: $p_v = \bigoplus_c p_c$. To je lokalno pravilo – odluka o podstablu vrha $v$ komunicira s ostatkom stabla isključivo kroz jedan bit $p_v$. Upravo takva situacija poziva na dinamičko programiranje po stablu s tim bitom kao stanjem.</p>
-'''),
-        ('Zašto je stanje (vrh, parnost) dovoljno – ne gubimo li informaciju o tome koji su listovi odabrani?',
-         r'''
-<p>Broj crnih vrhova u podstablu vrha $v$ ovisi samo o odabirima unutar podstabla, a utjecaj tih odabira na vrhove <em>izvan</em> podstabla (na pretke) ide samo preko $p_v$. Dvije konfiguracije s istom parnošću $p_v$ jednako djeluju na ostatak stabla, pa je od njih dovoljno pamtiti bolju: $dp[v][p]$ = najveći broj crnih vrhova u podstablu uz parnost $p$. Djecu spajamo kao „ruksak po parnosti”: $new[x \oplus y] = \max(cur[x] + dp[c][y])$, a na kraju dodamo $[A_v \oplus p = 1]$ za sam vrh $v$.</p>
-'''),
-        ('Koliko to košta i na što treba paziti u implementaciji?',
-         r'''
-<p>Svaki vrh spaja se s roditeljem u $O(1)$ (četiri kombinacije parnosti), pa je ukupno $O(N)$. Za $N = 10^5$ i lančasto stablo rekurzija može biti duboka $10^5$, pa je sigurnije obraditi vrhove u obrnutom BFS redoslijedu. Rubni slučaj: korijen nije list čak ni kad ima samo jedno dijete (uvjet $N \ge 2$ to jamči), a nedostižne kombinacije parnosti označavamo s $-\infty$.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Operacija primijenjena dvaput = identitet</strong> je znak da su bitne samo parnosti. Čim to vidiš, prostor stanja pada s „koliko puta” na jedan bit po objektu.''',
         r'''Kad se odluke u podstablu prema ostatku stabla „vide” samo kroz malu sažetu informaciju (jedan bit, jedan broj), to je točno stanje za DP po stablu; spajanje djece je konvolucija po toj informaciji.''',
@@ -101,24 +79,6 @@ PROBLEMS = [
     'hints': [
         r'''<p>Iznos je uvijek manji od $10^4$, a stanje ovisi samo o multiskupu znamenki. DP po trgovinama s iznosom u novčaniku kao stanjem ima $100 \cdot 10^4$ stanja.</p>''',
         r'''<p>Da bi prijelazi bili jednostavni, normaliziraj stanje: uvijek pamti <em>najveći</em> broj koji se može dobiti permutacijom znamenki (on predstavlja cijelu klasu). Pri kupnji prođi sve permutacije $k$ tog broja s $k \ge A_i$.</p>''',
-    ],
-    'coach': [
-        ('Što je zapravo „stanje” novčanika ako je čarolija besplatna i neograničena?',
-         r'''
-<p>Ako u novčaniku imamo $j$ jena, u svakom trenutku možemo prijeći u bilo koji broj $k$ s istim multiskupom znamenki (vodeće nule ispadaju). Dakle iznosi $120$, $201$, $12$ i ostale permutacije potpuno su zamjenjivi: sve što se može učiniti iz jednog može se i iz drugoga. Pravo stanje nije broj, nego <em>klasa</em> brojeva s istim znamenkama; najprirodniji predstavnik klase je najveći broj u njoj, $m(j)$ (znamenke silazno).</p>
-'''),
-        ('Zašto ne možemo jednostavno biti pohlepni – uvijek kupiti kad možemo, ili uvijek platiti najvećom permutacijom?',
-         r'''
-<p>Kupnja mijenja znamenke ostatka, a one određuju što ćemo moći platiti kasnije. Primjer iz zadatka: s $120$ i cijenama $142, 90$ plaćamo $142$ iz $201$ (ne iz najveće permutacije $210$!) jer ostatak $59 \to 95 \ge 90$, dok $210 - 142 = 68 \to 86 < 90$. Dakle izbor permutacije pri plaćanju i odluka „kupiti ili preskočiti” imaju posljedice na budućnost – to je klasičan signal za dinamičko programiranje po redoslijedu trgovina.</p>
-'''),
-        ('Koliko stanja ima DP i jesu li prijelazi dovoljno jeftini?',
-         r'''
-<p>Iznos je uvijek $< 10^4$ (nikad ne raste), pa ima najviše $10^4$ mogućih vrijednosti, a još manje kanonskih klasa. $dp[i][j]$ = najveći broj kupljenih proizvoda nakon $i$ trgovina s kanonskim iznosom $j$. Prijelazi iz $dp[i][j]$: preskoči trgovinu ili za svaku permutaciju $k$ znamenki broja $j$ s $k \ge A_i$ kupi i prijeđi u $m(k - A_i)$. Broj ima najviše $4$ znamenke, pa permutacija ima najviše $4! = 24$; ukupno $\le 100 \cdot 10^4 \cdot 24 = 2.4 \cdot 10^7$ operacija.</p>
-'''),
-        ('Gdje se lako pogriješi s vodećim nulama?',
-         r'''
-<p>Skup permutacija treba računati iz zapisa broja <em>bez</em> dopunjavanja nulama. Iz $120$ smijemo dobiti $12$ (nula je znamenka i ide na početak), ali iz $12$ ne smijemo dobiti $120$ – nema nule među znamenkama. Ako broj dopunimo na četiri znamenke ($0012$), lažno dobivamo $1200$ i odgovor postaje prevelik (upravo to ruši službene primjere). Zato je $m(12) = 21$, a ne $2100$.</p>
-'''),
     ],
     'tips': [
         r'''Kad je neka operacija <strong>besplatna i reverzibilna</strong>, stanja koja ona povezuje su ekvivalentna: odaberi kanonskog predstavnika klase (npr. sortirane znamenke) i DP vodi samo po predstavnicima.''',
@@ -177,28 +137,6 @@ PROBLEMS = [
     'hints': [
         r'''<p>Jedna instrukcija najviše udvostručuje duljinu niza, pa je $L \ge \lceil \log_2 N \rceil$. No četiri procesora ne mogu u $\lceil \log_2 N \rceil$ koraka proizvesti svih $N$ prefiksa — treba prebrojati koliko se nizova može dovršiti.</p>''',
         r'''<p>Optimalne vrijednosti za $N \le 16$: $L = 1$ za $N = 2$; $2$ za $3\text{–}4$; $3$ za $5\text{–}8$; $4$ za $9\text{–}11$; $5$ za $12\text{–}13$; $6$ za $14\text{–}16$. Dovoljno je ručno ili pretraživanjem konstruirati rješenja za $N = 2, 4, 8, 11, 13, 16$ (rješenje za veći $N$ vrijedi za manji).</p>''',
-    ],
-    'coach': [
-        ('Koje su očite donje granice za broj instrukcija $L$?',
-         r'''
-<p>Prva: jedno spajanje najviše udvostručuje duljinu niza, pa je nakon $L$ instrukcija svaka varijabla duga najviše $2^L$; kako treba izgraditi $A[N]$ duljine $N$, vrijedi $L \ge \lceil \log_2 N \rceil$. Druga, gruba: mora nastati $N - 1$ novih prefiksa, a instrukcija proizvodi najviše $4$ niza, pa $L \ge \lceil (N-1)/4 \rceil$. Za $N \le 8$ prva je granica jača i dostiže se klasičnom paralelnom prefiksnom shemom; za $N \ge 9$ obje su preslabe – pravi je odgovor veći.</p>
-'''),
-        ('Zašto četiri procesora ne mogu dovršiti jedan prefiks po procesoru po koraku? Koje intervale je uopće korisno graditi?',
-         r'''
-<p>Spajanjem nastaje prefiks $[1, i]$ samo iz $[1, d]$ i $[d+1, i]$, pa su korisni samo <em>intervali</em>, i to na dva načina: ili produžujemo već gotov prefiks, ili gradimo „desni komad” $[d+1, i]$ koji sam nije prefiks. Svaki desni komad duljine $\ge 2$ košta dodatna spajanja koja ne proizvode nijedan prefiks. Ako pak prefikse gradimo samo produžujući prethodni prefiks za po jedan element, oni ovise jedan o drugome u lancu i treba $N - 1$ koraka. Optimum balansira ta dva troška – to je ideja dokaza donje granice $\frac{2}{5}(N-1)$ (vidi tešku verziju D).</p>
-'''),
-        ('Kako iz donjih granica nastaje tablica $L(N)$ za $N \le 16$?',
-         r'''
-<p>$L = \max(\lceil \log_2 N \rceil, \lceil 2(N-1)/5 \rceil)$: za $N = 2$ to je $1$; $N = 3, 4$: $2$; $N = 5..8$: $3$; $N = 9, 10, 11$: $\lceil 16/5 \rceil = \dots = \lceil 20/5 \rceil = 4$; $N = 12, 13$: $5$; $N = 14, 15, 16$: $6$. To je točno tablica iz službenog rješenja. Program za veći $N$ s istim $L$ vrijedi i za manji $N$ (uvjet za $i > N$ nikome ne smeta), pa je dovoljno znati konstrukcije za $N = 2, 4, 8, 11, 13, 16$ – ili jednu opću konstrukciju koja radi za svaki $N$.</p>
-'''),
-        ('Kako izgleda konstrukcija koja tu granicu stvarno dostiže?',
-         r'''
-<p>Niz podijelimo na $L + 1$ blokova, prvi je $\{1\}$. U svakom bloku $t$ lančano računamo unutarnje prefikse $[l_t, x]$ (jedno spajanje po koraku, gotovo do koraka $t - 2$), u koraku $t - 1$ jedan procesor spoji globalni prefiks $[1, r_{t-1}]$ s cijelim blokom $[l_t, r_t]$, a ostatak bloka dovršava se kasnije spajanjima $[1, r_{t-1}] + [l_t, x]$. Ukupno spajanja je $L + 2(N - 1 - L) = 2N - 2 - L$, što stane u $4L$ slotova točno kad je $L \ge 2(N-1)/5$. Blokovi trebaju biti duljine oko $2.5$ i ne dulji od $t - 1$ (lanac mora stati u dostupne korake).</p>
-'''),
-        ('Kako biti siguran da je ispis ispravan kad postoji mnogo valjanih programa?',
-         r'''
-<p>Ne uspoređujemo s jednim „točnim” izlazom, nego napišemo <em>checker</em>: simulira sve $2000$ varijabli i $4$ procesora (sva čitanja prije svih pisanja u instrukciji), provjeri $A[i] = (1, \dots, i)$ za $i \le N$ i usporedi $L$ s formulom. Za $N \le 16$ takvu provjeru napravimo za svih $15$ vrijednosti – to je iscrpna verifikacija.</p>
-'''),
     ],
     'tips': [
         r'''Kod konstruktivnih zadataka „minimalan broj koraka” prvo izvedi <strong>više neovisnih donjih granica</strong> (informacijsku poput $\log_2$, brojačku poput „koliko objekata mora nastati”) – prava vrijednost je često maksimum nekoliko takvih granica, a tablica u tekstu odaje koja gdje prevladava.''',
@@ -267,28 +205,6 @@ PROBLEMS = [
         r'''<p>Očita donja granica je $\lceil \log_2 N \rceil$. Druga dolazi iz brojanja operacija: svaki prefiks $[1, i]$ nastaje jednim spajanjem, a spajanje $[1, i]$ ovisi o prethodno izračunatom $[1, d]$ — ta ovisnost čini lanac. Pokušaj dokazati $L \ge \frac{2}{5}(N - 1)$.</p>''',
         r'''<p>Ključ dokaza: neka $S$ bude ukupan broj spajanja ($L \ge S / 4$), a $A$ broj prefiksa $[1, i]$ koji se koriste u „stablu” izgradnje $[1, N]$ ($L \ge A - 1$ zbog lanca ovisnosti). Pokaži $(N - 1) + (N - A) \le S$ i kombiniraj.</p>''',
         r'''<p>Konstrukcija: podijeli niz na $L + 1$ blokova. Za svaki blok računaj njegove unutarnje prefikse, a paralelno „vuci” globalni prefiks do kraja bloka — jedan korak zaostatka po bloku. Blokove čini što duljima dok god globalni prefiks stiže napredovati.</p>''',
-    ],
-    'coach': [
-        ('Koje nizove je uopće korisno graditi i kako izgleda „povijest” prefiksa $[1, N]$?',
-         r'''
-<p>Ako je $\mathrm{concat}(x, y)$ interval $[l, r]$, onda je $x = [l, d]$ i $y = [d+1, r]$ – dakle sve što sudjeluje u gradnji prefiksa i samo je interval. Ako još dopustimo (kao relaksaciju koja može samo pomoći) da svi izgrađeni nizovi ostaju dostupni i da se svaki interval gradi najviše jednom, gradnja $[1, N]$ postaje binarno stablo $T$: listovi su $[i, i]$, svaki unutarnji čvor $[l, r]$ ima djecu $[l, d]$ i $[d+1, r]$. Ono ima $N - 1$ unutarnjih čvorova, dakle $N - 1$ spajanja, i svi su mu intervali međusobno ugniježđeni ili disjunktni.</p>
-'''),
-        ('Zašto ne možemo jednostavno paralelizirati – koja je veličina koja mora rasti sekvencijalno?',
-         r'''
-<p>Prefiksi $[1, i]$ koji se nalaze u $T$ čine lanac od korijena prema listu $[1, 1]$: roditelj prefiksa je opet prefiks (sadrži ga i počinje s $1$). Svaki se prefiks u lancu gradi iz prethodnog, pa se gradi u strogo kasnijem koraku. Ako lanac ima $A$ članova, treba barem $A - 1$ koraka: $L \ge A - 1$. Dugačak lanac znači malo posla izvan $T$, ali mnogo sekvencijalnih koraka.</p>
-'''),
-        ('Što se događa s prefiksima koji nisu u $T$ i kako to kombinirati u jednu nejednakost?',
-         r'''
-<p>Svih $N$ prefiksa mora nastati. $A$ ih je u $T$ (uključujući list $[1,1]$), a preostalih $N - A$ nije – svaki od njih zahtijeva vlastito spajanje koje nije među $N - 1$ spajanja stabla $T$. Ukupan broj spajanja $S$ stoga zadovoljava $S \ge (N - 1) + (N - A)$, tj. $A \ge 2N - 1 - S$. Kombiniramo s $L \ge A - 1 \ge 2N - 2 - S$ i s očitim $L \ge S/4$ (četiri spajanja po instrukciji). Minimum od $\max(S/4,\ 2N-2-S)$ po $S$ postiže se kad su jednaki, $S = \frac{8(N-1)}{5}$, i iznosi $\frac{2}{5}(N-1)$.</p>
-'''),
-        ('Kako konstruirati program koji tu granicu dostiže, tj. ima točno $L + 1$ prefiksa u lancu i točno $2N - 2 - L$ spajanja?',
-         r'''
-<p>Podijelimo niz na $L + 1$ blokova, prvi je $\{1\}$. Lanac prefiksa u $T$ neka bude točno „po jedan blok po koraku”: u koraku $t - 1$ spajamo $[1, r_{t-1}]$ s cijelim blokom $[l_t, r_t]$. Da bi blok bio gotov, unutar njega prethodno lančano gradimo $[l_t, x]$ ($m_t - 1$ spajanja, jedno po koraku, do koraka $t-2$), a nakon što je globalni prefiks stigao do $r_{t-1}$, elemente $x < r_t$ dovršimo kao $[1, r_{t-1}] + [l_t, x]$ (još $m_t - 1$ spajanja). Ukupno $L + 2(N - 1 - L) = 2N - 2 - L \le 4L$ točno kad je $L \ge \frac{2}{5}(N-1)$.</p>
-'''),
-        ('Kako odabrati duljine blokova i rasporediti spajanja tako da svi rokovi budu ispunjeni?',
-         r'''
-<p>Lanac bloka $t$ mora stati u korake $1..t-2$, pa $m_t \le t - 1$; s druge strane prosječna duljina mora biti $\frac{N-1}{L} \approx 2.5$. Zato duljine dijelimo što ravnomjernije, a višak s početka (gdje je ograničenje $t - 1$ malo) guramo prema kraju. U svakom koraku prvo ide prefiksno spajanje, zatim lančana spajanja blokova s najbližim rokom, a slobodni slotovi pune se završnim spajanjima koja čekaju. Umjesto općeg dokaza da raspored uvijek uspijeva, ispravnost za svaki $N \le 1000$ potvrđujemo checkerom koji simulira program.</p>
-'''),
     ],
     'tips': [
         r'''Donje granice tipa „kritični put” ($L \ge$ duljina lanca ovisnosti) i „ukupni rad” ($L \ge$ posao$/$broj procesora) često se <strong>ne mogu istodobno napeti</strong>: izrazi obje kroz istu pomoćnu veličinu (ovdje $S$) i minimiziraj njihov maksimum.''',
@@ -375,28 +291,6 @@ PROBLEMS = [
         r'''<p>Umjesto po petorkama, računaj doprinos svakog elementa: koliko je puta on medijan? Sortiraj svih $5N$ brojeva zajedno s oznakom niza iz kojeg dolaze.</p>''',
         r'''<p>Element na poziciji $k$ sortiranog niza je medijan petorke ako su točno dva elementa petorke ispred njega, a dva iza — i pet oznaka mora biti različitih. Enumeriraj koje dvije oznake su „ispred” ($\binom{4}{2} = 6$ mogućnosti) i koristi prefiksne brojače po oznakama.</p>''',
     ],
-    'coach': [
-        ('Zbroj po $N^5$ petorki je nedostižan – što možemo zbrajati umjesto po petorkama?',
-         r'''
-<p>Po <em>vrijednostima</em>. Svaka petorka ima točno jedan medijan, pa je $\sum \mathrm{med} = \sum_{x} x \cdot (\text{broj petorki kojima je } x \text{ medijan})$, gdje $x$ prolazi svih $5N$ elemenata. To je standardna zamjena poretka zbrajanja („contribution technique”): umjesto vrijednosti po objektu brojimo objekte po vrijednosti. Ostaje pitanje kako za pojedini element brzo izbrojati petorke kojima je medijan.</p>
-'''),
-        ('Kad je element $x$ iz niza $t$ medijan petorke $(a, b, c, d, e)$?',
-         r'''
-<p>Petorka uzima po jedan element iz svakog niza; $x$ je treći po veličini točno kad su dva od preostala četiri elementa manja od $x$, a dva veća. Ako sve elemente sortiramo zajedno (uz oznaku niza), „manji” znači „lijevo od $x$ u sortiranom poretku”, a „veći” znači „desno”. Za svaki od preostala četiri niza dakle biramo element lijevo ili desno, s uvjetom da su točno dva lijevo.</p>
-'''),
-        ('Što s jednakim vrijednostima – je li „lijevo/desno” dobro definirano?',
-         r'''
-<p>Ako sortirani poredak fiksiramo (jednake vrijednosti poredamo proizvoljno, ali jednom zauvijek), svaka petorka ima točno jednog „trećeg po poretku” i on ima vrijednost medijana – medijan kao vrijednost ne ovisi o tome kako smo razbili neodlučnost među jednakima. Zato svaku petorku brojimo točno jednom, a pribrajamo joj ispravnu vrijednost. Bez fiksiranja poretka petorka s jednakim vrijednostima brojila bi se više puta.</p>
-'''),
-        ('Kako broj načina izraziti tako da bude $O(1)$ po elementu?',
-         r'''
-<p>Neka je $pre_s$ broj elemenata niza $s$ lijevo od trenutnog položaja, a $suf_s = N - pre_s - [s = t]$ broj desno (za $s \ne t$ to je $N - pre_s$). Biramo par nizova $\{p, q\}$ koji daju manje elemente ($\binom{4}{2} = 6$ izbora), a ostala dva $\{r, u\}$ daju veće: broj petorki je $pre_p \, pre_q \, suf_r \, suf_u$. Zbroj po $6$ izbora, pomnožen s vrijednošću, je doprinos elementa. Prolazeći sortirani niz slijeva, brojači $pre_s$ ažuriraju se u $O(1)$.</p>
-'''),
-        ('Koliko to košta i gdje vreba prelijevanje?',
-         r'''
-<p>Sortiranje $5N$ elemenata: $O(N \log N)$; prolaz: $5N \cdot 6$ umnožaka – $O(N)$. Umnošci su reda $N^4 \le 10^{20}$, što ne stane u 64 bita, pa svaki faktor reduciramo modulo $998244353$ i množimo postupno; vrijednosti elemenata već su $< 998244353$.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Zbroj po uređenim skupovima = zbroj doprinosa po elementima.</strong> Kad se traži zbroj minimuma/maksimuma/medijana po svim podskupovima ili $k$-torkama, sortiraj i za svaki element prebroji u koliko je objekata on „taj” element.''',
         r'''Jednake vrijednosti riješi jednim potezom: fiksiraj strogi totalni poredak (npr. po vrijednosti pa po indeksu) i broji „po poretku”, ne „po vrijednosti”. Tada svaki objekt ima jedinstvenog predstavnika.''',
@@ -450,28 +344,6 @@ PROBLEMS = [
         r'''<p>Preformuliraj: svaki brid neovisno reži s vjerojatnošću $1/2$; traži se očekivani rezultat pomnožen s $2^{N-1}$. Očekivanje je linearno po komponentama.</p>''',
         r'''<p>Ukorijeni stablo. Za vrh $v$ definiraj $dp[v][x]$ = vjerojatnost da komponenta koja sadrži $v$ (unutar podstabla) ima minimum $x$. Vrijednosti $x$ koje imaju vjerojatnost $\ne 0$ su samo vrijednosti vrhova podstabla — pamti samo njih.</p>''',
         r'''<p>Spajanje dvaju djece s prefiksnim zbrojevima traje $O(size(c_1) + size(c_2))$; s više djece spajaj u parovima ili koristi segment tree merge / small-to-large da bi ukupno bilo $O(N \log N)$.</p>''',
-    ],
-    'coach': [
-        ('Zbroj po $2^{N-1}$ podskupova bridova – po čemu možemo zbrajati umjesto po podskupovima?',
-         r'''
-<p>Po komponentama. Rezultat podskupa je zbroj minimuma po komponentama, pa je ukupni zbroj jednak $\sum_C \min(C) \cdot \#\{\text{podskupovi u kojima je } C \text{ komponenta}\}$, gdje $C$ prolazi sve <em>povezane</em> podskupove vrhova. Skup $C$ je komponenta točno kad su svi bridovi unutar $C$ zadržani, a svi bridovi koji izlaze iz $C$ prerezani; ostali bridovi su slobodni. To daje $2^{N-2} \prod_{u \in C} 2^{1 - \deg u}$ – umnožak po vrhovima, što je ključ za DP na stablu.</p>
-'''),
-        ('Kako se riješiti faktora $\min(C)$, koji ovisi o cijelom skupu, a ne o pojedinom vrhu?',
-         r'''
-<p>Pragovima: za padajuće različite vrijednosti $v_1 > v_2 > \dots > v_k$ (i $v_{k+1} = 0$) vrijedi $\min(C) = \sum_j (v_j - v_{j+1}) \, [\min(C) \ge v_j]$ – teleskopski zbroj. Uvjet $\min(C) \ge v_j$ znači da $C$ leži u skupu „živih” vrhova $\{u : A_u \ge v_j\}$. Dakle $\sum_C \min(C) \prod w_u = \sum_j (v_j - v_{j+1}) \, G_j$, gdje je $G_j$ zbroj težina povezanih podskupova živih vrhova. Vrhove oživljavamo u padajućem redoslijedu po $A$ i trebamo $G$ nakon svake grupe.</p>
-'''),
-        ('Kako izračunati zbroj težina svih povezanih podskupova, i kako ga održavati kad se vrhovi dodaju?',
-         r'''
-<p>Ukorijenimo stablo. $D(u)$ = zbroj težina povezanih podskupova čiji je najplići vrh $u$: $D(u) = [u \text{ živ}] \cdot w_u \prod_{c \text{ dijete}} (1 + D(c))$ – svako dijete ili nije uključeno ($1$) ili doprinosi povezanim podskupom kojem je ono vrh ($D(c)$). $G = \sum_u D(u)$. Oživljavanje vrha mijenja $D$ svim precima – u lancu $O(N)$ po ažuriranju. Trebamo strukturu koja to radi u polilogaritamskom vremenu: „dinamički DP” preko HLD-a.</p>
-'''),
-        ('Zašto je HLD sa segmentnim stablom prava struktura za ovaj DP?',
-         r'''
-<p>Na teškom putu $D(v) = c_v \cdot (1 + D(\text{teško dijete}))$, gdje je $c_v = [v \text{ živ}] \, w_v \prod_{\text{laka djeca}} (1 + D(c))$. To je afino preslikavanje $x \mapsto c_v + c_v x$; kompozicija afinih preslikavanja je afina, pa segmentno stablo nad putem računa $D(\text{glave})$ u $O(\log N)$. Uz koeficijente afinog preslikavanja u čvoru čuvamo i zbroj svih $D$ na segmentu (kao afinu funkciju od ulaza) pa $G$ ažuriramo razlikom zbrojeva. Promjena $D(\text{glave})$ mijenja jedan faktor u umnošku lakih djece roditelja; put do korijena prelazi $O(\log N)$ teških puteva, pa je ažuriranje $O(\log^2 N)$.</p>
-'''),
-        ('Koje zamke vrebaju u modularnoj aritmetici i implementaciji?',
-         r'''
-<p>Faktor $1 + D(c)$ može biti $\equiv 0 \pmod p$, a tada ga ne možemo „podijeliti van” iz umnoška – zato umnožak lakih djece čuvamo kao (umnožak nenultih faktora, broj nula). Težina $w_u = 2^{1-\deg u}$ ima negativan eksponent, računamo je kao $(2^{-1})^{\deg u - 1}$. Vrhove jednake vrijednosti oživimo sve prije nego što pribrojimo $(v_j - v_{j+1}) G$. Sve obilaske pišemo iterativno (BFS redoslijed, eksplicitni stog) zbog $N = 3 \cdot 10^5$ i lančastih stabala.</p>
-'''),
     ],
     'tips': [
         r'''Zbroj po podskupovima bridova stabla često se pretvori u zbroj po <strong>povezanim podskupovima vrhova</strong> s multiplikativnom težinom – čim je težina umnožak po vrhovima, radi klasični DP $D(u) = w_u \prod (1 + D(c))$.''',
@@ -549,29 +421,6 @@ PROBLEMS = [
         r'''<p>Ovo je poopćenje derangementa: pozicije i vrijednosti podijeljene su u $N$ blokova po $M$, i element ne smije ostati u „svom” bloku. Princip uključivanja–isključivanja po broju „loših” pozicija u svakom bloku.</p>''',
         r'''<p>Ako u bloku $j$ točno $k_j$ pozicija dobiva vrijednost iz istog bloka, broj načina je $\binom{M}{k_j} \cdot \frac{M!}{(M-k_j)!}$. Blokovi su međusobno neovisni, a ostatak je $(NM - \sum k_j)!$ — zato generirajuća funkcija jednog bloka dignuta na $N$-tu potenciju.</p>''',
     ],
-    'coach': [
-        ('Uvjet „$P_i$ nije u bloku pozicije $i$” teško je brojati izravno – koji je komplementarni događaj lak?',
-         r'''
-<p>Za $M = 1$ to su derangementi, a njih brojimo uključivanjem–isključivanjem po skupu fiksnih točaka. Ovdje analogno: „loša” pozicija $i$ je ona za koju je $P_i$ u istom bloku kao $i$. Za <em>zadani</em> skup $S$ pozicija lako je izbrojati permutacije u kojima su sve pozicije iz $S$ loše (ostale su proizvoljne) – to je točno ono što uključivanje–isključivanje traži: $\text{odgovor} = \sum_S (-1)^{|S|} \, \#\{P : \text{sve pozicije iz } S \text{ loše}\}$.</p>
-'''),
-        ('Koliko permutacija ima sve pozicije iz $S$ loše, i od čega taj broj zapravo ovisi?',
-         r'''
-<p>Neka $S$ sadrži $k_j$ pozicija iz bloka $j$. Tim pozicijama moramo dodijeliti <em>različite</em> vrijednosti iz bloka $j$ (ima ih $M$): $\frac{M!}{(M - k_j)!}$ načina, neovisno po blokovima. Preostalih $NM - \sum k_j$ pozicija dobiva preostale vrijednosti proizvoljno: $(NM - \sum k_j)!$. Broj ovisi samo o vektoru $(k_0, \dots, k_{N-1})$, a skupova $S$ s tim vektorom ima $\prod_j \binom{M}{k_j}$. Zato je odgovor</p>
-<p>$$\sum_{(k_j)} (-1)^{\sum k_j} \Bigl(NM - \sum_j k_j\Bigr)! \prod_j \binom{M}{k_j} \frac{M!}{(M - k_j)!}, \qquad \binom{M}{k} \frac{M!}{(M-k)!} = \frac{(M!)^2}{((M-k)!)^2 \, k!}.$$</p>
-'''),
-        ('Zbroj po $N$-torkama ima $(M+1)^N$ članova – što je jedina veličina kroz koju blokovi međusobno ovise?',
-         r'''
-<p>Samo zbroj $s = \sum_j k_j$ (kroz faktor $(NM - s)!$). Sve ostalo je umnožak po blokovima. Zbroj umnožaka po svim rastavima $s$ na $N$ pribrojnika je točno koeficijent uz $x^s$ u $N$-toj potenciji polinoma $f(x) = \sum_{k=0}^{M} \frac{(M!)^2}{((M-k)!)^2 k!} (-x)^k$ – predznak $(-1)^{k}$ smjestimo u $(-x)^k$. Dakle $\text{odgovor} = \sum_{s=0}^{NM} (NM - s)! \, [x^s] f(x)^N$.</p>
-'''),
-        ('Kako izračunati $f^N$ stupnja $NM \le 10^6$ u vremenu?',
-         r'''
-<p>NTT-om nad $998244353$: transformiramo $f$ u duljini $2^k \ge NM + 1$ (dovoljno da se $f^N$, stupnja točno $NM$, ne „omota” ciklički), svaku točku dignemo na $N$-tu potenciju binarnim potenciranjem, pa inverzni NTT. Složenost $O(NM \log(NM) + NM \log N)$ – jedan par transformacija duljine $2^{20}$, nema potrebe za polinomskim $\exp/\log$.</p>
-'''),
-        ('Kako provjeriti formulu prije pisanja NTT-a?',
-         r'''
-<p>Na $N = M = 2$: $f(x) = 1 - 4x + 2x^2$, $f^2 = 1 - 8x + 20x^2 - 16x^3 + 4x^4$, odgovor $24 - 48 + 40 - 16 + 4 = 4$, kao u primjeru. Ista provjera otkriva i tipfeler u službenom rješenju, gdje u brojniku stoji $M!$ umjesto $(M!)^2$ (s $M!$ dobije se $1$).</p>
-'''),
-    ],
     'tips': [
         r'''Uvjete „ne smije” brojimo <strong>uključivanjem–isključivanjem</strong> kad je „mora za zadani skup” lako: $\sum_S (-1)^{|S|} \cdot \#\{\text{sve iz } S \text{ loše}\}$. Derangementi su najjednostavniji slučaj i dobar model.''',
         r'''Kad se ukupni izraz faktorizira po neovisnim dijelovima, a dijelovi su vezani samo zbrojem jednog parametra, taj je zbroj <strong>konvolucija</strong>: koeficijent u umnošku (potenciji) generirajućih funkcija.''',
@@ -635,28 +484,6 @@ PROBLEMS = [
         r'''<p>Broj cjelobrojnih točaka u $k$-tom uvećanju cjelobrojnog politopa dimenzije $3$ je polinom u $k$ stupnja $3$ — <em>Ehrhartov polinom</em>. Dovoljno ga je odrediti za $k = 0, 1, 2, 3$ i interpolirati u $K$.</p>''',
         r'''<p>Za male $k$ točke se mogu izbrojati izravno: koordinate su do $600$, pa za svaki par $(x, y)$ nađi presjek pravca s ljuskom (interval po $z$) — $O(NX^2)$ ravnina puta stupaca.</p>''',
         r'''<p>Alternativa: iz volumena, broja unutarnjih i broja rubnih točaka za $k = 1$ također se rekonstruira Ehrhartov polinom (koeficijenti: vodeći je volumen, $L(-k)$ broji unutrašnjost — Ehrhart–Macdonaldova reciprocnost).</p>''',
-    ],
-    'coach': [
-        ('$K$ je do $10^{15}$ – što se događa s brojem cjelobrojnih točaka kad politop skaliramo cijelim faktorom $k$?',
-         r'''
-<p>Za politop $P$ s cjelobrojnim vrhovima broj $L(k) = |kP \cap \mathbb{Z}^3|$ je <em>polinom</em> u $k$ stupnja $\dim P = 3$ (Ehrhartov teorem). Intuicija: $P$ se može triangulirati na simplekse s cjelobrojnim vrhovima, a za simpleks se točke u $kP$ broje po „slojevima” konusa nad njim, što daje binomne koeficijente u $k$ – polinome. Dakle ne trebamo brojati u $KP$, nego odrediti kubni polinom i izvrijedniti ga u $K$ modulo $p$.</p>
-'''),
-        ('Koje četiri vrijednosti polinoma možemo dobiti dovoljno jeftino?',
-         r'''
-<p>$L(0) = 1$ besplatno (samo ishodište). $L(1)$ i $L(2)$ brojimo izravno – koordinate su do $200$, odnosno $400$. Umjesto skupljeg $L(3)$ iskoristimo Ehrhart–Macdonaldovu recipročnost: $L(-k) = (-1)^3 \cdot |\text{int}(kP) \cap \mathbb{Z}^3|$, pa je $L(-1) = -I(1)$, gdje je $I(1)$ broj <em>strogo unutarnjih</em> točaka u $P$ – dobiva se istim prolazom kao $L(1)$, samo sa strogim nejednakostima. Četiri točke $-1, 0, 1, 2$ jednoznačno određuju kubni polinom.</p>
-'''),
-        ('Kako uopće brojati cjelobrojne točke u konveksnoj ljusci u 3D?',
-         r'''
-<p>Konveksni politop je presjek poluprostora svojih stranica: $a x + b y + c z \le d$. Za fiksan cjelobrojni stupac $(x, y)$ svaka stranica daje gornju granicu za $z$ (ako $c > 0$), donju (ako $c < 0$) ili uvjet neovisan o $z$ (ako $c = 0$); presjek je interval $[lo, hi]$ i pridonosi $\max(0, hi - lo + 1)$ točaka. Ravnine stranica nalazimo u $O(N^4)$: za svaku nekolinearnu trojku točaka ravnina je stranica ako su sve točke s iste strane; normalizacijom (gcd, orijentacija) uklonimo duplikate koplanarnih trojki.</p>
-'''),
-        ('Kako iz četiri vrijednosti dobiti $L(K) \bmod p$ kad je $K$ ogroman i polinom ima racionalne koeficijente?',
-         r'''
-<p>Lagrangeovom interpolacijom: $L(K) = \sum_i y_i \prod_{j \ne i} \frac{K - x_j}{x_i - x_j}$. Ta jednakost vrijedi u $\mathbb{Q}$, a nazivnici su umnošci razlika iz $\{-1, 0, 1, 2\}$, dakle djelitelji od $6$ – invertibilni modulo $p$. Zato smijemo sve računati modulo $p$ uz $K \bmod p$: rezultat je cijeli broj $L(K)$ reduciran modulo $p$.</p>
-'''),
-        ('Koliko to košta i gdje su zamke?',
-         r'''
-<p>Stranica ima najviše $2N - 4 \le 196$. Prolaz za $k = 2$ obrađuje $(2 \cdot 2 \cdot 200 + 1)^2 \approx 6.4 \cdot 10^5$ stupaca po $\le 196$ ravnina, oko $1.3 \cdot 10^8$ cjelobrojnih operacija; $k = 1$ (dvaput) je četiri puta jeftiniji. Zamke: cjelobrojno dijeljenje zaokružuje prema nuli pa treba pravi $\lfloor \cdot \rfloor$ i $\lceil \cdot \rceil$ za negativne brojeve; stroga nejednakost $< r$ za cijele brojeve je $\le r - 1$; koeficijenti ravnina su do $\sim 3 \cdot 10^5$ i $d$ do $\sim 2 \cdot 10^8$ – 64-bitni tip.</p>
-'''),
     ],
     'tips': [
         r'''<strong>Ehrhartov polinom:</strong> broj cjelobrojnih točaka u $kP$ za cjelobrojni politop $P$ dimenzije $d$ je polinom stupnja $d$ u $k$; kad je parametar skaliranja ogroman, izračunaj $d + 1$ malih vrijednosti i interpoliraj.''',
@@ -723,28 +550,6 @@ PROBLEMS = [
         r'''<p>Runda je neriješena u točno $9$ kombinacija: $RRR, PPP, SSS$ i šest permutacija $RPS$. Neka je $X_1..X_9$ broj rundi svake vrste; broj rasporeda je multinomni koeficijent $N!/\prod X_t!$.</p>''',
         r'''<p>Ograničenja igrača daju $9$ linearnih jednadžbi ranga $7$. Razlike $Y_2 = X_2 - X_1$, $Y_3 = X_3 - X_1$, $Y_5 = X_5 - X_4$, … određene su jednoznačno, a slobodni ostaju $x_1, x_4, x_7$ s uvjetom $x_1 + x_4 + x_7 = C$.</p>''',
         r'''<p>Zbroj $\sum \frac{N!}{x_1!(x_1+Y_2)!(x_1+Y_3)! \cdots}$ po $x_1 + x_4 + x_7 = C$ je konvolucija triju nizova — FFT/NTT.</p>''',
-    ],
-    'coach': [
-        ('Što znači „runda je neriješena” s tri igrača i koliko je takvih kombinacija poteza?',
-         r'''
-<p>Runda ima pobjednika točno kad se pojave točno dva različita simbola (npr. $R, R, P$ – papir pobjeđuje). Neriješeno je dakle ako su sva tri simbola jednaka ($RRR, PPP, SSS$) ili sva tri različita ($3! = 6$ rasporeda simbola $R, P, S$ po igračima). Ukupno $9$ tipova rundi. Označimo brojeve rundi po tipu: $a_1, a_2, a_3$ za jednake, $b_1, b_2, b_3$ za „cikličke” $(R,P,S), (P,S,R), (S,R,P)$ i $c_1, c_2, c_3$ za „anticikličke” $(R,S,P), (P,R,S), (S,P,R)$ (redom Alice, Bob, Chris).</p>
-'''),
-        ('Ako znamo koliko je rundi svakog tipa, koliko je načina odigravanja? I koje uvjete tipovi moraju zadovoljiti?',
-         r'''
-<p>Rasporediti $N$ rundi po tipovima je multinomni koeficijent $\frac{N!}{\prod a_j! \prod b_j! \prod c_j!}$ – tipovi potpuno određuju poteze svih igrača u toj rundi. Uvjeti: Alice igra kamen u tipovima $a_1, b_1, c_1$, pa $a_1 + b_1 + c_1 = A_R$; slično za $9$ kvota. Dakle $9$ linearnih jednadžbi u $9$ nepoznanica – ali nisu neovisne (zbrojevi redaka su svi $N$), rang je $7$, pa ostaju $2$ slobodna parametra. Naivno bismo zbrajali po $O(N^2)$ rješenja s $O(1)$ po članu – previše za $N = 1.5 \cdot 10^6$.</p>
-'''),
-        ('Koje su veličine određene jednoznačno, a koje slobodne?',
-         r'''
-<p>Oduzmimo Bobove i Chrisove kvote od Aliceinih: razlike $A_R - B_R$, $A_P - B_P$, $A_R - C_R$, $A_P - C_P$ ne sadrže $a_j$ (svi igraju isto) i ovise samo o razlikama unutar cikličke i anticikličke skupine: $\beta_2 = b_2 - b_1$, $\beta_3 = b_3 - b_1$, $\gamma_2 = c_2 - c_1$, $\gamma_3 = c_3 - c_1$. To je regularan $4 \times 4$ sustav s determinantom djeljivom s $3$: rješenja imaju nazivnik $3$, pa ako brojnici nisu djeljivi s $3$, odgovor je $0$. Slobodni ostaju $s = b_1$ i $t = c_1$; tada je $b = (s, s + \beta_2, s + \beta_3)$, $c = (t, t + \gamma_2, t + \gamma_3)$ i $a_j = \alpha_j - (s + t)$ za konstante $\alpha_j$.</p>
-'''),
-        ('Zbroj po parovima $(s, t)$ ima $O(N^2)$ članova – koja mu struktura dopušta $O(N \log N)$?',
-         r'''
-<p>Član se rastavlja na $F(s) \cdot G(t) \cdot H(s + t)$, gdje $F$ ovisi samo o $b$-ovima, $G$ samo o $c$-ovima, a $H$ o $a$-ovima kroz $u = s + t$. Zbroj po $s + t = u$ od $F(s) G(t)$ je konvolucija $(F * G)(u)$, izračunljiva NTT-om, a zatim je odgovor $N! \sum_u H(u) (F * G)(u)$. Nenegativnost svih devet brojeva daje donje granice $s \ge s_{\min}$, $t \ge t_{\min}$ i gornju $u \le u_{\max} = \min_j \alpha_j$.</p>
-'''),
-        ('Gdje se lako pogriješi?',
-         r'''
-<p>U indeksiranju faktorijela: $F(s)$ računamo samo za $s \le u_{\max} - t_{\min}$ (i simetrično $G$), jer tada su svi indeksi $\le N$ i ostali članovi ionako ne ulaze u odgovor; provjeri djeljivost s $3$ pravilno za negativne brojeve; duljina NTT-a mora biti barem $2(u_{\max} + 1)$, do $2^{22}$ za $N = 1.5 \cdot 10^6$; i odgovor je $0$ ako je $s_{\min} + t_{\min} > u_{\max}$ ili neki $\alpha_j < 0$.</p>
-'''),
     ],
     'tips': [
         r'''Brojanje nizova s kvotama po simbolima obično ide kroz <strong>multinomni koeficijent</strong> po tipovima pozicija plus linearni sustav na brojeve tipova; prvo odredi rang sustava – broj slobodnih parametara je dimenzija zbroja koji ostaje.''',
@@ -826,24 +631,6 @@ D_{2R} &= A_R - C_R = (b_1 - b_2) + (c_1 - c_3), & D_{2P} &= A_P - C_P = (b_2 - 
         r'''<p>Konveksni nizovi su zatvoreni na pointwise maksimum. Zato među svim konveksnim nizovima s $A_i \le R_i$ postoji najveći — to je donja konveksna ljuska točaka $(i, R_i)$.</p>''',
         r'''<p>Ako najveći takav niz $T$ zadovoljava $L_i \le T_i$, odgovor je Yes; inače nijedan drugi ne može (svi su $\le T$). Donju ljusku računaj monotonim lancem (Andrew) u $O(N)$.</p>''',
     ],
-    'coach': [
-        ('Uvjeti su linearni – možemo li ih riješiti kao linearni program? Što je posebno u strukturi ovih uvjeta?',
-         r'''
-<p>Općeniti LP s $3 \cdot 10^5$ varijabli je prespor, ali uvjeti imaju posebnu strukturu: $A_{i-1} + A_{i+1} \ge 2 A_i$ znači da su razlike $A_{i+1} - A_i$ neopadajuće – graf niza je <em>konveksna</em> izlomljena linija. Konveksne funkcije imaju svojstvo koje LP nema općenito: <strong>maksimum po točkama dviju konveksnih funkcija je konveksan</strong> ($\max$ konveksnih je konveksno). Zato skup dopuštenih nizova (bez uvjeta $L$) ima najveći element.</p>
-'''),
-        ('Ako uzmemo samo uvjete „konveksan” i „$A \le R$”, koji je najveći takav niz?',
-         r'''
-<p>Donja konveksna ljuska točaka $(i, R_i)$, označimo je $T$. Ona je konveksna (ljuska je konveksan skup pa je njezin donji rub konveksna funkcija), vrijedi $T_i \le R_i$ (točka $(i, R_i)$ je u ljusci, iznad donjeg ruba), a za svaki konveksan niz $A \le R$ vrijedi $A \le T$: neka je $i$ između uzastopnih vrhova ljuske $p < q$; zbog konveksnosti $A_i$ leži ispod tetive kroz $(p, A_p)$ i $(q, A_q)$, a ona je ispod tetive kroz $(p, R_p)$ i $(q, R_q)$, što je upravo $T$ na $[p, q]$.</p>
-'''),
-        ('Zašto je onda dovoljno provjeriti samo $T$ protiv $L$?',
-         r'''
-<p>Ako $L_i \le T_i$ za sve $i$, niz $A = T$ zadovoljava sve uvjete (konveksan, $L \le T \le R$) – odgovor je Yes. Ako za neki $i$ vrijedi $T_i < L_i$, tada za <em>svaki</em> konveksan $A \le R$ vrijedi $A_i \le T_i < L_i$, pa rješenja nema – odgovor je No. Uvjeti za $L$ ne „guraju” niz prema gore na koristan način: gornja granica $T$ ne ovisi o $L$.</p>
-'''),
-        ('Kako izračunati $T$ i usporediti ga s $L$ bez realnih brojeva?',
-         r'''
-<p>Točke $(i, R_i)$ već su sortirane po $x$, pa Andrewov monotoni lanac daje donju ljusku u $O(N)$ jednim prolazom sa stogom: novi indeks izbacuje vrh dok trojka ne čini lijevi zavoj (vektorski produkt $> 0$). Između vrhova $p < q$ ljuske vrijednost $T_i$ je linearna interpolacija; uvjet $L_i \le T_i$ pomnožimo s $(q - p) > 0$: $L_i (q - p) \le R_p (q - p) + (R_q - R_p)(i - p)$ – sve cjelobrojno, veličine do $10^9 \cdot 3 \cdot 10^5 = 3 \cdot 10^{14}$, stane u 64 bita.</p>
-'''),
-    ],
     'tips': [
         r'''Uvjet $A_{i-1} + A_{i+1} \ge 2A_i$ prepoznaj kao <strong>konveksnost niza</strong> (neopadajuće razlike); konveksne su funkcije zatvorene na maksimum, konkavne na minimum – to često daje „najveće/najmanje dopušteno rješenje” bez LP-a.''',
         r'''Kad su uvjeti oblika „$A \le R$ + svojstvo zatvoreno na max”, izračunaj najveći dopušteni $A$ i tek onda provjeri donje granice; izvedivost se svodi na jednu usporedbu.''',
@@ -900,28 +687,6 @@ D_{2R} &= A_R - C_R = (b_1 - b_2) + (c_1 - c_3), & D_{2P} &= A_P - C_P = (b_2 - 
         r'''<p>Niz je određen parom $(A_0, d)$. Za fiksni $d$ uvjeti $L_i \le A_0 + id \le R_i$ daju $\max_i (L_i - id) \le A_0 \le \min_i (R_i - id)$.</p>''',
         r'''<p>$\max_i (L_i - id)$ je maksimum linearnih funkcija u $d$ — konveksna izlomljena linija (gornja ovojnica, Convex Hull Trick); $\min_i (R_i - id)$ je konkavna. Traži se broj cjelobrojnih točaka $(d, A_0)$ između njih.</p>''',
         r'''<p>Podijeli os $d$ na $O(N)$ intervala na kojima su obje ovojnice linearne; na svakom intervalu broj cjelobrojnih točaka između dviju linearnih funkcija je zbroj aritmetičkog niza — $O(1)$, ali pazi na zaokruživanja (floor/ceil) i na prazne intervale.</p>''',
-    ],
-    'coach': [
-        ('Aritmetički niz ima dva parametra – kako uvjete na $N$ članova pretvoriti u uvjete na ta dva parametra?',
-         r'''
-<p>Indeksirajmo od $0$: $A_i = A_0 + i d$. Uvjet $L_i \le A_0 + i d \le R_i$ je $L_i - i d \le A_0 \le R_i - i d$. Za fiksan cjelobrojni $d$ svi uvjeti zajedno daju interval za $A_0$: $\ell(d) = \max_i (L_i - i d) \le A_0 \le u(d) = \min_i (R_i - i d)$, a kako su $L, R, d$ cijeli, i granice su cijele. Odgovor je $\sum_{d} \max(0, u(d) - \ell(d) + 1)$. Raspon $d$ je konačan: iz $i = 0, 1$ slijedi $d = A_1 - A_0 \in [L_1 - R_0, R_1 - L_0]$.</p>
-'''),
-        ('Raspon $d$ ima do $2 \cdot 10^{12}$ vrijednosti – kakve su funkcije $\ell$ i $u$ i kako ih opisati s $O(N)$ podataka?',
-         r'''
-<p>$\ell(d)$ je maksimum $N$ pravaca $y = -i \cdot d + L_i$ – konveksna izlomljena linija (gornja ovojnica), $u(d)$ minimum pravaca $y = -i \cdot d + R_i$ – konkavna (donja ovojnica). Svaki pravac je „aktivan” na najviše jednom intervalu, pa ovojnica ima $O(N)$ komada. Nagibi $-i$ su različiti i već sortirani, pa se ovojnica gradi standardnim trikom konveksne ljuske stogom u $O(N)$: pravac na vrhu stoga izbacujemo ako ga novi pravac i onaj pod njim potpuno „pokriju” (usporedba sjecišta bez dijeljenja).</p>
-'''),
-        ('Kad znamo komade, kako zbrojiti $\max(0, u(d) - \ell(d) + 1)$ po svim cjelobrojnim $d$ u $O(1)$ po komadu?',
-         r'''
-<p>Presjecimo raspon $[d_{\min}, d_{\max}]$ točkama loma obiju ovojnica (dva pokazivača): dobijemo $O(N)$ intervala na kojima su aktivni pravci fiksni, pa je $c(d) = u(d) - \ell(d) + 1$ linearna s cjelobrojnim koeficijentima $c(d) = \alpha d + \beta$. Uvjet $c(d) \ge 1$ rješavamo dijeljenjem s pravilnim $\lfloor \cdot \rfloor / \lceil \cdot \rceil$ (podinterval $[s, t]$), a $\sum_{d=s}^{t} (\alpha d + \beta) = \alpha \cdot \frac{(s+t)(t-s+1)}{2} + \beta (t - s + 1)$ – zbroj aritmetičkog niza.</p>
-'''),
-        ('Koliko su veliki brojevi u međukoracima?',
-         r'''
-<p>Odsječci do $10^{12}$, nagibi do $3 \cdot 10^5$: pri usporedbi sjecišta množe se razlike odsječaka ($\le 10^{12}$) i razlike nagiba ($\le 3 \cdot 10^5$) – do $3 \cdot 10^{17}$, još u 64 bita, ali $\sum d$ na intervalu duljine $2 \cdot 10^{12}$ doseže $\sim 4 \cdot 10^{24}$. Zato međurezultate držimo u 128-bitnim brojevima (<code>__int128</code>) i tek zbroj reduciramo modulo $998244353$; negativne vrijednosti prije redukcije normaliziramo.</p>
-'''),
-        ('Kako se uvjeriti da nema pogreške u zaokruživanju granica?',
-         r'''
-<p>Ručna provjera na primjeru: $L = (5,5,2)$, $R = (7,6,7)$, $d \in [-2, 1]$; $u(d) - \ell(d) + 1$ redom za $d = -2, -1, 0, 1$ iznosi $1, 2, 2, 1$, zbroj $6$. U brute forceu za male testove jednostavno prođemo sve $(A_0, d)$; razlike se najčešće pojave upravo na granicama $\lceil \cdot \rceil$ negativnih brojeva – zato $\lfloor p/q \rfloor$ implementiramo eksplicitno, a ne operatorom <code>/</code>.</p>
-'''),
     ],
     'tips': [
         r'''Brojanje objekata s malo parametara ($A_0$ i $d$) počinje fiksiranjem jednog parametra: uvjeti postaju interval za drugi, a broj rješenja zbroj duljina intervala.''',
@@ -992,24 +757,6 @@ D_{2R} &= A_R - C_R = (b_1 - b_2) + (c_1 - c_3), & D_{2P} &= A_P - C_P = (b_2 - 
         r'''<p>Dakle odgovor je $\sum_k B_k \cdot S_k$, gdje su $B_k$ koeficijenti polinoma $\prod_i (x + A_i)$ (dijeli-pa-vladaj s NTT-om), a $S_k = \sum_{x_1 \cdots x_N = M} x_1 \cdots x_k$.</p>''',
         r'''<p>$S_k$ je multiplikativna funkcija od $M$: rastavi $M = \prod p_j^{e_j}$ i za svaki prosti faktor prebroji raspodjele eksponenata na $N$ mjesta — „štapići i kuglice” s težinom $p^{d}$ za eksponent $d$ raspoređen među prvih $k$ mjesta.</p>''',
     ],
-    'coach': [
-        ('Skup $X$ može biti ogroman – koja simetrija $X$-a nam dopušta da izraz „zaboravi” indekse?',
-         r'''
-<p>$X$ je invarijantan na permutacije koordinata: ako je $\prod x_i = M$, isto vrijedi za bilo koji preraspored. Raspišimo $\prod_i (x_i + A_i) = \sum_{S \subseteq [N]} \bigl(\prod_{i \in S} x_i\bigr)\bigl(\prod_{i \notin S} A_i\bigr)$ i zamijenimo redoslijed zbrajanja. Za fiksan $S$ je $\sum_{X} \prod_{i \in S} x_i$ jednak $\sum_X x_1 \cdots x_{|S|}$ (preimenovanjem koordinata) – ovisi samo o $k = |S|$. Označimo $S_k := \sum_{x_1 \cdots x_N = M} x_1 \cdots x_k$; tada je odgovor $\sum_k B_k S_k$, gdje $B_k = \sum_{|S| = k} \prod_{i \notin S} A_i = [x^k] \prod_i (x + A_i)$.</p>
-'''),
-        ('Kako izračunati sve koeficijente $B_k$ polinoma $\prod_{i=1}^{N} (x + A_i)$ za $N = 2 \cdot 10^5$?',
-         r'''
-<p>Naivno množenje jedan po jedan je $O(N^2)$. Umnožak $N$ linearnih polinoma računamo metodom „podijeli pa vladaj”: pomnoži lijevu i desnu polovicu rekurzivno, a rezultate spoji NTT-om. Na svakoj razini rekurzije ukupni stupanj je $N$, pa razina košta $O(N \log N)$; razina je $O(\log N)$ – ukupno $O(N \log^2 N)$.</p>
-'''),
-        ('Kako izračunati $S_k = \sum_{x_1 \cdots x_N = M} x_1 \cdots x_k$ za sve $k$, kad je $M$ do $10^{12}$?',
-         r'''
-<p>Funkcija $P \mapsto \sum_{x_1 \cdots x_N = P} x_1 \cdots x_k$ je <em>multiplikativna</em>: rastav $P = \prod_j p_j^{e_j}$ znači da se za svaki $i$ eksponent svakog prostog broja bira neovisno, a umnožak $x_1 \cdots x_k$ se faktorizira po prostim brojevima. Zato je $S_k = \prod_j S_k(p_j^{e_j})$, a za prostu potenciju treba raspodijeliti $e$ jedinica eksponenta na $N$ mjesta: ako $d$ jedinica padne na prvih $k$ mjesta, faktor je $p^d$, a raspodjela ima $\binom{d + k - 1}{k - 1}\binom{e - d + N - k - 1}{N - k - 1}$ (štapići i kuglice). Ukupno $O(N \sum_j e_j) = O(N \log M)$.</p>
-'''),
-        ('Što se događa na rubovima $k = 0$ i $k = N$ i u malim slučajevima?',
-         r'''
-<p>Za $k = 0$ nema „prvih $k$ mjesta”, pa je jedino $d = 0$ moguće i $S_0 = \binom{e + N - 1}{N - 1}$ – broj rastava $p^e$ na $N$ faktora; za $k = N$ jedino $d = e$: $S_N = p^e \binom{e + N - 1}{N - 1}$. U općoj formuli to odgovara konvenciji $\binom{-1}{-1} = 1$, koju je sigurnije zapisati posebnim slučajem. $N = 1$: $X = \{(M)\}$, odgovor $M + A_1$ – formula daje $B_0 S_0 + B_1 S_1 = A_1 \cdot 1 + 1 \cdot M$. $M = 1$: svi $x_i = 1$, odgovor $\prod (1 + A_i)$.</p>
-'''),
-    ],
     'tips': [
         r'''Zbroj po simetričnom skupu $N$-torki: raspiši umnožak, zamijeni redoslijed zbrajanja i iskoristi da zbroj ovisi samo o <strong>broju</strong> odabranih koordinata – tada se svi $A_i$ sažimaju u koeficijente polinoma $\prod (x + A_i)$.''',
         r'''Umnožak mnogo malih polinoma računaj <strong>dijeli-pa-vladaj s NTT-om</strong> u $O(N \log^2 N)$; za male podprobleme prijeđi na naivno množenje (brže zbog konstante).''',
@@ -1072,28 +819,6 @@ D_{2R} &= A_R - C_R = (b_1 - b_2) + (c_1 - c_3), & D_{2P} &= A_P - C_P = (b_2 - 
         r'''<p>Vrhovi iste jako povezane komponente mogu dijeliti boju. Kondenziraj SCC-ove u DAG; sada „ista boja” znači da su vrhovi na zajedničkom putu, tj. u lancu. Traži se <em>minimalno pokrivanje lancima</em> (putevi koji smiju preskakati — tranzitivni zatvarač).</p>''',
         r'''<p>Pokrivanje DAG-a putevima = $N - $ (najveće sparivanje u bipartitnom grafu $U_i \to V_j$ za brid $i \to j$). Za lance treba tranzitivni zatvarač, koji ima $\Theta(N^2)$ bridova — memorija! Umjesto toga dodaj bridove $U_i \to V_i$ kapaciteta $\infty$ u mreži toka: put može „proći kroz” već pokriveni vrh.</p>''',
         r'''<p>Mreža: $src \to V_i$ (kap. $1$), $U_i \to dst$ (kap. $1$), $V_{A_j} \to U_{B_j}$ ($\infty$), $U_i \to V_i$ ($\infty$). Najviše $3N + M$ bridova, tok $\le N$, Ford–Fulkerson u $O(N(N+M))$.</p>''',
-    ],
-    'coach': [
-        ('Koji vrhovi „sigurno” smiju dijeliti boju, i što ostaje nakon što ih sažmemo?',
-         r'''
-<p>Vrhovi iste jako povezane komponente (SCC) međusobno su dostižni u oba smjera, pa su pairwise usporedivi sa svima s kojima je usporediv bilo koji od njih – dostižnost ovisi samo o SCC-u. Sažimanjem SCC-ova nastaje DAG kondenzacije s $K$ vrhova; uvjet „dva vrha iste boje su usporediva” postaje uvjet na SCC-ovima. Optimum se ne mijenja: iz bojanja izvornog grafa s $c$ boja dobijemo bojanje kondenzacije s $\le c$ boja (svaki SCC preuzme boju jednog svog predstavnika – predstavnici iste boje pairwise su usporedivi), a bojanje kondenzacije prenosimo natrag bez promjene broja boja.</p>
-'''),
-        ('Kako izgleda skup vrhova iste boje u DAG-u?',
-         r'''
-<p>Dostižnost u DAG-u je parcijalni uređaj; skup pairwise usporedivih vrhova je <em>lanac</em>, tj. totalno uređen: $v_1 \prec v_2 \prec \dots \prec v_t$, gdje svaki dostiže sljedeći. To je put u <strong>tranzitivnom zatvaraču</strong>. Minimalan broj boja = minimalan broj lanaca koji pokrivaju sve vrhove = minimalno pokrivanje putevima u tranzitivnom zatvaraču (po Dilworthu jednak najvećem antilancu, ali nama treba konstrukcija, ne samo broj).</p>
-'''),
-        ('Minimalno pokrivanje DAG-a vrhovno-disjunktnim putevima je klasika – zašto je ovdje ne možemo primijeniti izravno?',
-         r'''
-<p>Klasika: broj puteva $= K - \nu$, gdje je $\nu$ najveće sparivanje u bipartitnom grafu s bridom $V_i U_j$ za svaki brid $i \to j$. Ali treba nam pokrivanje u <em>zatvaraču</em>, koji ima do $\Theta(K^2) \approx 2.5 \cdot 10^7$ bridova – s $64$ MB memorije ne stane (a i računanje zatvarača bitsetima je na granici). Želimo sparivanje u zatvaraču bez da ga eksplicitno izgradimo.</p>
-'''),
-        ('Kako tok može „simulirati” bridove zatvarača koristeći samo izvorne bridove?',
-         r'''
-<p>Put $i \to a \to b \to \dots \to k$ u DAG-u odgovara bridu $i \to k$ zatvarača. U mreži sparivanja stavimo za svaki izvorni brid $a \to b$ brid $V_a \to U_b$ kapaciteta $\infty$, a za svaki vrh $b$ brid $U_b \to V_b$ kapaciteta $\infty$ („prolaz kroz $b$”). Tada je svaki put $src \to V_i \to U_a \to V_a \to \dots \to U_k \to dst$ u mreži točno jedan put $i \leadsto k$ u DAG-u, a kapaciteti $1$ na $src \to V_i$ i $U_k \to dst$ osiguravaju da svaki vrh ima najviše jednog sljedbenika i najviše jednog prethodnika – tok jedinica od $\nu$ je sparivanje u zatvaraču. Mreža ima $2K + 2$ vrhova i $3K + M$ bridova.</p>
-'''),
-        ('Kako iz toka dobiti same lance, i zašto to stane u vrijeme i memoriju?',
-         r'''
-<p>Dekompozicija toka: za svaki $V_i$ s tokom iz $src$ pratimo jedinicu toka bridovima s pozitivnim tokom (skidajući je) do $U_k \to dst$; par $(i, k)$ kaže „$k$ slijedi $i$ u lancu”. Svaki vrh ima $\le 1$ sljedbenika i $\le 1$ prethodnika, a DAG isključuje cikluse, pa parovi tvore $K - \nu$ lanaca; svaki lanac dobije jednu boju. Ford–Fulkerson: $\le K$ augmentacija po $O(K + M)$, ukupno $O(K(K + M)) \le 10^8$; memorija $O(K + M)$ – nekoliko stotina KB.</p>
-'''),
     ],
     'tips': [
         r'''Uvjete na „međusobnu dostižnost” prvo svedi na <strong>kondenzaciju SCC-ova</strong>: unutar SCC-a sve je dostižno, a preostali problem živi na DAG-u, gdje je dostižnost parcijalni uređaj.''',
@@ -1168,28 +893,6 @@ D_{2R} &= A_R - C_R = (b_1 - b_2) + (c_1 - c_3), & D_{2P} &= A_P - C_P = (b_2 - 
         r'''<p>Sortiraj upite po $D$ i tretiraj to kao vremensku os: svaki brid je aktivan u $\le 30$ vremenskih intervala. To je <em>offline dinamička povezanost</em>: dijeli-pa-vladaj po vremenu + DSU s poništavanjem (rollback).</p>''',
         r'''<p>Odgovor upita je $\sum$ po komponentama $\binom{sz}{2}$; održavaj ga inkrementalno pri spajanju i vraćaj pri rollbacku.</p>''',
     ],
-    'coach': [
-        ('Za koji skup vrijednosti $D$ je jedan brid s težinom $C$ aktivan, tj. $C \oplus D < K$?',
-         r'''
-<p>Usporedba brojeva ide od najvišeg bita: $C \oplus D < K$ točno ako na prvom bitu $b$ gdje se $C \oplus D$ i $K$ razlikuju vrijedi $K_b = 1$ i $(C \oplus D)_b = 0$, a iznad $b$ se podudaraju. Neka je $P = C \oplus K$. „$C \oplus D$ se podudara s $K$ iznad $b$” isto je što i „$D$ se podudara s $P$ iznad $b$”, a $(C \oplus D)_b = 0$ znači $D_b = C_b = 1 - P_b$ (jer $K_b = 1$). Dakle za svaki bit $b$ s $K_b = 1$ dobivamo skup $D$-ova: prefiks iznad $b$ jednak prefiksu $P$, bit $b$ suprotan od $P_b$, niži bitovi proizvoljni – jedan interval duljine $2^b$, tj. jedno podstablo binarnog trie-a nad $D$. Skupovi za različite $b$ su disjunktni (razlikuje ih prvi bit neslaganja), a ima ih najviše $30$.</p>
-'''),
-        ('Ako brid „živi” u $\le 30$ podstabala trie-a, kako obraditi sve upite $D$ odjednom?',
-         r'''
-<p>Sortiramo upite po $D$ i spuštamo se rekurzivno po trie-u bitova $D$ (od bita $29$ do $0$), noseći: raspon upita čiji $D$ ima trenutni prefiks i popis bridova čiji $P$ ima isti prefiks (samo oni još mogu postati aktivni dublje – brid čiji se $P$ već razišao od $D$ ili je već aktiviran ili nikad neće biti). U čvoru na bitu $b$ s $K_b = 1$: bridovi s $P_b = 1$ aktivni su u <em>cijelom</em> podstablu djeteta $0$ (tamo je $D_b = 0 = 1 - P_b$), pa ih spojimo u DSU prije silaska u to dijete, a bridovi s $P_b = 0$ analogno prije silaska u dijete $1$. Bridovi s $P_b = D_b$ idu dalje u odgovarajuće dijete. Ako je $K_b = 0$, samo dijelimo. U listu je $D$ potpuno određen, DSU sadrži točno aktivne bridove i odgovor je trenutni broj povezanih parova.</p>
-'''),
-        ('Spojili smo bridove za jedno podstablo – kako ih „odspojiti” za sestrinsko podstablo?',
-         r'''
-<p>DSU s poništavanjem (rollback): unija po veličini bez sažimanja putova, svaka unija zapiše na stog što je promijenila; nakon povratka iz djeteta vratimo stog na zapamćenu visinu. Bez sažimanja putova <code>find</code> je $O(\log N)$, ali su operacije reverzibilne. Broj parova održavamo inkrementalno: pri spajanju komponenata veličina $s_a, s_b$ dodamo $s_a s_b$, pri poništavanju oduzmemo.</p>
-'''),
-        ('Zašto je to brzo, i kako se odnosi na službeno rješenje s intervalima i segmentnim stablom?',
-         r'''
-<p>Na svakoj razini svaki brid pripada popisu točno jednog čvora (onog čiji je prefiks jednak prefiksu njegova $P$) i tamo se ili aktivira jednom ili proslijedi; dakle $O(30 M)$ operacija podjele i $O(30 M)$ unija po $O(\log N)$, plus $O(Q)$ za listove – ukupno $O(30 (M \log N + Q))$. Podstabla u kojima nema upita preskačemo. Službeno rješenje isto stanje opisuje kao $\le 30$ intervala aktivnosti po bridu na vremenskoj osi sortiranih upita, ubačenih u segmentno stablo nad upitima; naša rekurzija po bitovima je to isto stablo, samo indeksirano bitovima $D$ umjesto pozicijama upita, pa nije potrebno binarno tražiti granice intervala.</p>
-'''),
-        ('Koje su zamke u implementaciji?',
-         r'''
-<p>Odgovor doseže $\binom{10^5}{2} \approx 5 \cdot 10^9$ – <code>long long</code>. Pri poništavanju treba oduzeti točno ono što je dodano (zapamtiti oba korijena, a veličine rekonstruirati iz trenutnih vrijednosti). Unija koja ništa ne mijenja (isti korijen) također ide na stog kao prazan zapis, ili se preskače – ali dosljedno. Rekurzija je dubine $30$, pa nema problema sa stogom, a upiti s istim $D$ prirodno završe u istom listu.</p>
-'''),
-    ],
     'tips': [
         r'''Uvjet $C \oplus D < K$ (ili $\le$, $>$) rastavi po <strong>prvom bitu neslaganja s $K$</strong>: za svaki bit gdje $K$ ima $1$ dobivaš jedno podstablo binarnog trie-a – najviše $\log$ disjunktnih intervala za $D$.''',
         r'''Kad je svaki objekt aktivan na nekoliko intervala „vremena” i treba odgovoriti na sve trenutke, koristi <strong>offline dinamičku povezanost</strong>: dijeli-pa-vladaj po vremenu s DSU-om s poništavanjem (unija po veličini, bez sažimanja putova, stog promjena).''',
@@ -1237,28 +940,6 @@ D_{2R} &= A_R - C_R = (b_1 - b_2) + (c_1 - c_3), & D_{2P} &= A_P - C_P = (b_2 - 
         r'''<p>Stanje: (skup preostalih dragulja, položaj igrača na potezu, položaj drugog igrača), ukupno $2^K \cdot N^2 \cdot 2$ stanja. Prijelazi unutar istog skupa dragulja mogu tvoriti cikluse — obična rekurzija ne radi.</p>''',
         r'''<p>Uzimanjem dragulja skup se strogo smanjuje, pa cikluse imaju samo prijelazi koji ne uzimaju dragulj. Rješavaj skupove po rastućoj veličini; za fiksni skup koristi <em>retrogradnu analizu</em> (backward induction) kao za igre s ciklusima, ali s vrijednostima umjesto pobjeda/poraza.</p>''',
         r'''<p>Ponavljanje stanja završava igru s trenutnim rezultatom — dakle vrijednost „ostanka u ciklusu” je $0$ (daljnji doprinos). Igrač će ući u ciklus samo ako mu nijedan izlaz ne donosi pozitivnu vrijednost.</p>''',
-    ],
-    'coach': [
-        ('Što čini stanje igre i koliko ih ima?',
-         r'''
-<p>Stanje je (skup preostalih dragulja, tko je na potezu, položaj Alice, položaj Boba) – najviše $2^{10} \cdot 2 \cdot 30^2 \approx 1.8 \cdot 10^6$ stanja, a iz svakog izlazi najviše $\deg$ poteza; graf stanja ima $O(2^K N M)$ bridova, što je sasvim obradivo. Vrijednost stanja definiramo kao <em>buduću</em> razliku (Alice $-$ Bob) pri optimalnoj igri; Alice traži maksimum, Bob minimum po potezima. Odgovor je vrijednost početnog stanja.</p>
-'''),
-        ('Zašto obična rekurzija (memoizirani minimax) ne radi?',
-         r'''
-<p>Potezi bez uzimanja dragulja ostavljaju skup dragulja istim, pa graf stanja ima cikluse: rekurzija bi se vrtjela, a Bellmanova jednadžba $V(s) = \max/\min V(\text{sljedbenik})$ nema jedinstveno rješenje (na ciklusu je svaka konstanta rješenje). Jedini potezi koji „napreduju” su oni koji uzimaju dragulj – oni vode u strogo manji skup. Zato skupove obrađujemo po rastućem broju dragulja: unutar jednog sloja (fiksni skup) sve su vrijednosti izlaza u manje slojeve već poznate, a ostaje ciklički graf s $2N^2$ stanja.</p>
-'''),
-        ('Koliko „vrijedi” ostati u ciklusu?',
-         r'''
-<p>Pravilo ponavljanja: kad se stanje ponovi, igra završava s dosad skupljenim rezultatom. Unutar sloja potezi ne mijenjaju rezultat, pa igra koja ostane u sloju zauvijek ima buduću vrijednost točno $0$. Zato Alice ima interes izaći iz sloja samo potezom pozitivne vrijednosti, Bob samo potezom negativne vrijednosti; ako nitko nema takav izlaz, obojica radije „kruže” i vrijednost je $0$.</p>
-'''),
-        ('Kako riješiti jedan ciklički sloj kad su vrijednosti u pitanju, a ne samo pobjeda/poraz?',
-         r'''
-<p>Retrogradna analiza s tri pravila. (a) Stanje čiji su svi sljedbenici određeni dobiva max (Alice) ili min (Bob) njihovih vrijednosti. (b) Ako pravilo (a) više nije primjenjivo, među neodređenim stanjima uzmemo ono s <em>najvećom apsolutnom</em> vrijednošću već određene opcije, pod uvjetom da je predznak „pravi” (pozitivna za Alice, negativna za Boba), i tu mu vrijednost dodijelimo: taj igrač ne može dobiti ništa bolje – protivnik u svakom neodređenom stanju ima neodređenog sljedbenika (inače bi (a) vrijedilo) i može ostati unutra dok igrač ne izađe nekim izlazom koji po izboru nije bolji, ili do ponavljanja ($0$). (c) Kad nema kandidata, sva preostala stanja imaju vrijednost $0$: svaki igrač može ostati unutra, a protivnikovi izlazi mu ne štete.</p>
-'''),
-        ('Kako to efikasno implementirati i zašto je (b) sigurno s obzirom na pravilo ponavljanja?',
-         r'''
-<p>Za svako stanje čuvamo broj neodređenih unutarnjih sljedbenika i najbolju određenu opciju; red za pravilo (a) i max-heap po apsolutnoj vrijednosti za pravilo (b) (zastarjele unose preskačemo). Kad stanje odredimo, ažuriramo prethodnike preko obrnutih bridova. Dokaz korektnosti ide preko strategije „slijedi izbor iz trenutka određivanja”: pokazuje se da svaki Bobov potez iz stanja $u$ vodi u stanje vrijednosti $\ge V(u)$ (i simetrično za Alice), a pozitivan ciklus konstantne vrijednosti ne može nastati jer se u njemu indeks određivanja strogo smanjuje – pa ponavljanje može zatvoriti igru samo kad je $V \le 0$, što Alice ne šteti. Ukupno $O(2^K \cdot N M \log(NM))$.</p>
-'''),
     ],
     'tips': [
         r'''Igre s ciklusima rješavaj <strong>retrogradnom analizom</strong> (unatrag od stanja čiji su svi sljedbenici poznati); kad umjesto pobjede/poraza imaš vrijednosti, redoslijed određivanja ide po najvećoj apsolutnoj vrijednosti, jer igrač s takvom opcijom nikad ne može dobiti bolje od nje.''',

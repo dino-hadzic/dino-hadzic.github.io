@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 4: Ukraine. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage4.py."""
+"""1st Universal Cup – Stage 4: Ukraine. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage4.py."""
 
 STAGE = {
     'no': 4,
@@ -33,20 +33,6 @@ PROBLEMS = [
 <p>Sortiraj silazno i rasporedi: $a_1, a_3, a_5, \dots$ pa natrag $\dots, a_6, a_4, a_2$ (dvije „padine” s vrhom u $a_1$). Dokaz indukcijom obrtanjem luka kruga.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: lokalna zamjena',
-         r'''
-<p>Obrtanje luka kruga između dva susjedna para mijenja samo dva umnoška: ako su $x$ i $y$ susjedi te $u$ i $v$ susjedi, obrat luka daje $xu + yv$ umjesto $xy + uv$ (ili slično). Nejednakost $(a-b)(c-d) \ge 0$ govori kad je to isplativo.</p>
-'''),
-        ('Opažanje 2: struktura optimuma',
-         r'''
-<p>Indukcijom: postoji optimum u kojem $a_1, \dots, a_k$ čine luk s $a_{k-1}$ i $a_k$ na krajevima. Novi element $a_{k+1}$ lijepi se na manji kraj luka; to daje raspored „neparni indeksi u jednom smjeru, parni u drugom”.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Sortiraj, složi $a_1, a_3, \dots$ pa $\dots, a_4, a_2$, zbroji umnoške susjeda ciklički. $O(n \log n)$, 64-bitni rezultat (do $2 \cdot 10^5 \cdot 10^{12}$).</p>
-'''),
-    ],
     'solution': r'''
 <p>Neka je $a_1 \ge a_2 \ge \dots \ge a_n$. Pokazat ćemo da je jedan od optimalnih rasporeda na krugu:
 $$a_1, a_3, \dots, a_{2\lfloor \frac{n-1}{2} \rfloor + 1},\ a_{2\lfloor \frac{n}{2} \rfloor}, \dots, a_4, a_2.$$
@@ -78,24 +64,6 @@ Drugim riječima, najprije stavimo sve elemente s neparnih pozicija, a zatim sve
         r'''
 <p>Ciklus s barem jednom nenul razlikom je jednoznačno određen; konstantan ciklus može biti sav $0$ ili sav $1$, a $b$ ovisi samo o <em>broju</em> jediničnih konstantnih ciklusa. Prebroji klase: $\sum_t (t+1)\binom{g}{t}(2^{n/g}-2)^{g-t} = (a+1)^g + g(a+1)^{g-1}$ za $a = 2^{n/g} - 2$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: što $b$ otkriva o $a$',
-         r'''
-<p>$b_{i+1} - b_i = a_{i+k} - a_i \in \{-1, 0, 1\}$; vrijednost $\pm1$ jednoznačno daje oba bita. Duž ciklusa $i, i+k, i+2k, \dots$ (duljina $n/g$) jedan poznat bit određuje sve; ciklus je neodređen samo ako su sve razlike $0$ — tada je konstantan.</p>
-'''),
-        ('Opažanje 2: konstantni ciklusi su zamjenjivi',
-         r'''
-<p>Svaki prozor duljine $k$ siječe svaki ciklus u točno $k/g$ pozicija. Zato $b$ ovisi samo o tome koliko je konstantnih ciklusa jediničnih, ne kojih. Klasa ekvivalencije nizova $a$ s istim $b$: nekonstantni ciklusi fiksni, konstantni ciklusi s fiksnim brojem $x$ jediničnih.</p>
-'''),
-        ('Redukcija: prebrojavanje klasa',
-         r'''
-<p>Odaberi $t$ konstantnih ciklusa ($\binom{g}{t}$), ostale popuni nekonstantno ($(2^{n/g} - 2)^{g-t}$), izaberi $x \in \{0..t\}$ ($t+1$). Zbroj $\sum_t (t+1)\binom{g}{t}a^{g-t}$ s identitetom $t\binom{g}{t} = g\binom{g-1}{t-1}$ daje $(a+1)^g + g(a+1)^{g-1}$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(\log n)$ po testu (brzo potenciranje), $t \le 10^5$.</p>
-'''),
     ],
     'solution': r'''
 <p>Pogledajmo kako izgledaju nizovi $a$ s istim $f(a) = b$. Znamo $a_{i+k} - a_i = b_{i+1} - b_i$. Promotrimo elemente $a_i, a_{i+k}, a_{i+2k}, \dots$ dok se ne vratimo u $a_i$; duljina tog ciklusa je $\frac{n}{\gcd(n, k)}$.</p>
@@ -134,24 +102,6 @@ $$\sum_{t=0}^{l} (t+1)\binom{l}{t} a^{l-t} = \sum_{t=0}^{l} \binom{l}{t} a^{l-t}
         r'''
 <p>U optimalnom ciklusu prefiks $[1..i]$ inducira točno $|W_i - B_i|$ alternirajućih putova (ili jedan ako je razlika $0$). DP po prefiksima broji <em>orijentirane</em> cikluse (da bi spajanje putova bilo brojivo), odgovor podijeli s $2$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: donja ograda po rezovima',
-         r'''
-<p>Brid $(u,v)$ prelazi $|u - v|$ rezova; duljina ciklusa $= \sum_i x_i$ gdje je $x_i$ broj bridova preko reza $i$. Stupnjevi $2$ daju $x_i$ paran; bridova unutar prefiksa $\le 2\min(W_i, B_i)$ (bipartitno), pa $x_i \ge 2|W_i - B_i|$, a povezanost $x_i \ge 2$.</p>
-'''),
-        ('Opažanje 2: struktura pri jednakosti',
-         r'''
-<p>Ako je $W_i \gt B_i$, prefiks inducira točno $W_i - B_i$ putova oblika <code>WBW…BW</code> (svaki B unutra ima oba susjeda). Za $W_i = B_i$: jedan put <code>WB…WB</code>. Postizanje jednakosti u svim rezovima je istodobno moguće — to je karakterizacija najkraćih ciklusa.</p>
-'''),
-        ('Redukcija: orijentacija',
-         r'''
-<p>Dodavanje B kad je $W_i - B_i = d \ge 2$: B spaja krajeve dvaju putova (smanjuje broj putova za $1$). Bez orijentacije bi trebalo razlikovati putove duljine $1$ (jedan kraj) od duljih. S orijentiranim putovima biraš jedan „desni” i jedan „lijevi” kraj: $d(d-1)$ načina; za $d = 1$ lanac se produžuje na $2$ načina (početak ili kraj). Na kraju podijeli s $2$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Prijelazi: W kad $W \gt B$: $\times 1$ (novi put); B kad $W - B = d \ge 2$: $\times d(d-1)$; $d = 1$: $\times 2$; $W = B$ pa W/B: $\times 1$ (mora nastaviti jedini lanac). Simetrično za $B \gt W$. $O(n)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Najprije izvedimo trivijalne donje ograde za duljinu najkraćeg ciklusa. Uzmimo poziciju $i$ ($1 \le i \le 2n - 1$) i neka su $left_W$, $left_B$ brojevi znakova <code>W</code>, <code>B</code> u $s[1 : i]$.</p>
@@ -197,20 +147,6 @@ Također $x \ne 0$ (inače graf ne bi bio povezan), pa $x \ge 2\max(1, |left_W -
 <p>Zašto: parovi s parnom udaljenošću $2t$ imaju na najkraćem putu vrh $k$ s $d(k,i) = 1$, $d(k,j) = 2t-1$ — oba neparna, pa su $(k,i)$, $(k,j)$ bridovi i udaljenost postaje $2$. Provjeri konstruirani graf Floyd–Warshallom ili $n$ BFS-ova.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: kanonski kandidat',
-         r'''
-<p>U svakom grafu s traženim parnostima, parovi s neparnom udaljenošću mogu se direktno spojiti bridom — parnost $1$ se čuva. Pitanje: pokvari li to parne parove?</p>
-'''),
-        ('Opažanje 2: parni parovi ostaju parni',
-         r'''
-<p>Za $d(i,j) = 2t$ neka je $k$ susjed $i$ na najkraćem putu do $j$: $d(k,i) = 1$, $d(k,j) = 2t - 1$ neparno, pa novi graf sadrži $(i,k)$ i $(k,j)$: $d'(i,j) \le 2$, a $\ne 1$ jer $a_{i,j} = 0$. Dakle $d'(i,j) = 2$, parno.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Konstruiraj graf svih „neparnih” parova; provjeri povezanost i sve parnosti udaljenosti ($n$ BFS-ova, $O(n^3)$ uz $\sum n^2 \le 2.5 \cdot 10^5$). Ako ne odgovara, <code>NO</code>.</p>
-'''),
-    ],
     'solution': r'''
 <p>Dodajmo brid između svakog para $i, j$ čija je udaljenost neparna. Pokažimo: ako postoji bilo koji graf s traženim parnostima, i ovaj graf zadovoljava uvjete.</p>
 <p>Za $i, j$ s neparnom udaljenošću parnost se očito podudara (brid, udaljenost $1$). Za $i, j$ s parnom udaljenošću, recimo $2t$, na najkraćem putu između njih postoji vrh $k$ s $d(k, i) = 1$ i $d(k, j) = 2t - 1$. Dakle nacrtali smo bridove $(k, i)$ i $(k, j)$, pa je udaljenost između $i$ i $j$ u našem grafu $2$ — parnosti se podudaraju (a ne može biti $1$ jer $a_{i,j} = 0$).</p>
@@ -238,24 +174,6 @@ Također $x \ne 0$ (inače graf ne bi bio povezan), pa $x \ge 2\max(1, |left_W -
         r'''
 <p>Ako je $X = 0$, treba $3$ dijela: prvi završava na prvom nenul elementu $a_x$; ostatak podijeli na dva dijela s XOR-om $\notin \{0, a_x\}$. Ako ni jedna podjela ne uspije, svi su elementi u $\{0, a_x\}$ i rješenja nema.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: dva dijela',
-         r'''
-<p>Podjela na dva dijela s XOR-ovima $p, q$: $p \oplus q = X$. Različiti $\iff X \ne 0$.</p>
-'''),
-        ('Opažanje 2: tri dijela kad je $X = 0$',
-         r'''
-<p>Uzmi prefiks do prvog nenul $a_x$ (XOR $a_x$). Ostatak ima XOR $a_x$; podjela ostatka na $(p, q)$ daje $p \oplus q = a_x \ne 0$ pa su $p \ne q$; treba još $p, q \notin \{0, a_x\}$, tj. $p \notin \{0, a_x\}$.</p>
-'''),
-        ('Opažanje 3: kad ne postoji',
-         r'''
-<p>Ako je svaki prefiks-XOR ostatka u $\{0, a_x\}$, svaki element ostatka je u $\{0, a_x\}$, pa je cijeli niz u $\{0, a_x\}$ i XOR svakog segmenta je $0$ ili $a_x$ — nikakva podjela na $\ge 2$ dijela s različitim vrijednostima nije moguća (barem dva dijela dijele vrijednost). Dakle traženje je i potpuno.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n)$ po testu.</p>
-'''),
     ],
     'solution': r'''
 <p>Neka je $X$ XOR svih elemenata. Ako je $X \ne 0$, podijelimo niz na dva dijela proizvoljno — njihovi XOR-ovi bit će različiti (kad bi bili jednaki, ukupni XOR bio bi $0$).</p>
@@ -286,24 +204,6 @@ Također $x \ne 0$ (inače graf ne bi bio povezan), pa $x \ge 2\max(1, |left_W -
 <p>Dva brida dostaju točno kad postoji $4$-ciklus $u_1 v_2 v_1 u_2$ (dodaj $(u_1,v_1)$ i $(u_2,v_2)$ $\Rightarrow K_4$). Traži $4$-ciklus: za svaki vrh $v$ označi susjede susjeda; ponovljena oznaka = $4$-ciklus. $O(n^2)$ uz rano zaustavljanje.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: donja ograda $2$',
-         r'''
-<p>Početno bojanje stranama (1, 2). Jedan dodani brid $(u,v)$: prebojaj $v$ u $3$ — ispravno. Dakle $\ge 2$.</p>
-'''),
-        ('Opažanje 2: kad su $2$ dovoljna',
-         r'''
-<p>Dva brida pokvare $3$-obojivost samo ako su oba unutar istih strana, disjunktni, i sva $4$ „križna” brida postoje — tj. dodani bridovi dopunjuju $4$-ciklus do $K_4$. Inače uvijek nađeš prebojavanje jednog kraja u boju $3$.</p>
-'''),
-        ('Opažanje 3: gornja ograda $3$',
-         r'''
-<p>Treba par bridova $(u_1, v_1)$, $(u_1, v_2)$, $(u_2, v_1)$ — put duljine $3$ s unutarnjim vrhovima koji imaju stupanj $\ge 2$ — pa dodaj $3$ brida do $K_4$. Ako takvog nema, na svakom bridu jedan kraj je list, pa je svaki ne-list okružen samo listovima: graf nepovezan, kontradikcija.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Detekcija $4$-ciklusa: za svaki $v$ prođi susjede $u$ i njihove susjede $w \ne v$; označi $w$. Drugo označavanje istog $w$ znači $4$-ciklus. Prije stajanja svaki $w$ označen najviše jednom — $O(n)$ po $v$, ukupno $O(n^2)$; $n \le 10^4$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Pokazat ćemo da je odgovor uvijek $2$ ili $3$. Početno obojimo vrhove prve strane bojom $1$, a ostale bojom $2$. Bez dodanih bridova graf ostaje $2$-obojiv (dakle i $3$-obojiv). Dodamo li jedan brid $(u, v)$, obojimo $v$ bojom $3$ i bojanje ostaje ispravno.</p>
 <p>Pretpostavimo da smo dodali dva brida i graf više nije $3$-obojiv. Ako jedan od bridova spaja vrhove iz različitih strana, a drugi je $(u, v)$, obojimo $v$ bojom $3$ — bojanje je ispravno. Dakle oba dodana brida spajaju vrhove iste strane. Neka su to $(u_1, v_1)$ i $(u_2, v_2)$. Ako dijele vrh, npr. $u_1 = u_2$, obojimo $u_1$ bojom $3$. Inače pokušajmo jedan kraj svakog od ta dva brida obojiti bojom $3$. Ako tako ne možemo dobiti ispravno bojanje, to znači da su svi bridovi $(u_1, u_2), (u_1, v_2), (v_1, u_2), (v_1, v_2)$ prisutni u grafu. I doista, ako graf sadrži takav ciklus duljine $4$, dodavanjem $(u_1, v_1)$ i $(u_2, v_2)$ dobijemo potpuni podgraf na $4$ vrha koji nije $3$-obojiv.</p>
@@ -332,24 +232,6 @@ Također $x \ne 0$ (inače graf ne bi bio povezan), pa $x \ge 2\max(1, |left_W -
         r'''
 <p>Za $O(2^n n)$: fiksiraj vrh $n-1$ kao „sredinu”. Put $u \to v$ postoji ako postoji podjela vrhova na $mask_u \ni u$ i $mask_v \ni v$ (obje sadrže $n-1$) s $u \in dp[mask_u][n-1]$ i $v \in dp[mask_v][n-1]$. Prođi sve $mask_u$ i OR-aj.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: osnovni DP',
-         r'''
-<p>$dp[mask][u][v]$ klasično: $O(2^n n^3)$ — preko $2^{24} \cdot 24^3$, presporo. Krajeve $v$ pakiraj u bitmasku po $u$: $dp_1[mask][u]$.</p>
-'''),
-        ('Opažanje 2: prijelaz u $O(1)$',
-         r'''
-<p>„Postoji $w \in mask$, $w \sim v$, s putom $u \to w$ na $mask \setminus v$” $\iff dp_1[mask \setminus v][u] \,\&\, neigh_v \ne 0$. Ukupno $O(2^n n^2) \approx 10^{10}$ bitovnih operacija — još presporo/rubno.</p>
-'''),
-        ('Redukcija: samo jedan izvor',
-         r'''
-<p>Računaj $dp_1[mask][n-1]$ za sve $mask$: $O(2^n n)$. Hamiltonov put $u \to v$ prolazi kroz $n-1$ i rastavlja se na put $u \to n-1$ na skupu $mask_u$ i $n-1 \to v$ na komplementu (plus $n-1$). Za svaki $mask_u$ komplement je određen, pa za $u \in dp_1[mask_u][n-1]$ napravi $ans_u \mathrel{|}= dp_1[mask_v][n-1]$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(2^n n)$ vremena, $O(2^n)$ memorije (32-bitne maske); $n \le 24$.</p>
-'''),
     ],
     'solution': r'''
 <p>Vrhove numeriramo od $0$ do $n - 1$; podskup vrhova $\{i_1, \dots, i_k\}$ kodiramo brojem $mask = 2^{i_1} + \dots + 2^{i_k}$.</p>
@@ -385,24 +267,6 @@ Također $x \ne 0$ (inače graf ne bi bio povezan), pa $x \ge 2\max(1, |left_W -
         r'''
 <p>Puni kriterij (Teorem 4): za sortirane stupnjeve $d(1) \le \dots \le d(n)$ i svaki $k$: $\sum_{i \ge k} 2^{-(d(i) - d(k-1))} \ge 1$ (uz $d(0) = 0$). Prebroji nizove DP-om po vrijednostima od $n-1$ prema $1$, čuvajući broj iskorištenih većih vrijednosti i (cijelobrojno skaliran) zbroj $\sum 2^{k - x}$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: struktura Gallaijevih bojanja',
-         r'''
-<p>S $\ge 3$ boja neka boja razapinje nepovezan graf. Za komponentu $A$ te boje i $w \notin A$ svi bridovi $w$–$A$ imaju istu boju (Lema 1). To omogućuje sažimanje $A$ u jedan vrh i indukciju.</p>
-'''),
-        ('Opažanje 2: nejednakost zbroja',
-         r'''
-<p>Indukcijom preko sažimanja: $\sum_i 2^{-d(i)} \ge 1$. Vrh s $d = n-1$ prisiljava stupnjeve $\{n-1, n-1, n-2, \dots, 1\}$ (turnir bez $3$-ciklusa je tranzitivan, Lema 3).</p>
-'''),
-        ('Opažanje 3: pojačani kriterij',
-         r'''
-<p>Za sortirane stupnjeve, vrh $i \ge k$ prema vrhovima $\lt k$ ima najviše $d(k-1)$ boja (inače Lema 3 daje još jedan vrh visokog stupnja među njima). Zato podgraf na $\{k..n\}$ ima stupnjeve $\ge d(i) - d(k-1)$ i Teorem 2 na njemu daje uvjet za svaki $k$. Dovoljnost: konstrukcija kloniranjem vrha.</p>
-'''),
-        ('Algoritam: DP po vrijednostima',
-         r'''
-<p>Obradi vrijednost $k$ od $n-1$ do $1$; stanje: koliko je pozicija dobilo vrijednost $\ge k$ ($cnt$) i $\lfloor\sum_{x \ge k} 2^{k - x}\rfloor$ (skalirani zbroj, $\le n$). Kad se spuštaš na $k-1$, zbroj se dijeli s $2$ i dodaju se novi elementi s vrijednošću $k-1$ (svaki doprinosi $1$); uvjet: zbroj $\ge 1$ kad god su sve vrijednosti $\ge k$ „zatvorene”. Zadane $a_i$ fiksiraju koliko pozicija mora dobiti koju vrijednost; slobodne pozicije biraj binomno. $O(n^4)$, $n \le 100$.</p>
-'''),
     ],
     'solution': r'''
 <p><i>Predgovor autora.</i> Pomozite mi da ovo objavim, molim. Ispričavam se za dugačko rješenje; treba samo jedan poznati rezultat:</p>
@@ -448,24 +312,6 @@ $$\sum_{i=k}^{n} \frac{1}{2^{d(i) - d(k-1)}} \ge 1.$$</p>
 <p>Takva 0/1 tablica je monotoni put od donjeg lijevog do gornjeg desnog kuta (nule iznad-lijevo, jedinice ispod-desno). Prebroji putove DP-om po čvorovima rešetke koji poštuju zadane vrijednosti.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: normalizacija',
-         r'''
-<p>Strogo rastući retci/stupci s vrijednostima u $[1, n+m]$: $a_{i,j} \ge i + j - 1$ i $a_{i,j} \le (n+m) - (n-i) - (m-j) = i + j$. Dakle $b_{i,j} = a_{i,j} - (i+j-1) \in \{0, 1\}$, i $b$ je nepadajuća po redcima i stupcima. Obrat vrijedi.</p>
-'''),
-        ('Opažanje 2: monotone 0/1 tablice = staze',
-         r'''
-<p>Skup jedinica je „stepenasti” skup zatvoren prema desno-dolje; granica je monotona staza gore/desno od $(n, 0)$ do $(0, m)$ po bridovima rešetke. Zadana $1$ traži da polje bude s jedne strane staze, zadana $0$ s druge.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$dp_{i,j}$ = broj staza do čvora $(i,j)$; korak gore prolazi uz polje lijevo (mora biti $0$-kompatibilno) i desno (mora biti $1$-kompatibilno) — provjeri zadanu vrijednost polja uz korak s odgovarajuće strane. Ako je neka zadana vrijednost izvan $\{0,1\}$ nakon normalizacije, odgovor $0$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(nm)$, $\sum nm \le 2 \cdot 10^5$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Oduzmimo od $a_{i,j}$ broj $i + j - 1$. Sada reci i stupci moraju biti nepadajući, uz $0 \le a_{1,1}$ i $a_{n,m} \le 1$; dakle svi su brojevi $0$ ili $1$. Uvjet je i dovoljan: ako je $0 \le a_{i,j} \le 1$, izvorna vrijednost bila je $i + j - 1$ ili $i + j$, tj. u rasponu od $1$ do $n + m$.</p>
 <p>Zanimaju nas dakle tablice nula i jedinica nepadajuće po recima i stupcima, s nekim zadanim elementima (ako je $a_{i,j} - (i + j - 1) \notin \{0, 1\}$, odgovor je $0$). Za svaku jedinicu sve u pravokutniku desno-dolje od nje mora biti jedinica; za svaku nulu sve lijevo-gore mora biti nula. Ako je neka nula desno-dolje od neke jedinice, odgovor je $0$. Popunjavanje radimo tako da za svaki redak i stupac, ako je $a_{i,j} = 1$, postavimo i $a_{i+1,j}$ i $a_{i,j+1}$ na $1$; ako bismo pritom nulu morali pretvoriti u jedinicu, rješenja nema. Zatim isto s nulama.</p>
@@ -494,24 +340,6 @@ $$\sum_{i=k}^{n} \frac{1}{2^{d(i) - d(k-1)}} \ge 1.$$</p>
         r'''
 <p>Broj inverzija koje sadrže $p_i$ ima parnost od $i + p_i$. Parnost permutacije = parnost $n - \#\text{ciklusa}$, a zamjena mijenja parnost. Održavaj: parnost, broj $i$ s $p_i \equiv i \pmod 2$, broj fiksnih točaka. $O(1)$ po upitu.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: koliko izbaciti',
-         r'''
-<p>Izbacivanje elementa $p_i$ mijenja broj inverzija za $c_i$ (inverzije koje ga sadrže). Neparna permutacija: ljepota $n$. Parna s neparnim $c_i$: izbaci $i$, ljepota $n-1$. Svi $c_i$ parni i postoji inverzija $(i,j)$: izbaci oboje, broj pada za $c_i + c_j - 1$ (neparan) — ljepota $n-2$. Bez inverzija: $-1$.</p>
-'''),
-        ('Opažanje 2: parnost $c_i$',
-         r'''
-<p>Ako je $x$ broj $j \lt i$ s $p_j \lt p_i$: lijevo je $i - 1 - x$ inverzija, desno $p_i - 1 - x$; $c_i = i + p_i - 2(x+1) \equiv i + p_i \pmod 2$. Dakle „svi $c_i$ parni” $\iff$ $p_i \equiv i$ za sve $i$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Parnost permutacije preko broja ciklusa jednom na početku ($O(n)$), zatim svaka zamjena je transpozicija: parnost se okrene. Ažuriraj brojače $cnt_{par}$ ($p_i \equiv i$) i $cnt_{fix}$ ($p_i = i$) za dvije promijenjene pozicije. Odgovor po lancu uvjeta.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n + q)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Najprije odredimo ljepotu zadane permutacije. Ako je cijela permutacija neparna, ljepota je $n$. Neka je permutacija parna. Za $i$ označimo $c_i$ broj inverzija koje uključuju $p_i$. Ako je neki $c_i$ neparan, podniz svih elemenata osim $i$-tog je neparan, pa je ljepota $n - 1$.</p>
@@ -543,20 +371,6 @@ $$\sum_{i=k}^{n} \frac{1}{2^{d(i) - d(k-1)}} \ge 1.$$</p>
 <p>Jaka povezanost je i dovoljna: na svakom usmjerenom ciklusu elementi se mogu presložiti proizvoljno (indukcija: sortiraj guranjem najvećih, pa pokaži da se dobije obrnuti poredak, pa inverzne operacije), a svake dvije pozicije leže na zajedničkom ciklusu.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: nužnost',
-         r'''
-<p>Element $n$ uvijek zadovoljava $p_u \gt p_v$, pa se kreće točno po bridovima $(a_i, b_i)$. Da bi $n$ stigao svugdje iz svakog početka, graf je jako povezan — provjeri s dva DFS-a (izvorni i obrnuti graf iz vrha $1$).</p>
-'''),
-        ('Opažanje 2: dovoljnost na ciklusu',
-         r'''
-<p>Na ciklusu $v_1 \to \dots \to v_k$: (1) iz svake permutacije možeš doći do „sortirane” guranjem $k$, pa $k-1$, … po ciklusu; (2) iz sortirane do cikličkog pomaka obrnute — indukcijom, stopivši $k$ i $k-1$ u jedan „blok” koji se pomiče zajedno; (3) obrnute operacije iz svake permutacije vode u obrnutu, pa naprijed-operacije iz obrnute vode u svaku.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Samo test jake povezanosti: $O(n + m)$ po testu. Pazi na $n = 1$ (trivijalno YES) i izolirane vrhove (NO).</p>
-'''),
-    ],
     'solution': r'''
 <p>Promotrimo poziciju na kojoj je broj $n$. Njega moramo moći pomaknuti na svaku poziciju, a $n$ se iz pozicije $u$ u poziciju $v$ pomiče (jednom operacijom) ako i samo ako postoji operacija $(u, v)$ (uvjet $p_u &gt; p_v$ je automatski ispunjen). Dakle, u usmjerenom grafu s bridovima $(a_i, b_i)$ svaki vrh mora biti dostižan iz svakog — graf mora biti <b>jako povezan</b>. To provjeravamo dvama DFS-ovima (iz vrha $1$ u izvornom i u obrnutom grafu), složenost $O(n + m)$.</p>
 <p>Pokažimo da je uvjet i dovoljan. Uzmimo usmjereni ciklus $v_1, \dots, v_k$ s operacijama $(v_1, v_2), \dots, (v_k, v_1)$. Pokazat ćemo da na tom ciklusu elemente možemo presložiti po volji; bez smanjenja općenitosti na pozicijama $v_1, \dots, v_k$ su brojevi $1, \dots, k$.</p>
@@ -586,20 +400,6 @@ $$\sum_{i=k}^{n} \frac{1}{2^{d(i) - d(k-1)}} \ge 1.$$</p>
         r'''
 <p>Svaki prozor od $2k$ uzastopnih bridova sadrži cijeli jedan blok (sparivanje koje ostavlja jedan izolirani vrh) te sufiks prethodnog i prefiks sljedećeg — oni redom spajaju susjedne komponente pa nastaje stablo. Za paran $n$ dodaj središnji vrh spojen s „preostalim” vrhom svakog bloka.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: sparivanja kao građevni blokovi',
-         r'''
-<p>Blok $i$ je savršeno sparivanje svih vrhova osim jednog ($i + k + 1$), i sva sparivanja zajedno pokrivaju svaki brid $K_{2k+1}$ točno jednom (bridovi po „smjeru” na kružnici — klasična rotacijska dekompozicija).</p>
-'''),
-        ('Opažanje 2: zašto je prozor stablo',
-         r'''
-<p>Prozor $= $ sufiks bloka $i-1$ duljine $x$ $+$ cijeli blok $i$ $+$ prefiks bloka $i+1$ duljine $k - x$. Nakon bloka $i$ imamo $k+1$ komponenata (parovi i izolirani vrh), poredanih po kružnici. $j$-ti brid bloka $i-1$ i $j$-ti brid bloka $i+1$ spajaju $j$-tu i $(j+1)$-u komponentu; sufiks jednog i prefiks drugog pokrivaju sve $k$ „spojeva” bez ponavljanja: $2k$ bridova, $2k+1$ vrhova, povezano $\Rightarrow$ stablo.</p>
-'''),
-        ('Algoritam: paran $n$',
-         r'''
-<p>$n = 2k+2$: $2k+1$ vrhova na kružnici + središte $c$. Blok $i$: $k$ paralelnih bridova + $(i + k + 1, c)$. Prozor od $2k+1$ bridova analizira se isto (središnji brid samo veže izolirani vrh na $c$). Ispis u $O(n^2)$.</p>
-'''),
     ],
     'solution': r'''
 <p><b>Neparan $n$.</b> Neka je $n = 2k + 1$. Vrhove zamislimo na kružnici, numerirane $1..n$, uz cikličku notaciju (vrh $n + i$ je vrh $i$). Za svaki $i$ od $1$ do $n$ ispišimo sljedećih $k$ bridova:
@@ -632,24 +432,6 @@ tj. $k$ bridova paralelnih s $(i, i+1)$ i brid od središta do jedine preostale 
         r'''
 <p>Konstrukcija rekurzivno po $n-2$: dodavanje $n, n-1$ na kraj povećava broj neparnih točno za $n-1$; ekstremni slučaj $k = f(n)$ dolazi iz uzorka $4,1,6,3,8,5,\dots$; ostatak pokrivaju mali $k$ (jedna rotacija tri elementa) i biranje $p_1, p_n$ oko ekstremne permutacije duljine $n-2$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: gornja granica',
-         r'''
-<p>Lema: $n \ge 4 \Rightarrow$ barem $\lfloor\frac{n-1}{2}\rfloor$ parnih podnizova duljine $\ge 2$ (indukcija s rezanjem prva dva elementa; baze $n = 4, 5$ iscrpno). Uzorak $4,1,6,3,8,5,\dots$ (sažet na $[1..n]$) postiže točno toliko: jedini parni podnizovi su $a[2i..2i+1]$.</p>
-'''),
-        ('Opažanje 2: gradivni prijelazi',
-         r'''
-<p>Dodaj $n, n-1$ na kraj permutacije duljine $n-2$: $p[n-1..n]$ neparan, a za svaki $i$ parovi $p[i..n-1]$, $p[i..n]$ imaju različite parnosti — točno $n-1$ novih neparnih. Time se pokriva $n-1 \le k \le f(n-2) + n - 1$.</p>
-'''),
-        ('Algoritam: pokrivanje svih $k$',
-         r'''
-<p>$k = 0$: identiteta. $1 \le k \le n-2$: $[1..k-1, k+2, k, k+1, k+3..n]$. $k = f(n)$: uzorak. $f(n-2) + n \le k \lt f(n)$: unutra stavi ekstremnu permutaciju duljine $n-2$, a $p_1, p_n$ isprobaj među svih $n^2$ parova uz $O(n^2)$ predizračun doprinosa rubnih elemenata — svaki par u $O(1)$. Baze $n \le 5$ iscrpno.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n^2)$ po testu; $\sum n^2 \le 4 \cdot 10^6$.</p>
-'''),
     ],
     'solution': r'''
 <p>Podnizove duljine $1$ potpuno zanemarujemo; "podniz" dalje znači podniz duljine $\ge 2$.</p>
@@ -688,28 +470,6 @@ tj. $k$ bridova paralelnih s $(i, i+1)$ i brid od središta do jedine preostale 
         r'''
 <p>Jedinični segment $[L, L+1]$ može biti prijeđen najviše $3$ puta, i to samo uzorkom $L-1 \to L+1 \to L \to L+2$. Posljedica: šetnja lijevo od $0$ moguća je samo na početku (3 oblika), desno od $S$ samo na kraju (3 oblika); u sredini nema skokova $-2$, a svaki $-1$ je u bloku $+2, -1, +2$ — ostatak je multinomni koeficijent.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: model šetnje',
-         r'''
-<p>Podsegment sa zbrojem $0$ $\iff$ dvije jednake prefiksne sume. Dakle šetnja iz $0$ s $A$ skokova $-2$, $B$ skokova $-1$, $C$ skokova $+1$, $D$ skokova $+2$, sve točke različite, završava u $S = 2D + C - B - 2A$.</p>
-'''),
-        ('Opažanje 2: prijelazi preko segmenta',
-         r'''
-<p>Skokovi koji prelaze $[L, L+1]$: $L \leftrightarrow L+1$, $L \leftrightarrow L+2$, $L-1 \leftrightarrow L+1$ — svaki koristi točke $L$ ili $L+1$, koje se smiju posjetiti jednom. Zato najviše $3$ prijelaza i tada u redoslijedu $L-1 \to L+1 \to L \to L+2$ (ili obrnuto). Nakon prvog ulaska u $\ge 1$ nikad više $\lt 0$.</p>
-'''),
-        ('Opažanje 3: sredina bez $-2$',
-         r'''
-<p>Unutar $[X, Y]$ skok $-2$ ($L+2 \to L$) povukao bi $L+1 \to L-1$, pa dalje $L \to L-2$, … beskonačno ulijevo — nemoguće. Skok $-1$ ($L+1 \to L$) mora biti okružen s $L-1 \to L+1$ prije i $L \to L+2$ poslije: blok $(+2, -1, +2)$. Sredina: $C$ jedinica, $B$ blokova, $D' = D - 2B$ dvojki u proizvoljnom poretku — $\frac{(C + B + D')!}{C!\,B!\,D'!}$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Početak ima $4$ oblika (bez izleta; $-1,+2$; $k\times(-2), -1, (k+1)\times(+2)$; $k\times(-2), +1, k\times(+2)$), kraj simetrično $4$. Svi $-2$ moraju se potrošiti u početku i kraju, pa za svaku od $16$ kombinacija zbroji po raspodjelama $k_1 + k_2 = A$ (broj rješenja je zatvoren izraz) i pomnoži multinomnim koeficijentom sredine. Faktorijeli do $3 \cdot 10^6$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(1)$ po testu nakon predizračuna, $t \le 10^5$.</p>
-'''),
     ],
     'solution': r'''
 <p>Izračunajmo zbroj svih elemenata $S = 2D + C - B - 2A$. Ako je $S = 0$, rješenja nema. Ako je $S &lt; 0$, pomnožimo sve s $-1$ (zamijenimo $A \leftrightarrow D$, $B \leftrightarrow C$); odgovor se ne mijenja. Dalje $S &gt; 0$.</p>

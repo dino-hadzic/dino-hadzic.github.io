@@ -1,17 +1,17 @@
 """Ubaci/obnovi statistiku (rješivost + QOJ ocjena) i oznaku "!" na karticama svih stage indexa.
 
 Idempotentno: postojeći <span class="statistika"> i stara oznaka "!" se zamjenjuju.
-Usage: python3 inject_stats.py            (svi stageovi 1-22)
+Usage: python3 inject_stats.py            (svi stageovi sezone)
        python3 inject_stats.py 8 10
 """
 import os
 import re
 import sys
 
+import season
 from cards import render_no_editorial_badge, render_stage_stats, render_stats
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-UCUP = os.path.join(REPO, 'prijevodi', 'ucup', '1st')
+UCUP = season.OUT
 
 CARD_RE = re.compile(r'( *)<a href="([^"]+)" class="kucica-mape">\n(.*?)\n\s*</a>\n', re.S)
 STATS_RE = re.compile(r'\s*<span class="statistika">.*?</span></span>\n?', re.S)
@@ -80,6 +80,6 @@ def main(stages):
 
 
 if __name__ == '__main__':
-    main([int(a) for a in sys.argv[1:]] or range(1, 23))
+    main([int(a) for a in sys.argv[1:]] or sorted(season.CONTESTS))
     if len(sys.argv) == 1:
         main_root()

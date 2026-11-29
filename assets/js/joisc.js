@@ -78,16 +78,7 @@
 
         var initial = fromHash();
         if (initial === -1) {
-            // Kad je trenerski način uključen, prvo se otvara trenerski tab.
-            var coachOn = document.documentElement.getAttribute('data-coach') === 'on';
             initial = 0;
-            if (coachOn) {
-                tabs.forEach(function (tab, i) {
-                    if (tab.classList.contains('tab-trener')) {
-                        initial = i;
-                    }
-                });
-            }
         }
         select(initial, false);
 

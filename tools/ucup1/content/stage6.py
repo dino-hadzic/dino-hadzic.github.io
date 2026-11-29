@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 6: Taiwan. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage6.py."""
+"""1st Universal Cup – Stage 6: Taiwan. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage6.py."""
 
 STAGE = {
     'no': 6,
@@ -33,20 +33,6 @@ PROBLEMS = [
 <p>Stani na prvom stop-kodonu (<code>UAA</code>, <code>UAG</code>, <code>UGA</code>) ili na kraju niza.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje: čista simulacija',
-         r'''
-<p>Nema algoritamske dubine; sav rizik je u točnom prepisivanju kodonske tablice iz teksta zadatka. Kodon $\to$ aminokiselina je funkcija, pa je <code>unordered_map</code>/<code>map</code> ili $4^3$ tablica indeksirana bazom $4$ prirodan izbor.</p>
-'''),
-        ('Redukcija: petlja po trojkama',
-         r'''
-<p>Za $i = 0, 3, 6, \dots$: uzmi $R[i..i+2]$; ako je stop, prekini; inače dodaj slovo. Stop-kodon nije nikad na početku, pa izlaz nije prazan.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(|R|)$ po primjeru.</p>
-'''),
-    ],
     'solution': r'''
 <p>Translaciju implementiramo tablicom raspršivanja (hash-mapom) u kojoj su ključevi kodoni mRNA, a vrijednosti odgovarajuće aminokiseline. Niz čitamo po tri znaka i prevodimo dok ne naiđemo na stop-kodon.</p>
 ''',
@@ -72,24 +58,6 @@ PROBLEMS = [
         r'''
 <p>Lijepljenje dvaju grafova po zajedničkom bridu: $P(G_1 \cup G_2) = \frac{P(G_1)P(G_2)}{\lambda(\lambda-1)}$. Zalijepi $k$ ljestvi na $C_k$: $P = P(C_k)\,(\lambda^2 - 3\lambda + 3)^{k(n-1)}$ — dijeljenje se pokrati.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: bojanja = kromatski polinom',
-         r'''
-<p>Broj ispravnih bojanja s $\le \lambda$ boja je polinom u $\lambda$. Graf je „ciklus s $k$ ljestvi zalijepljenih po bridovima” — gradi ga iz jednostavnih blokova.</p>
-'''),
-        ('Opažanje 2: ljestve rekurzivno',
-         r'''
-<p>Ukloni gornji brid $uv$ ljestvi visine $n$: $P(G - uv) = (\lambda-1)^2 P(L_{n-1})$ (dva viseća lista). Kontrahiraj: stopljeni vrh tvori trokut s gornjim bridom $L_{n-1}$: $P(G/uv) = (\lambda - 2) P(L_{n-1})$. Razlika: faktor $\lambda^2 - 3\lambda + 3$ po katu, baza $\lambda(\lambda-1)$.</p>
-'''),
-        ('Opažanje 3: lijepljenje po bridu',
-         r'''
-<p>Ako je $G_1 \cap G_2 = K_2$, bojanje $G$ je par bojanja koja se slažu na zajedničkom bridu; od $\lambda(\lambda-1)$ mogućih boja brida svako je jednako vjerojatno, otud dijeljenje. Ukupno: $P(C_k)\cdot\bigl(P(L_n)/(\lambda(\lambda-1))\bigr)^k$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Brzo potenciranje mod $10^9+7$: $\bigl((\lambda-1)^k + (-1)^k(\lambda-1)\bigr)\cdot(\lambda^2-3\lambda+3)^{k(n-1)}$; eksponent $k(n-1)$ do $10^{18}$ — koristi 64-bitni ili reduciraj mod $p-1$. Pazi na $\lambda \in \{0, 1, 2\}$: formula je i dalje točna (daje $0$ za $\lambda \le 1$, a za $\lambda=2$ ovisi o parnosti $k$).</p>
-'''),
     ],
     'solution': r'''
 <p>Neka je $P(G, \lambda)$ <b>kromatski polinom</b> grafa $G$ — broj ispravnih bojanja s najviše $\lambda$ boja.</p>
@@ -128,20 +96,6 @@ Vrijednost računamo brzim potenciranjem modulo $10^9 + 7$ (pri čemu treba pazi
 <p>Broj inverzija: donja ograda zbog $\pm 1$, a bubble sort pokazuje da je dostiživa.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: invarijanta',
-         r'''
-<p>Zamjena susjednih $a_i \gt a_{i+1}$ smanjuje broj inverzija za točno $1$; suprotna ga povećava za $1$. Dakle udaljenost $\ge \#\text{inv}$.</p>
-'''),
-        ('Opažanje 2: dostižnost',
-         r'''
-<p>Bubble sort uvijek nađe susjedni par u krivom poretku dok permutacija nije sortirana, pa se $\#\text{inv}$ zamjena i postiže. Udaljenost $= \#\text{inv}$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$n \le 100$: dvostruka petlja $O(n^2)$ (ili BIT za veće $n$).</p>
-'''),
-    ],
     'solution': r'''
 <p>Svaki je grad vrh grafa $G = (V, E)$, a bridovi odgovaraju zamjeni dva susjedna broja. Udaljenost do dvorca (sortirane permutacije) jednaka je najmanjem broju zamjena susjednih elemenata potrebnom za sortiranje, a taj broj daje algoritam <b>sortiranja mjehuričastim postupkom</b> (bubble sort) — jednak je broju inverzija u permutaciji. Uz $n \le 100$ dovoljno je jednostavno prebrojati parove $(i, j)$, $i &lt; j$, s $d_i &gt; d_j$.</p>
 ''',
@@ -168,20 +122,6 @@ Vrijednost računamo brzim potenciranjem modulo $10^9 + 7$ (pri čemu treba pazi
 <p>$n \le 10^4$: pokreni jedan DFS/BFS po obrnutim bridovima iz svakog $X$ — $O(n(n+m))$ s $m = 2n$ je oko $3\cdot10^8$ jednostavnih koraka, prihvatljivo uz $3$ s; ili koristi bitset dostižnosti.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: što se broji',
-         r'''
-<p>„Odobrava izravno ili neizravno” = dostižnost u DAG-u. Pazi: $CW_X$ nije zbroj $CW_Y + CW_Z + W_X$ (dvostruko brojanje zajedničkih predaka) — trebaš uniju skupova, ne zbroj.</p>
-'''),
-        ('Opažanje 2: obrnuti graf',
-         r'''
-<p>Transakcije koje odobravaju $X$ su one iz kojih vodi put do $X$. Obrni bridove ($X \to Y, X \to Z$ postaje $Y \to X, Z \to X$) i traži dostižne iz $X$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Za svaki $X$ BFS po obrnutom grafu, zbrajaj $W$ posjećenih. Alternativa: <code>bitset&lt;n+2&gt;</code> po vrhu u topološkom (rastućem) redu — $reach[X] = \{X\} \cup reach$ svih koji ga odobravaju — $O(n^2/64)$. Ispiši one s $CW \ge TH$ i njihov broj.</p>
-'''),
-    ],
     'solution': r'''
 <p>Nakon učitavanja svake transakcije problem rješavamo obilaskom grafa u dubinu (DFS) ili širinu (BFS): kumulativna težina transakcije $X$ zbroj je težina svih transakcija iz kojih je $X$ dostižan po usmjerenim bridovima (uključujući $X$). Za svaku transakciju pokrenemo obilazak po obrnutim bridovima i zbrojimo težine posjećenih vrhova; uz $n \le 10^4$ to je dovoljno brzo.</p>
 ''',
@@ -207,24 +147,6 @@ Vrijednost računamo brzim potenciranjem modulo $10^9 + 7$ (pri čemu treba pazi
         r'''
 <p>Ne trebaš $|T|$ tokova: $\log|T|$ rezova po bitovima indeksa terminala, presjek strana $X_v$ za svaki $v$, i konačni tok u kontrahiranom grafu ($\sum |X_v| \le |V|$). Ili podijeli-pa-vladaj s jednim tokom po razini.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: rezanje kao rez u grafu',
-         r'''
-<p>Naljepnica je komponenta lista nakon rezanja; njezin rub su segmenti između „unutra” i „vani”. Minimalni trošak ruba $=$ minimalni $s$–$t$ rez gdje je $s$ terminal naljepnice, a $t$ sve ostale naljepnice i vanjski rub (rez ne smije ići uz ispunjeni trokut — takvi bridovi imaju težinu $\infty$ ili se trokuti stapaju).</p>
-'''),
-        ('Opažanje 2: izolirajući rezovi',
-         r'''
-<p>Klasični rezultat (Dahlhaus i dr.): minimalni izolirajući rezovi za sve terminale zajedno mogu se izračunati s $O(\log |T|)$ maksimalnih tokova + jednim „skupnim” tokom, jer minimalni izolirajući rez za $v$ leži unutar presjeka strana rezova koji odvajaju $v$ od ostalih po bitovima.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>(1) Izgradi planarni graf trokuta, stopi terminale. (2) Za bit $i$: izvor = terminali s bitom $0$, ponor = s bitom $1$; nađi min-rez i zapamti stranu svakog vrha. (3) $X_v$ = presjek strana u kojima je $v$. (4) Za svaki $v$: kontrahiraj $V \setminus X_v$ u $\bar v$ i računaj tok $v \to \bar v$. Ispiši sortirane troškove.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(\log|T|)$ Dinic-tokova na grafu s $\le 2\cdot 10^4$ vrhova plus jedan ekvivalent; jednostavnije $|T|$ tokova također prolazi uz 30 s.</p>
-'''),
     ],
     'solution': r'''
 <p>Zadatak se može formulirati kao problem <b>minimalnih izolirajućih rezova</b> (minimum isolating cuts): u grafu $G$ (trokuti su vrhovi, susjedni trokuti spojeni bridom težine jednakoj cijeni poliranja zajedničkog segmenta) zadan je skup terminala $T$ — po jedan za svaku naljepnicu (njezini ispunjeni trokuti, stopljeni u jedan vrh). Za svaki terminal $v \in T$ tražimo minimalni rez koji odvaja $v$ od svih ostalih terminala $T \setminus \{v\}$.</p>
@@ -256,24 +178,6 @@ Vrijednost računamo brzim potenciranjem modulo $10^9 + 7$ (pri čemu treba pazi
         r'''
 <p>Popunjavaj nule pohlepno: u svakom koraku odaberi manji od (najmanji nekorišteni čvor, roditelj trenutnog) — uz uvjet da preostali broj nula dopušta da se zapis spoji s poznatim nastavkom (točan broj potrebnih povrataka i spustova).</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: struktura zapisa',
-         r'''
-<p>Šetnja s $2n-2$ bridova koja obiđe svako od $n$ čvorova stabla i vrati se u $1$ prelazi svaki brid točno dvaput — to je točno DFS obilazak. Poznati dijelovi zapisa fiksiraju neke bridove; nule su jedan uzastopni blok.</p>
-'''),
-        ('Opažanje 2: stanje na rubovima praznine',
-         r'''
-<p>Iz prefiksa prije praznine znaš stog DFS-a (trenutni put od korijena) i skup posjećenih. Iz sufiksa poslije praznine (čitanog unatrag) znaš u kojem čvoru moraš biti kad praznina završi i koji čvorovi moraju još biti neposjećeni (pojavljuju se prvi put kasnije). Duljina praznine = (broj povrataka) + (broj spustova).</p>
-'''),
-        ('Algoritam: pohlepno s provjerom izvedivosti',
-         r'''
-<p>U svakom koraku praznine: kandidat A = roditelj (povratak), kandidat B = najmanji čvor koji nije posjećen i ne pojavljuje se u sufiksu kao „prvi ulaz”. Uzmi manji kandidat ako nakon njega ostaje moguće doći do zahtijevanog stanja u preostalom broju koraka (dubina i broj čvorova koje treba još posjetiti i vratiti se). Inače uzmi drugi.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$\Theta(n)$ po testu uz pokazivač na najmanji slobodni čvor (monotono raste).</p>
-'''),
     ],
     'solution': r'''
 <ul>
@@ -307,20 +211,6 @@ Vrijednost računamo brzim potenciranjem modulo $10^9 + 7$ (pri čemu treba pazi
 <p>Zabrani preklapanje: vrijednost ograniči na $j - i$ (pojavljivanja koja završavaju na $i$ i $j$ ne preklapaju se ako duljina $\le j - i$).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: najdulji ponovljeni podniz',
-         r'''
-<p>Klasični „longest repeated substring” preko $dp$ na paru pozicija — $O(|S|^2)$, s $|S| \le 100$ trivijalno. Novost je zabrana preklapanja.</p>
-'''),
-        ('Opažanje 2: uvjet nepreklapanja',
-         r'''
-<p>Ako se pojavljivanja završavaju na $i \lt j$ i imaju duljinu $L$, prvo zauzima $[i-L+1, i]$, drugo $[j-L+1, j]$; disjunktna su $\iff L \le j - i$. Zato $dp(i,j) = \min(dp(i-1,j-1) + 1,\ j - i)$ kad $S_i = S_j$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Maksimum po svim $i \lt j$; pri jednakosti uzmi ono s manjim početkom $i - L + 1$ (pri istoj duljini stroga usporedba). Ispiši podniz.</p>
-'''),
-    ],
     'solution': r'''
 <p>Dinamičko programiranje. Neka $dp(i, j)$ označava duljinu zajedničkog podniza koji završava na pozicijama $i$ i $j$ genoma $S$ (gdje je $S_i$ $i$-ti nukleotid):
 $$dp(i, j) = \begin{cases} 0, &amp; S_i \ne S_j, \\ dp(i - 1, j - 1) + 1, &amp; S_i = S_j. \end{cases}$$
@@ -350,20 +240,6 @@ $X_i = Y_{i-1} \cdot 233811181 + 1 \pmod{2^{31} - 1}$ za $i \ge 2$ i $Y_i = X_i 
 <p>Točke su pseudoslučajne: inkrementalna najmanja kružnica (Welzl bez permutacije) pri dodavanju točke očekivano rijetko mijenja kružnicu, pa za svaki početak $j$ prošireni $\mathrm{cost}(j, \cdot)$ računaš u očekivano $O(N)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: DP po particiji',
-         r'''
-<p>Uzastopne grupe $\Rightarrow$ $dp[k][i]$ nad prefiksom duljine $i$ s $k$ grupa, prijelaz po početku zadnje grupe. S predizračunatom tablicom $\mathrm{cost}(j,i)$ svaki prijelaz je $O(1)$; $KN$ stanja s $O(N)$ prijelaza je $O(KN^2)$ u najgorem slučaju, no za slučajne točke $\mathrm{cost}(j,i)$ vrlo brzo postaje konstantan po $j$ (mala kružnica koja pokriva puno točaka), pa se prijelazi mogu rezati; službeno rješenje navodi $O(N^2 + KN)$ uz monotonost cijene po uključivanju.</p>
-'''),
-        ('Opažanje 2: cijene',
-         r'''
-<p>Fiksiraj $j$, dodavaj točke $j, j+1, \dots$ i održavaj najmanju kružnicu inkrementalno: ako je nova točka unutra, ništa; inače ponovno izračunaj s tom točkom na rubu (očekivano $O(1)$ puta za slučajne točke). Ukupno $O(N^2)$ za sve $\mathrm{cost}(j, i)$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Generiraj točke zadanom LCG formulom (64-bitna aritmetika), izračunaj $\mathrm{cost}$, DP s realnim brojevima (<code>double</code>), ispiši $dp[K][N]$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Neka $dp[K][N]$ označava optimalan odgovor za podjelu prvih $N$ točaka u $K$ segmenata. Očito je
 $$dp[K][N] = \min_{1 \le i \le N} \bigl( dp[K-1][i-1] + \mathrm{cost}(i, N) \bigr),$$
@@ -392,20 +268,6 @@ gdje je $\mathrm{cost}(i, N)$ polumjer najmanje obuhvaćajuće kružnice točaka
         r'''
 <p>Najveće uparivanje: Hopcroft–Karp / Dinic u $O(E\sqrt V)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: model',
-         r'''
-<p>Svaki detektirani okvir detektira najviše jednu jezgru, svaka jezgra broji se jednom: maksimalno bipartitno uparivanje.</p>
-'''),
-        ('Opažanje 2: rijetki bridovi',
-         r'''
-<p>Presjek dvaju okvira dimenzija $\le 4$ je neprazan samo ako su im lijevi donji kutovi udaljeni $\lt 4$ po obje osi. Indeksiraj detektirane okvire po kutu u rešetku $2001\times2001$ (ili mapu) i provjeri $\le 7\times7$ susjednih ćelija — $E = O(n)$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Izgradnja $O((m+n))$, Hopcroft–Karp $O(E\sqrt{V})$ s $V \le 10^5$. Površine su cijeli brojevi — uspoređuj $2|D\cap G| \ge |G|$ bez razlomaka.</p>
-'''),
     ],
     'solution': r'''
 <ul>
@@ -438,24 +300,6 @@ gdje je $\mathrm{cost}(i, N)$ polumjer najmanje obuhvaćajuće kružnice točaka
 <p>Upit: ako su $u, v$ na istom putu — izravno (ako između nema isključene pruge) ili obilazak preko $1$ i $K$; inače put nužno prolazi kroz $1$ ili $K$. Konstantan broj kombinacija, svaka $O(\log)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: graf je „theta”',
-         r'''
-<p>Kružnica + tetiva $=$ tri disjunktna puta između $1$ i $K$. Svaki najkraći put je ili unutar jednog puta, ili prolazi kroz čvorište i koristi dijelove najviše dva puta (plus možda cijeli treći za prijelaz $1 \leftrightarrow K$).</p>
-'''),
-        ('Opažanje 2: prohodnost segmenta',
-         r'''
-<p>Segment stanica $[a, b]$ na putu je prohodan $\iff$ nema isključene pruge s indeksom u $[a, b)$ — <code>std::set</code> isključenih po putu, <code>lower_bound</code>. Duljina segmenta = razlika prefiksnih suma.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$d(1, K)$ = min od tri puta (ako prohodni). Za $u, v$: kandidati su izravni segment (isti put), $d(u \to 1) + d(1 \to v)$, $d(u \to K) + d(K \to v)$, $d(u \to 1) + d(1,K) + d(K \to v)$ i simetrično — sve preko prohodnih segmenata. Uzmi minimum ili <code>impossible</code>.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O((N + M + Q)\log)$; koristi brzi I/O ($10^6$ upita).</p>
-'''),
-    ],
     'solution': r'''
 <ul>
     <li>Željeznički sustav podijelimo na tri puta: luk kružnice od $1$ do $K$ (stanice $1, \dots, K$), luk kružnice od $K$ natrag do $1$ (stanice $K, \dots, N, 1$) i dodatnu liniju (stanice $1, N + 1, \dots, N + M, K$). Svaki od njih spaja "čvorišta" $1$ i $K$.</li>
@@ -487,24 +331,6 @@ gdje je $\mathrm{cost}(i, N)$ polumjer najmanje obuhvaćajuće kružnice točaka
 <p>Komponenta s parnim brojem bridova uvijek se particionira na $P_3$-ove. Neparna: pokušaj ukloniti trokut tako da ostatak bude paran (bez B), inače zvijezdu (B, $\beta{+}{+}$), inače jedan brid ostaje ($\alpha{+}{+}$).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: parnost komponente',
-         r'''
-<p>Povezan graf s parnim brojem bridova ima particiju na putove duljine $2$ (klasična lema; konstruktivno preko DFS-stabla, sparujući bridove odozdo). Neparan broj bridova: barem jedan brid mora ići u trokut, zvijezdu ili ostati.</p>
-'''),
-        ('Opažanje 2: uklanjanje jednog $C_3$ ili $S_3$',
-         r'''
-<p>Nakon uklanjanja tri brida neparne komponente ostaje paran broj bridova, ali komponenta se može raspasti — sve nove komponente moraju biti parne. Trokut nikad ne razdvaja vrhove više nego što ih ima; provjeri parnost dijelova preko DFS-a s uklonjenim bridovima (za trokut: $3$ brida na $3$ vrha; za zvijezdu: $3$ brida iz jednog centra).</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Po komponentama: parna $\Rightarrow$ sve $P_3$. Neparna: nabroji trokute (algoritam s orijentacijom po stupnju, $O(m\sqrt m)$) i za svaki provjeri parnost ostatka — iskoristi strukturu blokova (mostovi/2-povezane komponente) da provjera bude brza; ako nema, probaj zvijezde (centar stupnja $\ge 3$); inače $\alpha \mathrel{+}= 1$. Minimiziraj $\alpha$, zatim $\beta$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n\sqrt{n/\log n})$ za trokute uz linearni ostatak; $n \le 10^6$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Hobiji su vrhovi, a gosti bridovi neusmjerenog grafa. Zadatak je particionirati skup bridova na puteve duljine $2$ ($P_3$, grupa tipa A), cikluse duljine $3$ ($C_3$, tip C) i zvijezde s $4$ vrha ($S_3$, tip B).</p>
 <ul>
@@ -535,20 +361,6 @@ gdje je $\mathrm{cost}(i, N)$ polumjer najmanje obuhvaćajuće kružnice točaka
 <p>Održavaj ostatak modulo $k$ u nekoliko ćelija; za svaku pročitanu znamenku $d$: $r \leftarrow (10r + d) \bmod k$ — implementiraj množenje i redukciju petljama.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: prepoznaj jezik',
-         r'''
-<p>Petlja <code>BEGIN…END</code> izvršava se dok ćelija nije $0$ — brainfuck semantika. Znamenke $-1..9$ s ciklusom znače da ćelija ima $11$ stanja; koristi $-1$ kao „sentinel” za kraj ulaza ako <code>IN</code> na kraju vraća $-1$ (provjeri službeni tekst).</p>
-'''),
-        ('Opažanje 2: aritmetika mod $k$ s malim ćelijama',
-         r'''
-<p>Ostatak $r \lt k$ možda ne stane u jednu ćeliju; predstavi ga unarno u traci od $k$ ćelija (pokazivač na poziciji $r$) ili kao više znamenki. Prijelaz $r \to (10r + d) \bmod k$ je tada pomak pokazivača za $10r + d$ mjesta uz „omatanje” — jednostavno za implementaciju kao petlja koja pomiče pokazivač i provjerava kraj trake.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Generiraj program skriptom (Python) za zadani $k$, provjeri ga priloženim simulatorom <code>simu.c</code>, pazi na granicu duljine i broja koraka $10^6$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Jezik je gotovo izomorfan jeziku <b>brainfuck</b> (jedina razlika je oznaka kraja, <code>STOP</code>): <code>NEXT</code>/<code>PREV</code> odgovaraju <code>&gt;</code>/<code>&lt;</code>, <code>INC</code>/<code>DEC</code> naredbama <code>+</code>/<code>-</code>, <code>OUT</code>/<code>IN</code> naredbama <code>.</code>/<code>,</code>, a <code>BEGIN</code>/<code>END</code> zagradama <code>[</code>/<code>]</code>. Stoga zadatak rješavamo kao brainfuck program koji čita znamenke jednu po jednu i održava ostatak pročitanog prefiksa modulo $k$.</p>
 ''',
@@ -574,20 +386,6 @@ gdje je $\mathrm{cost}(i, N)$ polumjer najmanje obuhvaćajuće kružnice točaka
         r'''
 <p>Union-Find: <code>find(p) == find(q)</code> $\Rightarrow$ <code>Y</code>; inače <code>N</code> i <code>union(p, q)</code>.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: online povezanost samo s dodavanjem bridova',
-         r'''
-<p>Bridovi se samo dodaju, nikad ne brišu — savršen slučaj za DSU s kompresijom puta i unijom po rangu/veličini.</p>
-'''),
-        ('Opažanje 2: alternativa',
-         r'''
-<p>Uz $1000$ otoka i $10^4$ upita prošao bi i BFS po trenutnom grafu za svaki upit ($O(nq)$), ali DSU je kraći i standardan.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>$1000$ otoka, $10^4$ upita: $O(n\,\alpha(1000))$, praktički linearno.</p>
-'''),
     ],
     'solution': r'''
 <p>Zadatak rješavamo strukturom <b>disjunktnih skupova</b> (Union-Find): za upit $(p, q)$ provjerimo jesu li $p$ i $q$ u istom skupu; ako jesu, ispišemo <code>Y</code>, a inače ispišemo <code>N</code> i spojimo njihove skupove.</p>

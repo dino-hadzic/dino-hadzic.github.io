@@ -20,8 +20,7 @@ autor_analize = Ime autora prezentacije (s naslovnog slajda; japanska imena u He
 (cijeli prijevod)
 ```
 
-Blokovi `rjesenje`, `trener` i `analiza` se brišu: zadatak s blokom `editorial` nema trenerski
-mod, a tab „Rješenje (editorial) →“ vodi na članak. Generiranje: `python3 tools/joisc/build.py <godina>`
+Blokovi `rjesenje` i `analiza` se brišu: kod zadatka s blokom `editorial` tab „Rješenje (editorial) →“ vodi na članak. Generiranje: `python3 tools/joisc/build.py <godina>`
 (ruši se s porukom ako je nešto krivo — to je namjerno).
 
 ## Pravila prijevoda

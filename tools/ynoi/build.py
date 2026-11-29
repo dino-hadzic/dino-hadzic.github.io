@@ -20,11 +20,6 @@ MANIFEST = json.load(open(os.path.join(HERE, 'manifest.json'), encoding='utf-8')
 esc = joisc.esc
 
 
-def head_map(title, depth):
-    h = joisc.head_map(title, depth)
-    return '\n'.join(l for l in h.split('\n') if 'trener.css' not in l and 'coach-mode.js' not in l)
-
-
 def qoj_url(entry):
     return f'https://qoj.ac/problem/{entry["qoj"]}'
 
@@ -36,7 +31,7 @@ def problem_page(contest, entry, meta, blocks):
     tags = [x.strip() for x in meta.get('oznake', '').split(',') if x.strip()]
     cname = contest['naziv']
 
-    p = [joisc.head(f'{cname} — {title_hr}', 3, coach=False)]
+    p = [joisc.head(f'{cname} — {title_hr}', 3)]
     p.append('<body>')
     p.append('<div class="joisc-stranica">')
     p.append(f'    <p class="navigacija"><a href="index.html">← Natrag na {esc(cname)}</a> · <a href="../index.html">Ynoi</a> · '
@@ -91,7 +86,7 @@ def editorial_page(contest, entry, meta, blocks):
     cname = contest['naziv']
     body = joisc.expand_components(blocks['editorial'], f'ynoi {contest["id"]}/{slug}')
 
-    p = [joisc.head(f'{cname} — {title_hr}: analiza rješenja', 3, coach=False)]
+    p = [joisc.head(f'{cname} — {title_hr}: analiza rješenja', 3)]
     p.append('<body>')
     p.append(f'    <p class="navigacija-analize"><a href="{slug}.html">← Natrag na zadatak</a> · '
              f'<a href="index.html">{esc(cname)}</a> · <a href="../../../index.html">Početna</a></p>')
@@ -122,7 +117,7 @@ def editorial_page(contest, entry, meta, blocks):
 
 def contest_index(contest, items):
     cname = contest['naziv']
-    p = [head_map(cname, 3)]
+    p = [joisc.head_map(cname, 3)]
     p.append('<body>')
     p.append(f'    <h1>{esc(cname)}</h1>')
     p.append('    <p><a href="../index.html">← Natrag na popis natjecanja</a> · <a href="../../../index.html">Početna</a></p>')
@@ -143,7 +138,7 @@ def contest_index(contest, items):
 
 
 def root_index(contests):
-    p = [head_map('Ynoi', 2)]
+    p = [joisc.head_map('Ynoi', 2)]
     p.append('<body>')
     p.append('    <h1>Ynoi</h1>')
     p.append('    <p><a href="../index.html">← Natrag na prijevode</a> · <a href="../../index.html">Početna</a></p>')

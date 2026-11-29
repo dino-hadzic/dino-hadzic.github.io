@@ -13,8 +13,7 @@
     <link rel="stylesheet" href="../../../../assets/css/zadatak.css">
     <link rel="stylesheet" href="../../../../assets/css/pozadina.css">
     <script defer src="../../../../assets/js/pozadina.js"></script>
-    <link rel="stylesheet" href="../../../../assets/css/trener.css">
-    <script src="../../../../assets/js/coach-mode.js"></script>
+    <link rel="stylesheet" href="../../../../assets/css/spoiler.css">
     <script src="../../../../assets/js/detailed-mode.js"></script>
 </head>
 
@@ -58,67 +57,10 @@
         </details>
     </section>
 
-    <section class="trener">
-        <h2>TRENERSKI NAČIN: logički put do rješenja</h2>
-        <p>Logički put do rješenja: svaki je korak pitanje koje bi si iskusan natjecatelj postavio. Pokušaj na njega odgovoriti sam, pa tek onda otvori odgovor i usporedi – cilj je uvježbati način razmišljanja, a ne zapamtiti rješenje.</p>
-        <ol class="koraci">
-            <li>
-                <details class="spoiler korak">
-                    <summary>Zbroj po $2^{N-1}$ podskupova bridova – po čemu možemo zbrajati umjesto po podskupovima?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Po komponentama. Rezultat podskupa je zbroj minimuma po komponentama, pa je ukupni zbroj jednak $\sum_C \min(C) \cdot \#\{\text{podskupovi u kojima je } C \text{ komponenta}\}$, gdje $C$ prolazi sve <em>povezane</em> podskupove vrhova. Skup $C$ je komponenta točno kad su svi bridovi unutar $C$ zadržani, a svi bridovi koji izlaze iz $C$ prerezani; ostali bridovi su slobodni. To daje $2^{N-2} \prod_{u \in C} 2^{1 - \deg u}$ – umnožak po vrhovima, što je ključ za DP na stablu.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Kako se riješiti faktora $\min(C)$, koji ovisi o cijelom skupu, a ne o pojedinom vrhu?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Pragovima: za padajuće različite vrijednosti $v_1 > v_2 > \dots > v_k$ (i $v_{k+1} = 0$) vrijedi $\min(C) = \sum_j (v_j - v_{j+1}) \, [\min(C) \ge v_j]$ – teleskopski zbroj. Uvjet $\min(C) \ge v_j$ znači da $C$ leži u skupu „živih” vrhova $\{u : A_u \ge v_j\}$. Dakle $\sum_C \min(C) \prod w_u = \sum_j (v_j - v_{j+1}) \, G_j$, gdje je $G_j$ zbroj težina povezanih podskupova živih vrhova. Vrhove oživljavamo u padajućem redoslijedu po $A$ i trebamo $G$ nakon svake grupe.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Kako izračunati zbroj težina svih povezanih podskupova, i kako ga održavati kad se vrhovi dodaju?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Ukorijenimo stablo. $D(u)$ = zbroj težina povezanih podskupova čiji je najplići vrh $u$: $D(u) = [u \text{ živ}] \cdot w_u \prod_{c \text{ dijete}} (1 + D(c))$ – svako dijete ili nije uključeno ($1$) ili doprinosi povezanim podskupom kojem je ono vrh ($D(c)$). $G = \sum_u D(u)$. Oživljavanje vrha mijenja $D$ svim precima – u lancu $O(N)$ po ažuriranju. Trebamo strukturu koja to radi u polilogaritamskom vremenu: „dinamički DP” preko HLD-a.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Zašto je HLD sa segmentnim stablom prava struktura za ovaj DP?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Na teškom putu $D(v) = c_v \cdot (1 + D(\text{teško dijete}))$, gdje je $c_v = [v \text{ živ}] \, w_v \prod_{\text{laka djeca}} (1 + D(c))$. To je afino preslikavanje $x \mapsto c_v + c_v x$; kompozicija afinih preslikavanja je afina, pa segmentno stablo nad putem računa $D(\text{glave})$ u $O(\log N)$. Uz koeficijente afinog preslikavanja u čvoru čuvamo i zbroj svih $D$ na segmentu (kao afinu funkciju od ulaza) pa $G$ ažuriramo razlikom zbrojeva. Promjena $D(\text{glave})$ mijenja jedan faktor u umnošku lakih djece roditelja; put do korijena prelazi $O(\log N)$ teških puteva, pa je ažuriranje $O(\log^2 N)$.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Koje zamke vrebaju u modularnoj aritmetici i implementaciji?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Faktor $1 + D(c)$ može biti $\equiv 0 \pmod p$, a tada ga ne možemo „podijeliti van” iz umnoška – zato umnožak lakih djece čuvamo kao (umnožak nenultih faktora, broj nula). Težina $w_u = 2^{1-\deg u}$ ima negativan eksponent, računamo je kao $(2^{-1})^{\deg u - 1}$. Vrhove jednake vrijednosti oživimo sve prije nego što pribrojimo $(v_j - v_{j+1}) G$. Sve obilaske pišemo iterativno (BFS redoslijed, eksplicitni stog) zbog $N = 3 \cdot 10^5$ i lančastih stabala.</p>
-                    </div>
-                </details>
-            </li>
-        </ol>
-        <div class="savjeti">
-            <h3>Opći savjeti i prečaci</h3>
-            <ul>
-                <li>Zbroj po podskupovima bridova stabla često se pretvori u zbroj po <strong>povezanim podskupovima vrhova</strong> s multiplikativnom težinom – čim je težina umnožak po vrhovima, radi klasični DP $D(u) = w_u \prod (1 + D(c))$.</li>
-                <li>Faktor oblika $\min$ ili $\max$ po skupu rastavi teleskopski po pragovima: $\min(C) = \sum_j (v_j - v_{j+1}) [\min C \ge v_j]$. Tako se „skupno” svojstvo pretvara u „koji su vrhovi živi”.</li>
-                <li>Dinamički DP na stablu (promjene vrijednosti vrhova, upit nad cijelim stablom): HLD + segmentno stablo afinih (ili matričnih) preslikavanja daje $O(\log^2 N)$ po promjeni; laka djeca ulaze kao skalar u čvor teškog puta.</li>
-                <li>Kad održavaš umnožak modulo prost broj uz dijeljenje, pamti posebno broj faktora jednakih nuli – inverz nule ne postoji, a nula se pojavi točno onda kad je test najveći.</li>
-            </ul>
-        </div>
-    </section>
-
     <details class="spoiler rjesenje-spoiler">
         <summary>RJEŠENJE<span class="spoiler-napomena">klikni za prikaz cijelog rješenja</span></summary>
         <div class="spoiler-sadrzaj">
             <div class="rjesenje">
-                <p class="trener-napomena">Savjet: prije čitanja rješenja prođi kroz korake trenerskog načina iznad.</p>
                 <div class="rjesenje-sazeto ima-detaljno">
                     <p>Preformulirajmo zadatak kao traženje očekivanog rezultata kad se svaki brid neovisno reže s vjerojatnošću $1/2$ (na kraju pomnožimo s $2^{N-1}$).</p>
                     <p>Odaberimo proizvoljan korijen. Za vrh $v$ neka je $T'$ njegovo podstablo i $size(v)$ broj vrhova u njemu. Definiramo DP:</p>
@@ -336,6 +278,15 @@ int main() {
 </code></pre>
                         </div>
                     </details>
+                    <div class="savjeti">
+                        <h3>Opći savjeti i prečaci</h3>
+                        <ul>
+                            <li>Zbroj po podskupovima bridova stabla često se pretvori u zbroj po <strong>povezanim podskupovima vrhova</strong> s multiplikativnom težinom – čim je težina umnožak po vrhovima, radi klasični DP $D(u) = w_u \prod (1 + D(c))$.</li>
+                            <li>Faktor oblika $\min$ ili $\max$ po skupu rastavi teleskopski po pragovima: $\min(C) = \sum_j (v_j - v_{j+1}) [\min C \ge v_j]$. Tako se „skupno” svojstvo pretvara u „koji su vrhovi živi”.</li>
+                            <li>Dinamički DP na stablu (promjene vrijednosti vrhova, upit nad cijelim stablom): HLD + segmentno stablo afinih (ili matričnih) preslikavanja daje $O(\log^2 N)$ po promjeni; laka djeca ulaze kao skalar u čvor teškog puta.</li>
+                            <li>Kad održavaš umnožak modulo prost broj uz dijeljenje, pamti posebno broj faktora jednakih nuli – inverz nule ne postoji, a nula se pojavi točno onda kad je test najveći.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

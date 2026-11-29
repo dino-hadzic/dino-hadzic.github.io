@@ -36,32 +36,6 @@ PROBLEMS = [
 <p>Uvijek promatraj neparan blok $v$ s najvećim $d$: ako je korijen, igrač na potezu ga uzima; inače ga spoji s roditeljskim blokom $p$ (neparan $p$: $d_p-d_v$, postaje paran; paran $p$: $d_p+d_v$, postaje neparan). Prioritetni red + DSU daje $O(n\log n)$. Na kraju igrač na potezu uzima sve preostale parne blokove.</p>
 ''',
     ],
-    'coach': [
-        ('Kako uopće opisati rezultat igre s dva igrača koji zbrajaju vrijednosti?',
-         r'''
-<p>Ukupan zbroj $\Sigma=\sum a_v$ je fiksan, pa je dovoljno pratiti razliku $\text{net}=A-B$ pri optimalnoj igri; tada je $A=(\Sigma+\text{net})/2$. Igra je nul-sumska po razlici: igrač na potezu maksimizira $a_v-\text{val}(\text{ostatak})$, gdje je $\text{val}$ vrijednost ostatka za sljedećeg igrača.</p>
-'''),
-        ('Zašto igrač na potezu uvijek uzima dostupan vrh $M$ s globalno najvećom vrijednošću?',
-         r'''
-<p>To je <em>načelo pohlepnog poteza</em>: $\text{val}(G)=a_M-\text{val}(G\setminus M)$. Ideja dokaza (Idziaszek, „Termity”): ako igrač na potezu odigra nešto drugo, protivnik može odmah uzeti $M$; zamjenom uloga i „jekom” (kopiranjem) svih ostalih poteza pokaže se da igrač koji odgodi uzimanje najvrjednijeg dostupnog vrha ne može profitirati, jer $a_M$ nije manje ni od jednog drugog vrha koji bi mogao uzeti umjesto njega.</p>
-'''),
-        ('Što ako najvrjedniji vrh $M$ nije korijen?',
-         r'''
-<p>Neka je $x$ roditelj od $M$ ($a_x\le a_M$). Tko god ukloni $x$, otkriva $M$, koji je najvrjedniji dostupan vrh, pa ga protivnik odmah uzima. Dakle $x$ i $M$ uvijek nestaju u dva uzastopna poteza različitih igrača: otvarač para dobiva neto $a_x-a_M\le0$, a potez se vraća njemu, dok djeca od $M$ postaju korijeni. Zato par $(x,M)$ smijemo zamijeniti jednim <em>parnim blokom</em> neto vrijednosti $d=a_x-a_M$ na mjestu vrha $x$ (<em>načelo fuzije</em>). Igra na novom stablu ima istu vrijednost.</p>
-'''),
-        ('Kako se ista ideja ponavlja kad već imamo blokove?',
-         r'''
-<p>Svaki blok ima neto vrijednost $d$ (što otvarač dobije kroz sve poteze bloka) i parnost: neparan blok predaje potez protivniku, paran ga vraća otvaraču. Neparan blok $v$ s najvećim $d$ među neparnima igra ulogu najvrjednijeg vrha. Ako je korijen, igrač na potezu ga uzima: $\text{net}\mathrel{+}=\pm d_v$, potez prelazi. Inače neka je $p$ njegov roditeljski blok: tko otvori $p$, nakon $p$-ovih poteza netko otvara $v$. Ako je $p$ neparan, potez je prešao protivniku pa on uzima $v$: novi blok je paran s $d_p-d_v$. Ako je $p$ paran, potez se vratio otvaraču pa on sam uzima $v$: novi blok je neparan s $d_p+d_v$ i vraća se u red kandidata. Vrijednosti novih blokova nisu veće od $d_v$, pa obrada po padajućem $d$ ostaje konzistentna.</p>
-'''),
-        ('Što ostaje na kraju i zašto to uzima igrač na potezu?',
-         r'''
-<p>Kad više nema neparnih blokova, svi preostali blokovi su parni korijeni s $d\le0$ (paran blok nastaje kao $d_p-d_v$ uz $d_v\ge d_p$). Igrač na potezu mora otvoriti neki paran blok; nakon njegovih poteza potez mu se vraća u istoj situaciji, pa on otvara sve preostale blokove i plaća $\sum d$ (<em>načelo besplodnog poteza</em>). Time je $\text{net}$ potpuno određen.</p>
-'''),
-        ('Kako to učinkovito implementirati?',
-         r'''
-<p>Prioritetni red parova $(d_v,v)$ s lijenim brisanjem zastarjelih zapisa (blok je predstavnik DSU-a, neparan, ne uklonjen, $d$ jednak zapisanom); blokovi se spajaju DSU-om, a roditeljski blok nalazimo kao $\text{find}(\text{par}[\text{head}[v]])$ gdje je $\text{head}$ vršni vrh bloka. Svaki vrh uđe u red najviše jednom kao početni blok, a svako spajanje doda najviše jedan zapis: $O(n\log n)$.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Igre s uklanjanjem korijena/krajeva:</strong> prati razliku $A-B$ i traži lokalna načela (pohlepni potez za maksimum, fuzija roditelj–maksimum, besplodni potezi) koja sažimaju igru bez promjene vrijednosti.''',
         r'''Sažimanje u „blokove” s neto vrijednošću i parnošću je standardna forma tih igara; parnost govori komu se vraća potez, a to određuje predznak pri spajanju.''',
@@ -127,24 +101,6 @@ PROBLEMS = [
 <p>Skup ćelija leži na jednom monotonom (desno/dolje) putu točno onda kada, gledano po redovima odozgo prema dolje, raspon stupaca nikad ne „pada”: najmanji stupac u nekom retku nije manji od najvećeg stupca u prethodnim posjećenim redovima.</p>
 ''',
     ],
-    'coach': [
-        ('Koji je oblik odgovora i zašto je teško izravno maksimizirati mex duž puta?',
-         r'''
-<p>Mex ovisi o cijelom skupu vrijednosti na putu, a ne o zbroju ili maksimumu, pa klasično dinamičko programiranje po ćelijama nema malo stanje. Zato promijenimo pitanje: fiksirajmo prag $x$ i pitajmo se postoji li put s $\operatorname{mex} \ge x$. To vrijedi točno onda kada put prolazi kroz <em>sve</em> ćelije s vrijednostima $0, \dots, x-1$ (svaka je vrijednost u tablici točno jednom).</p>
-'''),
-        ('Zašto je svojstvo „postoji put kroz sve ćelije s vrijednostima $< x$” monotono u $x$?',
-         r'''
-<p>Ako put prolazi kroz sve ćelije s vrijednostima $< x$, prolazi i kroz sve ćelije s vrijednostima $< x'$ za $x' < x$ (to je podskup). Dakle skup dobrih $x$ je $\{0, 1, \dots, X\}$ i odgovor je najveći dobar $x$, koji nalazimo binarnim pretraživanjem u $O(\log(nm))$ provjera.</p>
-'''),
-        ('Kako u linearnom vremenu provjeriti leži li zadani skup ćelija na jednom monotonom putu?',
-         r'''
-<p>Put ide samo desno ili dolje, pa je uzduž puta redak nepadajući i stupac nepadajući. Skup ćelija je na jednom putu točno onda kada, poredamo li ih po retku pa po stupcu, stupci čine nepadajući niz. Za svaki redak dovoljno je pamtiti najmanji i najveći stupac zauzete ćelije: prolazimo retke odozgo, pamtimo najveći dosad viđeni stupac $\text{last}$ i zahtijevamo $\text{lo}_i \ge \text{last}$, nakon čega $\text{last} \gets \text{hi}_i$. Ako uvjet vrijedi, put očito možemo „provući”: unutar retka idemo desno od $\text{lo}_i$ do $\text{hi}_i$, potom dolje do sljedećeg zauzetog retka.</p>
-'''),
-        ('Koja je ukupna složenost i staje li u ograničenja?',
-         r'''
-<p>Jedna provjera je $O(x + n) \le O(nm)$ (obilazak $x$ vrijednosti i $n$ redaka), a provjera ima $O(\log(nm))$. Uz $\sum nm \le 10^6$ to je oko $2\cdot 10^7$ jednostavnih operacija – daleko unutar 3 s.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Prebaci maksimizaciju u odlučivanje.</strong> „Najveći mex” = „najveći $x$ takav da su sve vrijednosti $< x$ dostupne” – tipičan monoton predikat za binarno pretraživanje.''',
         r'''Skup ćelija leži na jednom monotonom (desno/dolje) putu akko poredan po (redak, stupac) ima nepadajuće stupce – provjera je linearna i vrijedi u mnogim zadacima s rešetkama.''',
@@ -207,28 +163,6 @@ bude leksikografski <em>najmanji</em> mogući, gdje je $\operatorname{lcp}$ najd
         r'''
 <p>Odgovor gradi slovo po slovo: u trenutnom čvoru provjeri može li se stati; ako ne, spusti se u najmanje dijete čije podstablo još dopušta barem $k$ stringova (gornja granica je dostižna u listu).</p>
 ''',
-    ],
-    'coach': [
-        ('Gdje uopće „žive” mogući odgovori i kako uspoređivati $\operatorname{lcp}$ vrijednosti?',
-         r'''
-<p>Za svaki par stringova $\operatorname{lcp}(w_i, w_j)$ je čvor trie-a: njihov najniži zajednički predak. Optimalni $v$ je maksimum takvih vrijednosti po parovima odabranog skupa, dakle i sam čvor trie-a. Uspoređujemo leksikografski: čvor $u$ je $\le v$ ako je $u$ predak od $v$ (uključivo $v$) ili se put do $u$ odvaja od puta do $v$ manjim slovom.</p>
-'''),
-        ('Za fiksni čvor $v$, koliko najviše stringova možemo odabrati tako da svi parovi imaju $\operatorname{lcp} \le v$?',
-         r'''
-<p>Promatraj put korijen $\to v$. Stringovi koji završavaju u čvoru puta imaju s bilo kime $\operatorname{lcp}$ koji je prefiks od $v$ – svi smiju ući. Podstablo djeteta koje s puta skreće <em>manjim</em> slovom: bilo koja dva stringa iz njega imaju $\operatorname{lcp}$ unutar tog podstabla, dakle $< v$ – ulazi cijelo. Podstablo koje skreće <em>većim</em> slovom: dva stringa iz njega imaju $\operatorname{lcp} > v$, pa smije najviše jedan. Iz svakog djeteta od $v$ također najviše jedan (njihov $\operatorname{lcp}$ bi bio strogo dulji od $v$). Zbroj tih doprinosa je $f(v)$ i to je točan maksimum, jer je takav izbor dopušten.</p>
-'''),
-        ('Kako od uvjeta $f(v) \ge k$ doći do leksikografski najmanjeg $v$ bez računanja $f$ u svakom čvoru?',
-         r'''
-<p>Spuštaj se od korijena. U čvoru $u$ akumulirani doprinos predaka je $\text{acc}$; ako $\text{acc} + \text{cntEnd}(u) + \deg(u) \ge k$, sam $u$ je odgovor – svi leksikografski manji kandidati odbačeni su ranije, a $u$ je najmanji string sa svojim prefiksom. Inače odgovor ima prefiks $u$ plus još jedno slovo. Za dijete $d$ gornja je granica za sve $v$ u njegovu podstablu $\text{acc} + \text{cntEnd}(u) + \sum_{c<d}\text{sz}(c) + \#\{c > d\} + \text{sz}(d)$ (cijelo podstablo $d$ najviše može ući). Idemo u najmanje $d$ s granicom $\ge k$.</p>
-'''),
-        ('Zašto je ta gornja granica dostižna i zašto neko dijete uvijek zadovoljava?',
-         r'''
-<p>Unutar podstabla $d$ doprinos čvora $v$ iznosi $\text{sz}(d) - \sum_{c\text{ dijete od }v}(\text{sz}(c) - 1)$ ako se spuštamo uvijek u najveće dijete (manja djeca ulaze cijela, većih nema). U listu je to točno $\text{sz}(d)$, pa se granica postiže. Nadalje vrijedi invarijanta $\text{acc} + \text{sz}(u) \ge k$ (u korijenu $n \ge k$; ulazak u $d$ čuva je jer je upravo granica $\ge k$), a granica za najveće dijete jednaka je $\text{acc} + \text{sz}(u)$, pa uvijek postoji izbor.</p>
-'''),
-        ('Kolika je složenost uz ukupnu duljinu $10^6$?',
-         r'''
-<p>Trie ima najviše $10^6+1$ čvorova; izgradnja je $O(L)$. Spuštanje posjećuje jedan put i u svakom čvoru radi $O(26)$ za nabrajanje djece plus $O(26)$ po postojećem djetetu, ukupno $O(26 L)$. Memorija $26 \cdot 10^6$ cijelih brojeva ($\approx 104$ MB) uz limit 1 GiB.</p>
-'''),
     ],
     'tips': [
         r'''<strong>„Najmanji maksimum lcp-a” je pitanje o trieu:</strong> lcp para = najniži zajednički predak u trieu, a leksikografski poredak odgovara poretku obilaska trie-a.''',
@@ -300,28 +234,6 @@ $$f(v) = \sum_{p\in P}\text{cntEnd}(p) + \sum_{p \in P\setminus\{v\}}\Big(\sum_{
 <p>Isto napravi za komplementarne lukove (počni od najduljih), a zatim po svim dijagonalama uzmi $\min f + g$, preskačući dijagonale čiji je jedan dio degeneriran (svi vrhovi kolinearni).</p>
 ''',
     ],
-    'coach': [
-        ('Kako se računa dijametar poligona i zašto smijemo gledati samo vrhove?',
-         r'''
-<p>Udaljenost je konveksna funkcija svake od točaka, a maksimum konveksne funkcije na konveksnom skupu (poligonu) postiže se u ekstremnoj točki – vrhu. Primijenjeno na oba argumenta, $d(Q)=\max_{u,v\in V(Q)}|uv|$. Radimo s kvadratima udaljenosti pa je sve cjelobrojno.</p>
-'''),
-        ('Koje su „figure” koje moramo znati i koliko ih ima?',
-         r'''
-<p>Dijagonala $(i,j)$ dijeli poligon na luk vrhova $i,i+1,\dots,j$ i luk $j,\dots,n-1,0,\dots,i$. Dakle trebamo dijametar svakog kružnog luka vrhova – parova $(i,j)$ ima $O(n^2)$, što je uz $\sum n\le 5000$ oko $2.5\cdot10^7$ vrijednosti, prihvatljivo i za vrijeme i za memoriju ($200$ MB uz 64-bitne brojeve, limit je 1 GiB).</p>
-'''),
-        ('Kako dijametar luka izraziti pomoću manjih lukova?',
-         r'''
-<p>Svaki par vrhova $(a,b)$ u luku $i..j$ ili ne sadrži $i$ (pa je u luku $i+1..j$), ili ne sadrži $j$ (u luku $i..j-1$), ili je točno $(i,j)$. Zato $f(i,j)=\max\big(f(i+1,j),\,f(i,j-1),\,|P_iP_j|^2\big)$ – intervalno dinamičko programiranje po duljini luka, $O(1)$ po stanju. Za komplementarne lukove $g(i,j)$ (vrhovi $j..n-1,0..i$) vrijedi ista rekurzija: izbacimo $i$ ili $j$, pri čemu rubni slučajevi $i=0$ ili $j=n-1$ prelaze u običan luk; računamo od najduljih prema kraćima.</p>
-'''),
-        ('Koje dijagonale nisu dopuštene i kako to prepoznati?',
-         r'''
-<p>Dio mora imati pozitivnu površinu: treba barem tri vrha i ne smiju svi biti kolinearni. Kod konveksnog poligona luk $i..j$ je degeneriran točno kada su $P_i, P_{i+1}, P_j$ kolinearni (vektorski produkt $0$) – tada svi vrhovi između leže na istom pravcu. Isto provjeravamo za luk $j..i$ preko $P_j, P_{j+1}, P_i$. Zadatak jamči da barem jedna dopuštena dijagonala postoji.</p>
-'''),
-        ('Gdje vreba prelijevanje?',
-         r'''
-<p>Koordinate su do $10^9$, pa je $|P_iP_j|^2\le 2\cdot10^{18}$, a zbroj dvaju kvadrata do $4\cdot10^{18}$ – to prelazi <code>long long</code> ($\approx 9.2\cdot10^{18}$ još stane, ali oprez pri međuzbrajanjima) i sigurno je držati u <code>unsigned long long</code>. Vektorski produkt je do $2\cdot 10^{18}$, staje u <code>long long</code>.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Dijametar konveksnog skupa</strong> postiže se na vrhovima (maksimum konveksne funkcije). Ako je $n$ mali, ne treba rotirajući kaliper – kvadratna tablica po lukovima često je dovoljna i jednostavnija.''',
         r'''Rekurzija „luk $i..j$ = luk bez $i$, luk bez $j$, par $(i,j)$” pokriva sve parove i daje $O(1)$ prijelaz za svaku funkciju oblika $\max$ po parovima.''',
@@ -382,37 +294,6 @@ modulo zadani prost broj $\mathit{mod}$.</p>
         r'''
 <p>Rezultat inverzije: $N_k=\dfrac{|GL_n|}{|GL_k|}\sum_{i=0}^{n-k}\dfrac{q^{-ki}}{(q;q)_i}$ s $(q;q)_i=\prod_{j\le i}(1-q^j)$. Za $n=10^7$ treba sve te sume u $O(n)$: iz identiteta $(1-x)E_m(x)=E_{m+1}(qx)-x^{m+1}/(q;q)_{m+1}$ za $E_m(x)=\sum_{i\le m}x^i/(q;q)_i$ slijedi rekurzija $U_k=\big(U_{k-1}-q^{-k(n-k+1)}/(q;q)_{n-k+1}\big)/(1-q^{-k})$. Eksponent $q^{nk}$ računaj modulo $\mathit{mod}-1$.</p>
 ''',
-    ],
-    'coach': [
-        ('Što uvjet $AB=A$ govori o retcima matrice $A$?',
-         r'''
-<p>$AB=A\iff A(B-I)=0$. Ako je $a$ redak od $A$, uvjet glasi $a(B-I)=0$, tj. $a$ pripada lijevoj jezgri matrice $B-I$, potprostoru dimenzije $n-\operatorname{rang}(B-I)=\dim\ker(B-I)=:k$ (lijeva i desna jezgra imaju istu dimenziju). Retci se biraju neovisno, pa je $f(B)=(q^k)^n=q^{nk}$. Prostor $\ker(B-I)$ je prostor fiksnih vektora $\{v: Bv=v\}$.</p>
-'''),
-        ('Kako se suma po svim regularnim $B$ svodi na $n+1$ pribrojnika?',
-         r'''
-<p>$f(B)$ ovisi samo o $k=\dim\operatorname{Fix}(B)$, pa je odgovor $\sum_{k=0}^{n}N_k\,3^{q^{nk}}$, gdje je $N_k=\#\{B\in GL_n(\mathbb F_q):\dim\operatorname{Fix}(B)=k\}$. Ostaje prebrojati $N_k$ – klasično pitanje o $GL_n(\mathbb F_q)$.</p>
-'''),
-        ('Kako prebrojati regularne matrice koje fiksiraju točno $k$-dimenzionalan prostor, kad je „točno” teško?',
-         r'''
-<p>Standardni obrat: prebroji „barem”, pa invertiraj. Za fiksni $k$-dimenzionalni potprostor $W$ broj regularnih $B$ koje fiksiraju $W$ po točkama je $q^{k(n-k)}|GL_{n-k}|$ (u bazi koja proširuje bazu od $W$: $B=\begin{pmatrix}I_k&*\\0&C\end{pmatrix}$, $*$ proizvoljan, $C\in GL_{n-k}$). Zbrojimo po svim $\binom nk_q$ potprostora $W$: svaki $B$ s $\dim\operatorname{Fix}=j$ brojan je $\binom jk_q$ puta, pa
-$$S_k:=\sum_{j}N_j\binom jk_q=\binom nk_q\,q^{k(n-k)}|GL_{n-k}|=\frac{|GL_n|}{|GL_k|}$$
-(zadnja jednakost provjerom eksponenata: $k(n-k)+\binom{n-k}2=\binom n2-\binom k2$).</p>
-'''),
-        ('Kako iz $S_k$ dobiti $N_k$ i zašto rezultat ima tako jednostavan oblik?',
-         r'''
-<p>Gaussova ($q$-binomna) inverzija: $N_k=\sum_{j\ge k}(-1)^{j-k}q^{\binom{j-k}2}\binom jk_qS_j$. Uvrstimo $S_j=|GL_n|/|GL_j|$, $|GL_j|=q^{\binom j2}(-1)^j(q;q)_j$ i $\binom jk_q=\frac{(q;q)_j}{(q;q)_k(q;q)_{j-k}}$; uz $i=j-k$ svi se $(q;q)_j$ pokrate, a eksponenti daju $\binom i2-\binom{i+k}2=-ik-\binom k2$, pa
-$$N_k=\frac{|GL_n|}{|GL_k|}\;U_k,\qquad U_k=\sum_{i=0}^{n-k}\frac{q^{-ki}}{(q;q)_i}.$$</p>
-'''),
-        ('Kako sve $U_k$ izračunati u $O(n)$ za $n=10^7$?',
-         r'''
-<p>Izravno je $O(n^2)$. Neka je $E_m(x)=\sum_{i=0}^{m}x^i/(q;q)_i$. Iz $\frac1{(q;q)_i}-\frac1{(q;q)_{i-1}}=\frac{q^i}{(q;q)_i}$ slijedi $(1-x)E_m(x)=E_m(qx)-\frac{x^{m+1}}{(q;q)_m}=E_{m+1}(qx)-\frac{x^{m+1}}{(q;q)_{m+1}}$ (jer $\frac{q^{m+1}}{(q;q)_{m+1}}+\frac1{(q;q)_m}=\frac1{(q;q)_{m+1}}$). Uz $x=q^{-k}$, $m=n-k$: $U_k=E_{n-k}(q^{-k})$, $U_{k-1}=E_{n-k+1}(q^{-k+1})$, dakle
-$$U_k=\frac{U_{k-1}-q^{-k(n-k+1)}/(q;q)_{n-k+1}}{1-q^{-k}},\qquad \frac1{1-q^{-k}}=\frac{q^k}{q^k-1}.$$
-Uz predračunate $q^i$, $1/(q^i-1)$ (skupni inverz) i $1/(q;q)_i$ svaki korak je $O(1)$.</p>
-'''),
-        ('Kako izračunati $3^{q^{nk}}$ za $10^7$ vrijednosti $k$?',
-         r'''
-<p>$\mathit{mod}$ je prost i $\ne3$, pa po malom Fermatovu teoremu eksponent smijemo uzeti modulo $\mathit{mod}-1$: $e_k=q^{nk}\bmod(\mathit{mod}-1)$, $e_k=e_{k-1}\cdot(q^n\bmod(\mathit{mod}-1))$. Zatim $3^{e}$ u $O(1)$ preko dvije tablice („baby-step/giant-step” potencije): $3^{e}=3^{e\bmod 2^{15}}\cdot(3^{2^{15}})^{\lfloor e/2^{15}\rfloor}$, jer je $e\lt2^{30}$.</p>
-'''),
     ],
     'tips': [
         r'''<strong>Brojanje u $GL_n(\mathbb F_q)$:</strong> „točno $k$-dimenzionalan fiksni potprostor” prebroji kroz „fiksira zadani potprostor” i $q$-binomnu (Gaussovu) inverziju; formule za $|GL_n|$, $\binom nk_q$ i $(q;q)_n$ drži pri ruci.''',
@@ -490,28 +371,6 @@ $U_0=\sum_{i=0}^{n}1/(q;q)_i$ računamo izravno. Eksponent $k(n-k+1)$ raste za $
 <p>Za $L=2$ zapis je $(t,d)$: $x=ta+d$, $y=tb+d$, pa $y-x=t(b-a)$. Enumeriraj vodeću znamenku $t<\sqrt{x}$; tada je $b-a$ određen, a $a$ mora ležati u presjeku nekoliko intervala.</p>
 ''',
     ],
-    'coach': [
-        ('Što je „isti zapis” i koje su prirodne podjele problema?',
-         r'''
-<p>Zapisi su jednaki ako imaju istu duljinu $L$ i iste znamenke. Duljina zapisa $x$ u bazi $a$ je $L$ akko $a^{L-1}\le x<a^L$. Za veliki $L$ baza je mala: $a\le x^{1/(L-1)}$. Zato su prirodne kategorije $L=1$, $L=2$ i $L\ge3$ – u posljednjoj je $a\le\sqrt{x}\le 31623$, što se može nabrojati.</p>
-'''),
-        ('Kako riješiti $L=1$?',
-         r'''
-<p>Jednoznamenkasti zapis je $\{x\}$ odnosno $\{y\}$, pa treba $x=y$ (uz $a>x$, $b>y$). Ako je $x=y$, i sami zapisi u bilo kojoj istoj bazi su jednaki – ispišemo <code>2 2</code>. Ako je $x\ne y$, slučaj $L=1$ otpada.</p>
-'''),
-        ('Kako riješiti $L\ge3$ bez pretraživanja parova $(a,b)$?',
-         r'''
-<p>Zbog $a\le\sqrt x$ i $b\le\sqrt y$ za svaku od najviše $31623$ baza izračunamo niz znamenaka (duljine $\le 30$) i spremimo hash zapisa od $x$ u tablicu (hash $\to$ baza). Zatim za svaki $b$ potražimo hash zapisa od $y$; pri pogotku eksplicitno usporedimo nizove da isključimo koliziju. Trošak je $O(\sqrt{x}\log x)$ po testu, a takvih „velikih” testova ima najviše $50$.</p>
-'''),
-        ('Zašto je $L=2$ poseban i kako ga svesti na aritmetiku?',
-         r'''
-<p>Za $L=2$ baze mogu biti do $10^9$, pa ih ne možemo nabrojati. No zapis je $(t,d)$ s $x=ta+d$, $y=tb+d$, $1\le t<a,b$, $0\le d$. Oduzimanjem $y-x=t(b-a)$: za fiksni $t$ razlika $\delta=b-a=(y-x)/t$ mora biti cijela. Kako je $t<a$ i $ta\le x$, vrijedi $t^2<x$ (i $t^2<y$), pa $t$ enumeriramo do $\sqrt{\min(x,y)}$. Uvjeti $ta\le x<(t+1)a$, $a>t$, $2\le a\le A$ te isti uvjeti za $b=a+\delta$ daju intervale za $a$; uzmemo bilo koji $a$ iz njihova presjeka. Znamenka $d=x-ta=y-tb$ tada se automatski podudara.</p>
-'''),
-        ('Koje granice i zamke treba provjeriti?',
-         r'''
-<p>$x<(t+1)a \iff a>\lfloor x/(t+1)\rfloor$; $ta\le x\iff a\le\lfloor x/t\rfloor$. Sve stane u 64 bita. Ne zaboravi $a\le A$, $b\le B$ i $a,b\ge2$. Treba paziti da se slučaj $x=y$ obradi prije (inače $\delta=0$ nije problem, ali $L=1$ je najjednostavniji ispis).</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Podjela po duljini zapisa</strong> je standardni trik za „baza je nepoznata”: za $L\ge3$ baza je $\le\sqrt{x}$ (nabrajanje), za $L=2$ ostaje čista aritmetika s vodećom znamenkom, za $L=1$ trivijalno.''',
         r'''Kad uspoređuješ mnogo kratkih nizova, hashiraj ih u tablicu, ali pri pogotku eksplicitno provjeri jednakost – to čini rješenje otpornim na kolizije bez gubitka brzine.''',
@@ -573,28 +432,6 @@ $U_0=\sum_{i=0}^{n}1/(q;q)_i$ računamo izravno. Eksponent $k(n-k+1)$ raste za $
         r'''
 <p>Na potpunom grafu s implicitnim težinama koristi Borůvku: za svaki čvor najjeftiniji brid u drugu komponentu je ili neka njegova trojka ili udaljenosni brid do najbližeg čvora druge komponente (lijevo/desno) s kojim nije povezan trojkom.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako uopće raditi s grafom od $10^9$ vrhova?',
-         r'''
-<p>Samo $\le 2m$ vrhova („posebni”) sudjeluje u trojkama; svi ostali imaju isključivo bridove težine $|x-y|$. Ako se ograničimo na strukturu koja ovisi samo o posebnim vrhovima i o segmentima običnih vrhova između njih, graf ima $O(m)$ relevantnih dijelova.</p>
-'''),
-        ('Zašto se bridovi težine $1$ unutar segmenta običnih vrhova smiju odmah uzeti?',
-         r'''
-<p>Zamislimo Kruskala koji među bridovima težine $1$ prvo obrađuje bridove $(x,x+1)$ unutar segmenata. Prije njih dodani su samo bridovi težine $0$, a to su trojke između posebnih vrhova – ne dodiruju obične vrhove. Bridovi unutar segmenata čine putove po običnim vrhovima, pa nikad ne zatvaraju ciklus i Kruskal ih sve uzima. Dakle postoji MST koji ih sadrži; sažmemo svaki segment $[l,r]$ u jedan čvor i pribrojimo $r-l$.</p>
-'''),
-        ('Kako izgleda sažeti graf i koje su težine njegovih bridova?',
-         r'''
-<p>Čvorovi su posebni vrhovi (intervali duljine $1$) i segmenti (intervali običnih vrhova), poredani po položaju; ima ih $K\le 4m+1$. Između čvorova $i$ i $y$ najjeftiniji je izvorni brid: ako su oba posebna i povezana trojkom, težina je $w$; inače je to udaljenost između intervala, $L_i-R_y$ ili $L_y-R_i$ (najbliži krajevi). Segmenti nemaju trojki, pa su njihovi bridovi uvijek udaljenosni.</p>
-'''),
-        ('Koji MST algoritam radi na potpunom grafu s $O(m)$ čvorova bez nabrajanja $O(m^2)$ bridova?',
-         r'''
-<p>Borůvka: u svakoj od $O(\log K)$ faza za svaku komponentu nađemo najjeftiniji izlazni brid i sve ih dodamo. Za čvor $i$ kandidati su: (1) njegove trojke prema drugoj komponenti – $O(\deg i)$; (2) udaljenosni brid do najbližeg čvora druge komponente lijevo i desno <em>koji nije povezan trojkom s $i$</em> (ti su parovi već pokriveni trojkom). Udaljenost raste s razmakom, pa je najbliži takav čvor optimalan. Predračunamo za svaki položaj najbliži čvor lijevo i najbliži lijevo iz komponente različite od njegove (isto desno) – to daje najbliži čvor iz komponente $\ne C$ u $O(1)$, a preskakanje trojkom povezanih čvorova košta ukupno $O(\deg i)$.</p>
-'''),
-        ('Kako izbjeći probleme s jednakim težinama u Borůvki i kolika je složenost?',
-         r'''
-<p>Bridove uspoređujemo leksikografski po $(w,u,v)$ – strogi uređaj jamči da skup odabranih najjeftinijih bridova ne sadrži ciklus, a pri dodavanju ionako provjeravamo DSU. Faza košta $O(K+m)$, faza je $O(\log K)$, dakle $O((m)\log m)$ po testu uz $\sum m\le5\cdot10^5$ i $T\le10^5$ (brzo čitanje ulaza je nužno).</p>
-'''),
     ],
     'tips': [
         r'''<strong>Ogroman potpun graf s „pravilnim” težinama:</strong> nađi bridove koji su sigurno u nekom MST-u (argumentom o Kruskalovu poretku), sažmi ih i radi na $O(m)$ čvorova.''',
@@ -658,28 +495,6 @@ gdje je $\&$ bitovni I. Smiješ najviše jednom zamijeniti dva elementa $a_i$ i 
         r'''
 <p>Dovoljno je gledati zamjene u kojima je $a_i$ ključan za prefiks ili $a_j$ ključan za sufiks. Ključ–ključ parova ima $\le 31^2$ po rezu; za ključ i proizvoljni $a_j$ vrijednost „AND prefiksa bez $a_i$” poprima $\le 31$ različitih vrijednosti po $k$, pa se za svaku traži $\max_j (v\,\&\,a_j)$ sufiksnim prolazom.</p>
 ''',
-    ],
-    'coach': [
-        ('Koliko različitih vrijednosti može poprimiti prefiksni AND?',
-         r'''
-<p>Kad $k$ raste, $p_k$ može samo gubiti bitove; $a_i<2^{30}$, pa ima najviše $31$ promjena (početna vrijednost „svi bitovi” računa se kao prva). Pozicije u kojima se $p$ mijenja zovemo ključnim za prefiks; slično za sufiksni AND $s_k=a_k\,\&\dots\&\,a_n$ i ključne pozicije sufiksa. Ukupno je ključnih $O(\log \max a)$.</p>
-'''),
-        ('Što izbacivanje neključnog elementa čini AND-u?',
-         r'''
-<p>Ako $i$ nije ključan, $p_i=p_{i-1}$, tj. $a_i\supseteq p_{i-1}$ (kao skupovi bitova). Za svaki $k\ge i$ tada je $\text{AND}(1..k\setminus\{i\})=p_{i-1}\,\&\,\text{AND}(i+1..k)=p_{i-1}\,\&\,a_i\,\&\,\text{AND}(i+1..k)=p_k$. Isto za sufiks. Zaključak: zamjena $a_i\leftrightarrow a_j$ ($i\le k<j$) u kojoj je $i$ neključan za prefiks daje lijevi AND $p_k\,\&\,a_j\le p_k$; ako je i $j$ neključan za sufiks, desni AND je $s_{k+1}\,\&\,a_i\le s_{k+1}$ – ukupno ne bolje od „bez zamjene” pri istom rezu. Dakle u korisnoj zamjeni barem je jedan od $i$ (za prefiks) i $j$ (za sufiks) ključan.</p>
-'''),
-        ('Kako obraditi zamjene ključ–ključ?',
-         r'''
-<p>Za rez $k$, ključne $i\le k$ i $j>k$: vrijednost je $(\text{AND}(1..k\setminus\{i\})\,\&\,a_j)+(\text{AND}(k+1..n\setminus\{j\})\,\&\,a_i)$. Veličine $\text{AND}(1..k\setminus\{i\})$ za sve ključne $i$ održavamo inkrementalno dok $k$ raste (tablica $pa[k][x]$, $O(31n)$ memorije), a $\text{AND}(k+1..n\setminus\{j\})$ dok $k$ pada. Po rezu ima $\le 31\cdot31$ parova, ukupno $O(31^2 n)$ – u praksi znatno manje jer ključnih rijetko ima 31.</p>
-'''),
-        ('Kako obraditi zamjenu ključnog $a_i$ s proizvoljnim $a_j$ na drugoj strani?',
-         r'''
-<p>Ako je $j$ neključan za sufiks, desni AND je točno $s_{k+1}\,\&\,a_i$ (ne ovisi o $j$), a lijevi je $v_k\,\&\,a_j$ gdje je $v_k=\text{AND}(1..k\setminus\{i\})$. Za fiksni ključni $i$ niz $v_k$ ($k\ge i$) je nerastući po bitovima, dakle konstantan na $\le31$ komada. Na komadu s vrijednošću $v$ treba $\max_{j>k}(v\,\&\,a_j)$ za svaki $k$ – jedan prolaz zdesna sa sufiksnim maksimumom. Trošak $O(31\cdot n)$ po ključnom $i$, tj. $O(31^2n)$ ukupno. Za ključne $j$ i proizvoljne $i$ radimo zrcalno. Ako $j$ ipak jest ključan, formula daje donju ogradu stvarne vrijednosti (ispravno se računa u slučaju ključ–ključ), pa nikad ne precjenjujemo.</p>
-'''),
-        ('Zašto je rezultat ispravan i koje su zamke?',
-         r'''
-<p>Svaka kandidatska vrijednost koju izračunamo dostižna je (ili je donja ograda dostižne), a svaka optimalna zamjena pripada jednom od slučajeva: bez zamjene, ključ–ključ, ključ–neključ, neključ–ključ (neključ–neključ je dominiran). Zbroj dvaju AND-ova može biti do $2\cdot10^9$ – <code>long long</code>. „Svi bitovi” inicijaliziramo kao $-1$ (sve jedinice u dvojnom komplementu), pa je $\text{FULL}\,\&\,x=x$.</p>
-'''),
     ],
     'tips': [
         r'''<strong>AND/OR prefiksi mijenjaju se $O(\log V)$ puta</strong> – to ograničava broj „zanimljivih” pozicija i pretvara kvadratne pretrage u $O(n\log^2 V)$.''',
@@ -746,28 +561,6 @@ gdje je $\&$ bitovni I. Smiješ najviše jednom zamijeniti dva elementa $a_i$ i 
         r'''
 <p>Fiksiraj i $c$. Broj popunjavanja je multinomni koeficijent $\dfrac{r!}{(c-\text{cnt}_m)!\prod_e k_e!}$ zbrojen po svim $(k_e)$ s ograničenjima $k_e\le\text{cap}_e$; zbroj $\prod 1/k_e!$ računaj DP-om po znamenkama (kao produkt eksponencijalnih generirajućih funkcija).</p>
 ''',
-    ],
-    'coach': [
-        ('Kako svesti zbroj po $x\le n$ na malen broj „slobodnih” podproblema?',
-         r'''
-<p>Brojevi $x\le n$ dijele se na: (a) brojeve s manje znamenaka – vodeća znamenka $d\in\{1..9\}$ pa $\ell-1$ slobodnih pozicija; (b) brojeve iste duljine koji se s $n$ podudaraju na prefiksu duljine $p$, na poziciji $p$ imaju znamenku $d<n_p$ (za $p=0$ i $d\ge1$), a preostalih $r=|n|-1-p$ pozicija je slobodno; (c) sam $n$. U svakom slučaju poznat je multiskup već fiksiranih znamenaka $\text{cnt}[0..9]$ i broj slobodnih pozicija $r$; takvih podproblema ima najviše $9|n|+9|n|+1$.</p>
-'''),
-        ('Kako izraziti „mod je $m$” preko frekvencija?',
-         r'''
-<p>Mod je najveća znamenka među najčešćima: $m$ je mod akko je $\text{freq}(m)\ge\text{freq}(e)$ za $e<m$ i $\text{freq}(m)>\text{freq}(e)$ za $e>m$. Ako fiksiramo $m$ i njegovu ukupnu frekvenciju $c$ (od $\max(\text{cnt}_m,1)$ do $\text{cnt}_m+r$), ograničenja za ostale znamenke postaju neovisna: ukupno $\le c$ za $e<m$, $\le c-1$ za $e>m$, tj. na slobodnim pozicijama $k_e\le\text{cap}_e=(c\text{ ili }c-1)-\text{cnt}_e$. Ako je neki $\text{cap}_e<0$, kombinacija $(m,c)$ je nemoguća.</p>
-'''),
-        ('Koliko popunjavanja slobodnih pozicija ima za fiksne $(m,c)$?',
-         r'''
-<p>Znamenka $m$ zauzima točno $c-\text{cnt}_m$ slobodnih pozicija, ostalih $\text{rest}=r-(c-\text{cnt}_m)$ pozicija popunjavaju ostale znamenke s frekvencijama $k_e\le\text{cap}_e$, $\sum k_e=\text{rest}$. Broj nizova s danim frekvencijama je multinomni koeficijent $\frac{r!}{(c-\text{cnt}_m)!\prod_e k_e!}$. Dakle treba $S=\sum_{(k_e)}\prod_e\frac1{k_e!}$, što je koeficijent uz $x^{\text{rest}}$ u produktu odrezanih eksponencijalnih redova $\prod_{e\ne m}\sum_{k=0}^{\text{cap}_e}\frac{x^k}{k!}$ – računamo ga DP-om (knapsack) po znamenkama u $O(9\cdot\text{rest}\cdot\max\text{cap})$. Ukupno popunjavanja je $S\cdot r!/(c-\text{cnt}_m)!$.</p>
-'''),
-        ('Je li ukupna složenost prihvatljiva i što s modularnom aritmetikom?',
-         r'''
-<p>Podproblema je $O(9|n|)$, po podproblemu $10$ izbora $m$, $O(r)$ izbora $c$ i DP $O(9r^2)$ – reda $10^8$ jednostavnih operacija za $|n|=50$ u najgorem slučaju, ali uz $\sum|n|\le 50$ i mnogo neizvedivih kombinacija stvarno je znatno manje (mjereno $<0.3$ s). Faktorijele i inverzne faktorijele do $50$ predračunamo; $1/k!$ je modularni inverz jer je $10^9+7$ prost.</p>
-'''),
-        ('Koje rubne slučajeve treba posebno gledati?',
-         r'''
-<p>Znamenka $m$ mora se pojaviti barem jednom ($c\ge1$), inače nije kandidat; vodeća znamenka nikad nije $0$; sam broj $n$ pribrajamo zasebno, izravno računajući njegov mod; kod $|n|=1$ nema kraćih brojeva i petlje se prirodno preskaču.</p>
-'''),
     ],
     'tips': [
         r'''<strong>Digit DP + brojanje multiskupova:</strong> kad svojstvo ovisi o frekvencijama znamenaka, a ne o poretku, fiksiraj prefiks i broji popunjavanja preostalih pozicija multinomnim koeficijentima.''',
@@ -841,28 +634,6 @@ Unutarnji zbroj je koeficijent uz $x^{\text{rest}}$ u $\prod_{e\ne m}\big(\sum_{
 <p>To je fiksna točka Dijkstrina tipa: pokreni Dijkstru unatrag iz svih izlaza i vrh $v$ proglasi konačnim tek kad ga iz reda izvadiš $(d_v+1)$-vi put.</p>
 ''',
     ],
-    'coach': [
-        ('Kako formalizirati „najgori slučaj” kad čudovišta biraju nakon dolaska?',
-         r'''
-<p>Igra je memorijska samo lokalno: u trenutku kad BaoBao stigne u $v$, budućnost ovisi samo o $v$ (pri svakom posjetu čudovišta biraju iznova). Neka je $f(v)$ najkraće zajamčeno vrijeme iz $v$; za izlaz $f=0$. Čudovišta blokiraju do $d_v$ staza, BaoBao zatim bira stazu $(v,u,w)$ koja minimizira $w+f(u)$ među neblokiranima. Protivnik će blokirati upravo $d_v$ najboljih, pa je $f(v)$ $(d_v+1)$-va najmanja vrijednost $w+f(u)$, odnosno $\infty$ ako staza nema dovoljno.</p>
-'''),
-        ('Zašto se povratak u već posjećeno mjesto nikad ne isplati i zašto rekurzija ima jedinstveno rješenje?',
-         r'''
-<p>Sve su težine $w\ge1$, pa svaki korak strogo povećava vrijeme; vrijednost $f(v)$ ovisi samo o vrhovima s manjim $f$. Zato se $f$ može računati u rastućem poretku – baš kao udaljenosti u Dijkstri, gdje se relaksacija oslanja samo na već konačne vrhove.</p>
-'''),
-        ('Kako Dijkstru prilagoditi „$(d_v+1)$-vom najmanjem” umjesto minimumu?',
-         r'''
-<p>Pokrenemo Dijkstru unatrag iz svih izlaza (svi s $0$ u redu). Kad konačan vrh $u$ s vrijednošću $f(u)$ obradimo, za svaku stazu $(u,v,w)$ u red stavimo kandidata $(f(u)+w,v)$. Vrh $v$ (koji nije izlaz) postaje konačan tek kad ga iz reda izvadimo $(d_v+1)$-vi put – s vrijednošću tog kandidata. Kandidati izlaze iz reda u nepadajućem poretku, a svi kandidati za $v$ nastaju iz konačnih susjeda s $f(u)\le$ trenutačna vrijednost; kandidati koji još nisu nastali imaju vrijednost $>$ trenutačne. Zato je $(d_v+1)$-vi izvađeni kandidat upravo $(d_v+1)$-va najmanja vrijednost $w+f(u)$.</p>
-'''),
-        ('Što s paralelnim stazama, izlazima i nedostižnim vrhovima?',
-         r'''
-<p>Paralelne staze su različite staze – čudovišta blokiraju staze, ne susjede – pa svaka daje vlastitog kandidata (prvi primjer: $f(2)$ je druga najmanja od $\{1,2\}$, tj. $2$, a $f(1)$ druga najmanja od $\{3,4\}$, tj. $4$). Izlazi su konačni odmah s $0$ i brojač ih ne dira. Ako vrh $1$ nikad ne postane konačan, odgovor je $-1$ (drugi primjer: $d_1=2$ blokira obje staze).</p>
-'''),
-        ('Kolika je složenost i na što paziti u implementaciji?',
-         r'''
-<p>Svaka staza generira najviše dva kandidata (jednom iz svakog kraja), pa je red veličine $O(m)$ i složenost $O((n+m)\log m)$. Uz $\sum m\le3\cdot10^6$ potrebno je brzo čitanje ulaza i kompaktna CSR reprezentacija grafa; udaljenosti staju u <code>long long</code> (najviše $10^4\cdot 10^5$, staje i u 32 bita, ali sigurnije je 64).</p>
-'''),
-    ],
     'tips': [
         r'''<strong>„Protivnik blokira $k$ najboljih opcija” = $(k+1)$-va najmanja vrijednost.</strong> U Dijkstri to znači: vrh postaje konačan pri $(k+1)$-vom vađenju iz reda, ne pri prvom.''',
         r'''Kad je cilj skup vrhova (više izlaza), obrni smjer i kreni iz svih ciljeva istovremeno s udaljenošću $0$.''',
@@ -932,32 +703,6 @@ To je istodobno donja ograda (protivnik to može postići) i dostižna (BaoBao u
         r'''
 <p>Ako su sva tri središta na osi $x$, dvije razlike čine linearan sustav po $(x,R)$, a $y$ slijedi iz $y^2=(R-d_a)^2-(x-x_a)^2$ (dva, jedno ili nijedno rješenje; degenerirani sustav daje $0$ ili beskonačno). Broj rješenja odlučuj egzaktno u cijelim brojevima (<code>__int128</code>), polumjer računaj u <code>long double</code>.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako prevesti „predznačenu udaljenost do kružnice” u jednadžbu?',
-         r'''
-<p>Za točku unutar kruga udaljenost do kružnice je $R-\rho$, gdje je $\rho$ udaljenost do središta; za točku izvan je $\rho-R$. Zadatak daje $d_i=R-\rho_i$ za unutrašnje i $d_i=-(\rho_i-R)=R-\rho_i$ za vanjske točke – ista formula! Dakle $\rho_i=R-d_i$, tj. $(x-x_i)^2+(y-y_i)^2=(R-d_i)^2$ uz uvjet $R-d_i\ge0$ za sve $i$, odnosno $R\ge M=\max d_i$ (za negativne $d_i$ to je automatski). Točka na kružnici ima $d_i=0$.</p>
-'''),
-        ('Zašto je sustav triju kvadratnih jednadžbi zapravo „gotovo linearan”?',
-         r'''
-<p>Sve tri jednadžbe imaju isti kvadratni dio $x^2+y^2-R^2$. Oduzmemo li jednadžbu za $A$ od one za $B$ i $C$, ostaju dvije linearne jednadžbe u $x,y,R$. Kod nas su $A$ i $B$ na osi $x$ pa $B-A$ ne sadrži $y$: $2(x_b-x_a)x=P_1+Q_1R$ daje $x$ kao linearnu funkciju od $R$ ($x_a\ne x_b$ jer su točke različite). $C-A$ glasi $2(x_c-x_a)x+2y_cy=K_2+Q_2R$.</p>
-'''),
-        ('Što kad središta nisu kolinearna?',
-         r'''
-<p>Ako $y_c\ne0$, iz $C-A$ dobivamo i $y$ kao linearnu funkciju od $R$. Uvrštavanjem $x=(X_0+X_1R)/D_2$, $y=(P_2+Q_2'R)/D_2$ u jednadžbu za $A$ i množenjem s $D_2^2$ dobivamo kvadratnu jednadžbu $aR^2+bR+c=0$ s <em>cjelobrojnim</em> koeficijentima (do $\sim10^{15}$, a diskriminanta do $\sim10^{30}$ – računamo u <code>__int128</code>). Svaki korijen $R\ge M$ daje točno jednu kružnicu. Slučajevi: $a=b=c=0$ – beskonačno (svaki $R$ radi); $a=b=0\ne c$ – nijedna; $a=0$ – linearna, jedan kandidat $R=-c/b$; inače diskriminanta $D=b^2-4ac$: $D\lt0$ nijedna, $D=0$ jedan, $D\gt0$ dva kandidata, od kojih brojimo one $\ge M$.</p>
-'''),
-        ('Kako egzaktno prebrojati korijene kvadratne jednadžbe koji su $\ge M$?',
-         r'''
-<p>Supstitucijom $S=R-M$ dobivamo $aS^2+b'S+c'=0$ s $b'=2aM+b$, $c'=aM^2+bM+c$; brojimo korijene $S\ge0$. Za $D\gt0$ korijeni su različiti, njihov umnožak je $c'/a$, a zbroj $-b'/a$: ako je umnožak $\lt0$, točno jedan je $\ge0$; ako je $0$, jedan je $0$ i drugi je $\ge0$ akko zbroj $\gt0$; ako je umnožak $\gt0$, oba su istog predznaka – oba $\ge0$ akko zbroj $\gt0$, inače nijedan. Sve su to samo predznaci cjelobrojnih izraza, bez pomičnog zareza. Najmanji korijen računamo stabilno u <code>long double</code> ($q=-(b\pm\sqrt D)/2$, korijeni $q/a$ i $c/q$).</p>
-'''),
-        ('Što kad su sva tri središta kolinearna ($y_c=0$)?',
-         r'''
-<p>Tada $C-A$ ne sadrži $y$, pa $B-A$ i $C-A$ čine linearan sustav po $(x,R)$. Ako je determinanta $\ne0$, dobivamo jedinstvene $x=X_n/\det$ i $R=R_n/\det$; treba $R\ge M$, a $y$ slijedi iz $y^2=(R-d_a)^2-(x-x_a)^2$: dva rješenja ($y=\pm$), jedno ($y=0$) ili nijedno. Ako je determinanta $0$, jednadžbe su ili nekonzistentne (nijedna kružnica) ili identične; tada za svaki $R\ge M$ postoji kružnica akko $G(R)=D_1^2(R-d_a)^2-(P_1+Q_1R-x_aD_1)^2\ge0$ – kvadratna nejednadžba: beskonačno mnogo rješenja ako je $G\gt0$ na nekom podintervalu $[M,\infty)$, jedno ako je $G\ge0$ samo u jednoj točki, inače nijedno. Odlučujemo po predznaku vodećeg koeficijenta, vrijednosti $G(M)$ i položaju vrha parabole u odnosu na $M$.</p>
-'''),
-        ('Koje numeričke i implementacijske zamke prijete?',
-         r'''
-<p>Koeficijenti su umnošci brojeva do $\sim10^4$–$10^6$, pa $b^2$ prelazi $10^{18}$ – nužan je <code>__int128</code>. Odluke „koliko rješenja” donosimo isključivo egzaktno; pomični zarez rabimo samo za ispis polumjera (relativna greška $10^{-6}$). $T$ do $2\cdot10^5$ – izlaz spremaj u međuspremnik. Ne zaboravi uvjet $R\ge M$: negativan ili premali $R$ nije kružnica (a pravac – „beskonačan polumjer” – nije dopušten).</p>
-'''),
     ],
     'tips': [
         r'''<strong>Apolonijev problem algebarski:</strong> oduzimanjem jednadžbi kružnica kvadratni dio nestaje; dvije razlike izraze $x,y$ linearno kroz $R$, a povratno uvrštavanje daje kvadratnu jednadžbu po $R$.''',
@@ -1030,24 +775,6 @@ $D_1x-Q_1R=P_1$, $E_1x-Q_2R=K_2$ s determinantom $\det=-D_1Q_2+Q_1E_1$.</p>
 <p>Za fiksni $k$ susjeda odaberi $k$ ljudi s najvećim $a_i - b_i$; isprobaj sve dopuštene $k$ uz sortirani niz razlika i prefiksne sume.</p>
 ''',
     ],
-    'coach': [
-        ('Što je jedina informacija koja određuje ukupnu sreću?',
-         r'''
-<p>Sreća osobe ovisi samo o tome ima li barem jednog susjeda. Dakle raspored je važan jedino kroz skup $S$ ljudi sa susjedima; ukupna sreća je $\sum_{i\in S} a_i + \sum_{i\notin S} b_i = \sum_i b_i + \sum_{i\in S}(a_i-b_i)$.</p>
-'''),
-        ('Koji skupovi $S$ su ostvarivi u $m$ kuća?',
-         r'''
-<p>Neka je $|S|=k$. Skup $S$ s $k=1$ je nemoguć (susjedstvo je simetrično). Za $k\ge 2$ najštedljiviji raspored stavi svih $k$ u jedan blok uzastopnih kuća, a svaku od $n-k$ izoliranih osoba odvoji jednom praznom kućom: ukupno $k + 2(n-k) = 2n-k$ kuća. Manje nije moguće: zauzete kuće čine barem $(n-k)+1$ komponenata (svaki izolirani je svoja komponenta, plus barem jedna za $S$), a između uzastopnih komponenata je barem jedna prazna kuća, pa treba $\ge n + (n-k) = 2n-k$ kuća. Za $k=0$ ista računica daje $2n-1$. Ostvarivo je dakle točno: $k=0$ ako $2n-1\le m$, te svaki $k\ge 2$ s $2n-k\le m$ – uočimo da $k=n$ uvijek vrijedi jer $m\ge n$.</p>
-'''),
-        ('Za fiksni $k$, koje ljude staviti u $S$?',
-         r'''
-<p>Sreća je $\sum b_i + \sum_{i\in S}(a_i-b_i)$, a ostvarivost ovisi samo o $|S|$, ne o tome tko je u $S$. Zato za fiksni $k$ uzmemo $k$ najvećih razlika $d_i=a_i-b_i$ (moguće i negativnih – tada je manji $k$ vjerojatno bolji, ali možda nije dopušten).</p>
-'''),
-        ('Kako sve to izračunati u $O(n\log n)$?',
-         r'''
-<p>Sortiraj $d_i$ silazno, računaj prefiksne sume $D_k$; odgovor je $\max$ od $\sum b_i$ (ako $2n-1\le m$) i $\sum b_i + D_k$ po svim $k\ge 2$ s $k \ge 2n-m$. Vrijednosti do $5\cdot 10^5\cdot 10^9$ zahtijevaju 64-bitne cijele brojeve.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Odvoji „tko” od „koliko”:</strong> kad izvedivost ovisi samo o veličini skupa, a cilj je zbroj po skupu, optimum za svaku veličinu daju najveći pojedinačni doprinosi – sortiraj i koristi prefiksne sume.''',
         r'''Donje granice na broj kuća/mjesta dokazuj brojanjem komponenata i obveznih razmaka između njih – to je standardni argument za „pakiranje na pravac”.''',
@@ -1106,32 +833,6 @@ Raspored kuća utječe samo na to koji je $S$ ostvariv.</p>
         r'''
 <p>Koliko najmanje vrhova mora dobiti $1$? Barem jedan po svakoj izvorišnoj jako povezanoj komponenti bez vrha „zaključanog” operacijom $(2,2)$. Kreni DFS-ove iz zaključanih vrhova, a zatim iz nepohođenih vrhova po padajućem vremenu završetka (Kosarajuov poredak) – bez eksplicitnog računanja SCC-ova.</p>
 ''',
-    ],
-    'coach': [
-        ('Što određuje konačnu vrijednost pojedine pozicije?',
-         r'''
-<p>Samo posljednja operacija koja piše na tu poziciju; ranije su prebrisane. Zato je prirodno gledati redoslijed <em>obrnuto</em>: u obrnutom vremenu prva operacija koja dotakne poziciju „zaključava” njezinu vrijednost. Nedotaknute pozicije ostaju $0$, dotaknute su $1$ ili $2$; zbroj je (broj dotaknutih) $+$ (broj pozicija s $2$), pa maksimiziramo broj dvojki.</p>
-'''),
-        ('Gdje u redoslijedu idu operacije $(2,2)$ i $(1,1)$ i zašto to nikad ne šteti?',
-         r'''
-<p>Operacija $(2,2)$ daje objema pozicijama najveću moguću vrijednost; premjestimo li je na sam kraj (prvu u obrnutom vremenu), njezine pozicije postaju $2$, a ostale se ne mijenjaju – zbroj se ne smanjuje. Operacija $(1,1)$ piše samo jedinice; premjestimo li je na sam početak, sve što je dotakla dobiva vrijednost od kasnijih operacija (barem $1$ ako ih ima), inače ostaje $1$ – opet bez gubitka. Pozicije dotaknute nekom $(2,2)$ zovemo <em>zaključanima</em>: one su $2$ bez obzira na ostalo.</p>
-'''),
-        ('Kako modelirati miješane operacije?',
-         r'''
-<p>Operacija koja poziciji $u$ daje $1$, a $v$ daje $2$ je usmjereni brid $u\to v$. U obrnutom vremenu, kad brid obradimo: $v$ dobiva $2$ ako još nije dotaknut, $u$ dobiva $1$ ako još nije dotaknut. Vrh koji je prvi put dotaknut kao <em>glava</em> nekog brida postaje $2$; vrh prvi put dotaknut kao <em>rep</em> postaje $1$. Želimo da što više vrhova bude prvi put dotaknuto kao glava.</p>
-'''),
-        ('Zašto DFS daje dobar redoslijed bridova?',
-         r'''
-<p>Pokrenimo DFS iz $s$ i zapisujmo bridove redom kojim ih istražujemo (uključivo one prema već posjećenima). Svaki brid $v\to z$ istražujemo iz vrha $v$ koji je ili $s$ ili je već dosegnut nekim bridom u kojem je bio glava – dakle $v$ je već $2$ (ili je $s$). Vrh $z$, ako je nov, prvi je put dotaknut kao glava: dobiva $2$. Dakle svi vrhovi dosegnuti iz $s$ dobivaju $2$, a samo $s$ dobiva $1$ (osim ako je zaključan ili već dosegnut ranije).</p>
-'''),
-        ('Koja je donja ograda na broj jedinica i kako je dostići?',
-         r'''
-<p>Neka je $S$ izvorišna jako povezana komponenta grafa bridova (nijedan brid ne ulazi u $S$) koja nema zaključanih vrhova i ima barem jedan brid s repom u $S$. U bilo kojem redoslijedu promotrimo prvi (u obrnutom vremenu) brid s repom $u\in S$: svi raniji bridovi imaju rep izvan $S$, pa i glavu izvan $S$ (ništa ne ulazi u $S$), dakle $u$ još nije dotaknut i dobiva $1$. Svaka takva komponenta daje barem jednu jedinicu. Dostižnost: prvo DFS-ovi iz zaključanih vrhova (korijen je $2$, sve dosegnuto $2$), zatim iz preostalih nepohođenih vrhova – ako svaki novi korijen leži u izvorišnoj SCC preostalog grafa, jedinice dobivaju točno korijeni, po jedan po takvoj komponenti. Preostali skup je „zatvoren prema unatrag” (uklonjeno je sve dohvatljivo iz posjećenih), pa su izvorišne SCC preostalog grafa ujedno izvorišne SCC cijelog grafa bez zaključanih vrhova.</p>
-'''),
-        ('Kako pronaći vrh u izvorišnoj komponenti bez računanja SCC-ova?',
-         r'''
-<p>Kosarajuova lema: nakon DFS-a cijelog grafa, ako brid vodi iz komponente $C$ u $C'$, najveće vrijeme završetka u $C$ veće je od najvećeg u $C'$. Zato nepohođeni vrh s najvećim vremenom završetka leži u izvorišnoj SCC preostalog grafa. Dovoljan je dakle jedan DFS za vremena završetka i zatim DFS-ovi po padajućem vremenu, oba iterativno (dubina do $5\cdot10^5$). Ukupno $O(n+m)$.</p>
-'''),
     ],
     'tips': [
         r'''<strong>„Zadnje pisanje pobjeđuje”</strong> – gledaj proces obrnuto u vremenu, gdje prvo pisanje odlučuje; to pretvara pitanje redoslijeda u pitanje pokrivanja/dohvatljivosti.''',

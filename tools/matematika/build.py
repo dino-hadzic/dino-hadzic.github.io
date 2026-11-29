@@ -26,7 +26,7 @@ Kratice koje se pretvaraju u HTML (ne smiju biti ugniježđene jedna u drugu):
   <definicija naslov="...">...</definicija>
   <teorem naslov="...">...</teorem>   (i <lema>, <propozicija>, <korolar>)
   <dokaz>...</dokaz>
-  <napomena>...</napomena>                    trenerska napomena
+  <napomena>...</napomena>                    dodatna napomena
   <primjer izvor="...">tekst<rjesenje>...</rjesenje></primjer>
   <zadatak izvor="..." tezina="0|1|2|3|4">tekst[<naputak>...</naputak>]<rjesenje>...</rjesenje></zadatak>
                                               (0 = zagrijavanje: uvodni laki zadaci, numerirani odvojeno)
@@ -208,7 +208,7 @@ def expand_theory(text, counter):
         return f'<div class="dokaz">\n{body}\n</div>'
 
     def napomena(m):
-        return f'<div class="trener-umetak">\n{wrap_paragraph(m.group(1))}\n</div>'
+        return f'<div class="dodatna-napomena">\n{wrap_paragraph(m.group(1))}\n</div>'
 
     text = TVRDNJA_RE.sub(tvrdnja, text)
     text = DEFINICIJA_RE.sub(definicija, text)
@@ -387,7 +387,7 @@ def head(title, depth, mapa=False):
             f'    <link rel="stylesheet" href="{rel}assets/css/zadatak.css">',
             f'    <link rel="stylesheet" href="{rel}assets/css/pozadina.css">',
             f'    <script defer src="{rel}assets/js/pozadina.js"></script>',
-            f'    <link rel="stylesheet" href="{rel}assets/css/trener.css">',
+            f'    <link rel="stylesheet" href="{rel}assets/css/spoiler.css">',
             f'    <link rel="stylesheet" href="{rel}assets/css/joisc.css">',
             f'    <link rel="stylesheet" href="{rel}assets/css/matematika.css">',
         ]

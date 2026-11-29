@@ -15,7 +15,7 @@ Izlaz:
   prijevodi/joisc/<godina>/<slug>-editorial.html  (članak s analizom)
 
 Format datoteke sadržaja: blokovi započinju retkom "@@ ime" (meta, zadatak,
-rjesenje, trener, analiza). Blok meta sadrži retke "kljuc = vrijednost".
+rjesenje, analiza). Blok meta sadrži retke "kljuc = vrijednost".
 U bloku analiza posebna oznaka
   <slajdovi from="5" to="9" vrsta="koraci" naslov="...">
       <s n="5">natpis slajda 5</s> ...
@@ -23,7 +23,7 @@ U bloku analiza posebna oznaka
 pretvara se u interaktivni klizač slajdova; <slajd n="7">natpis</slajd> je
 jedan slajd. Natpisi su prijevod teksta sa slajda.
 
-Noviji format (blok "@@ editorial" umjesto rjesenje/trener/analiza): cijeli
+Noviji format (blok "@@ editorial" umjesto rjesenje/analiza): cijeli
 prijevod službene prezentacije kao jedan članak. Dodatne oznake u tom bloku:
   <info naslov="...">...</info>        gumb (i) koji otvara karticu s dodatnim objašnjenjem
   <dodatak>...</dodatak>               tekst kojeg nema u izvorniku (dopuna prevoditelja)
@@ -31,8 +31,7 @@ prijevod službene prezentacije kao jedan članak. Dodatne oznake u tom bloku:
   <okviri naslov="..." vrsta="koraci">                 niz skica koje se mijenjaju -> prikaz slajdova
       <okvir>SVG...<natpis>...</natpis></okvir> ...
   </okviri>
-Zadatak s blokom "editorial" nema trenerski mod; tab "Rješenje" vodi izravno
-na stranicu s člankom.
+Kod zadatka s blokom "editorial" tab "Rješenje" vodi izravno na stranicu s člankom.
 """
 import html
 import json
@@ -137,9 +136,9 @@ def points_badge(m):
     return f'<span class="bodovi">{n} {points_word(n)}</span>'
 
 
-def head(title, depth, extra_css=(), mathjax=True, coach=True, joisc_js=True):
+def head(title, depth, extra_css=(), mathjax=True, joisc_js=True):
     rel = '../' * depth
-    css = ['zadatak.css', 'pozadina.css', 'trener.css', 'joisc.css'] + list(extra_css)
+    css = ['zadatak.css', 'pozadina.css', 'spoiler.css', 'joisc.css'] + list(extra_css)
     parts = [
         '<!DOCTYPE html>',
         '<html lang="hr">',
@@ -160,8 +159,6 @@ def head(title, depth, extra_css=(), mathjax=True, coach=True, joisc_js=True):
         parts.append(f'    <link rel="stylesheet" href="{rel}assets/css/{c}">')
         if c == 'pozadina.css':
             parts.append(f'    <script defer src="{rel}assets/js/pozadina.js"></script>')
-    if coach:
-        parts.append(f'    <script src="{rel}assets/js/coach-mode.js"></script>')
     if joisc_js:
         parts.append(f'    <script src="{rel}assets/js/joisc.js"></script>')
     parts.append('</head>')
@@ -180,9 +177,7 @@ def head_map(title, depth):
         f'    <link rel="stylesheet" href="{rel}assets/css/mapa.css">',
         f'    <link rel="stylesheet" href="{rel}assets/css/pozadina.css">',
         f'    <script defer src="{rel}assets/js/pozadina.js"></script>',
-        f'    <link rel="stylesheet" href="{rel}assets/css/trener.css">',
         f'    <link rel="stylesheet" href="{rel}assets/css/joisc.css">',
-        f'    <script src="{rel}assets/js/coach-mode.js"></script>',
         '</head>',
     ]) + '\n'
 
@@ -465,7 +460,6 @@ def problem_page(year, entry, meta, blocks, score, ordinal, day_label):
         p.append('    <nav class="tabovi" role="tablist" aria-label="Dijelovi zadatka">')
         p.append('        <a href="#zadatak" role="tab" class="tab-zadatak" aria-selected="true" aria-controls="zadatak" id="tab-zadatak">Zadatak</a>')
         p.append('        <a href="#rjesenje" role="tab" class="tab-rjesenje" aria-selected="false" aria-controls="rjesenje" id="tab-rjesenje">Rješenje</a>')
-        p.append('        <a href="#trener" role="tab" class="tab-trener" aria-selected="false" aria-controls="trener" id="tab-trener">Trenerski mod</a>')
         p.append('    </nav>')
 
     # --- Zadatak
@@ -483,23 +477,12 @@ def problem_page(year, entry, meta, blocks, score, ordinal, day_label):
     p.append('    <section id="rjesenje" class="tab-panel" role="tabpanel" aria-labelledby="tab-rjesenje">')
     p.append('        <h2 class="naslov-sekcije">Rješenje</h2>')
     p.append('        <div class="rjesenje">')
-    p.append('            <p class="trener-napomena">Savjet: prije čitanja rješenja prođi kroz korake u trenerskom modu.</p>')
     p.append(blocks['rjesenje'])
     p.append(f'            <a class="kartica-analize" href="{slug}-editorial.html">')
     p.append('                <span class="ikona" aria-hidden="true">📖</span>')
     p.append('                <span>Cijela analiza rješenja (editorial)'
              f'<small>Prevedena i proširena službena prezentacija ({SLIDES[f"{year}/{slug}"]["n"]} slajdova) s interaktivnim prikazom koraka.</small></span>')
     p.append('            </a>')
-    p.append('        </div>')
-    p.append('    </section>')
-
-    # --- Trenerski mod
-    p.append('    <section id="trener" class="tab-panel" role="tabpanel" aria-labelledby="tab-trener">')
-    p.append('        <h2 class="naslov-sekcije">Trenerski mod</h2>')
-    p.append('        <div class="trener-panel">')
-    p.append('            <h2>TRENERSKI MOD: korak po korak</h2>')
-    p.append('            <p>Vođeni tok razmišljanja: otvaraj korake redom i nakon svakog pokušaj sam nastaviti prije nego pogledaš sljedeći.</p>')
-    p.append(blocks['trener'])
     p.append('        </div>')
     p.append('    </section>')
 
@@ -564,7 +547,7 @@ def editorial_page(year, entry, meta, blocks, score, day_label):
     else:
         p.append('            <p>Tekst je prijevod službene japanske prezentacije rješenja, preoblikovan u članak. '
                  'Slajdovi su ugrađeni kao slike; natpis pod svakim slajdom je prijevod teksta na njemu. '
-                 'Dijelovi označeni kao <b>trenerska napomena</b> nisu u izvornoj prezentaciji — dodani su da popune '
+                 'Dijelovi označeni kao <b>dodatna napomena</b> nisu u izvornoj prezentaciji — dodani su da popune '
                  'korake koje slajdovi preskaču ili samo skiciraju.</p>')
     p.append('        </div>')
     p.append(body)
@@ -592,7 +575,7 @@ def year_index(year, items):
                for it in items if os.path.exists(os.path.join(CONTENT, str(year), f"{it['slug']}.html")))
     p.append(f'        <p>{esc(name)}: četiri natjecateljska dana, po tri zadatka dnevno. Svaki zadatak ima prevedeni tekst '
              + ('i potpuni prijevod službene analize rješenja (editorial), podzadatak po podzadatak.</p>' if full else
-                'te sažeto rješenje, trenerski mod i zasebnu analizu (editorial) s prevedenim slajdovima.</p>'))
+                'te sažeto rješenje i zasebnu analizu (editorial) s prevedenim slajdovima.</p>'))
     p.append('    </div>')
     p.append('    <div class="joisc-legenda" aria-hidden="true">')
     p.append('        <div>Boja kartice = težina po prosječnom rezultatu natjecatelja na kampu</div>')
@@ -631,7 +614,7 @@ def root_index(years):
     p.append('    <div class="joisc-uvod">')
     p.append('        <p>Japanski proljetni kamp (JOI Spring Camp) je završni krug izbora japanske ekipe za IOI. '
              'Zadaci su IOI stila s podzadacima, često s interaktivnim ili komunikacijskim formatom. '
-             'Ovdje su prevedeni tekstovi zadataka, rješenja, trenerski mod i analize za godine 2017.–2026.</p>')
+             'Ovdje su prevedeni tekstovi zadataka, rješenja i analize za godine 2017.–2026.</p>')
     p.append('    </div>')
     p.append('    <div class="mreza-mapa">')
     for y, cnt in years:
@@ -667,7 +650,7 @@ def main():
                 print(f'  ! nedostaje sadržaj {year}/{slug}', file=sys.stderr)
                 continue
             blocks = parse_content(path)
-            needed = ('zadatak',) if 'editorial' in blocks else ('zadatak', 'rjesenje', 'trener', 'analiza')
+            needed = ('zadatak',) if 'editorial' in blocks else ('zadatak', 'rjesenje', 'analiza')
             for k in needed:
                 if k not in blocks:
                     raise SystemExit(f'{path}: nedostaje blok @@ {k}')
