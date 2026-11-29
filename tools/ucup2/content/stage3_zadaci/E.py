@@ -7,7 +7,7 @@ PROBLEM = {
     'title_hr': 'Pokus s robotom',
     'slug': 'E_robot_experiment',
     'tl': '1 s',
-    'ml': '512 MB',
+    'ml': '512 MiB',
     'statement': r'''
 <p>Razvijaš vrstu robota za istraživanje Mjeseca. Robot se trenutno ispituje na velikom polju.</p>
 <p>Polje možemo promatrati kao beskonačnu dvodimenzionalnu ravninu. Na početku se robot nalazi u točki $(0, 0)$. Zatim redom izvršava $n$ naredbi. Svaka naredba zadana je jednim velikim slovom engleske abecede:</p>

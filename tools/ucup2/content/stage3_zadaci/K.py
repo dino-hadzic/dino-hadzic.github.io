@@ -7,7 +7,7 @@ PROBLEM = {
     'title_hr': 'Pomak niza',
     'slug': 'K_sequence_shift',
     'tl': '2.5 s',
-    'ml': '512 MB',
+    'ml': '512 MiB',
     'statement': r'''
 <p>Zadana su dva niza duljine $n$: $[a_1, a_2, \dots, a_n]$ i $[b_1, b_2, \dots, b_n]$. Vrijednost $f(a, b)$ definirana je kao $f(a, b) = \max\{a_i + b_i\}$, gdje je $1 \le i \le n$.</p>
 <p>Niz $b$ može se pomicati. Bit će ti zadano $q$ operacija, a svaka se operacija sastoji od sljedeća dva koraka:</p>
