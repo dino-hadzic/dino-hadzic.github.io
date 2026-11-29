@@ -113,7 +113,7 @@ PROBLEM = {
 <li>Inače, ako je $k \lt m$: ispiši NZD svih $f_c$.</li>
 <li>Inače ($k = m$): izračunaj $x_0$ i ispiši NZD od $x_0$ i $k - 1$ susjednih razlika.</li>
 </ol>
-<p>Jedan testni primjer traži $O(|P|)$ operacija i $O(k)$ poziva Euklidova algoritma s brojevima do $A \lt 2^{64}$, ukupno $O(m + |P| + k \log A)$. Za $T = 5 \cdot 10^5$ to je nekoliko stotina milijuna jednostavnih operacija u najgorem slučaju, a u praksi oko $0.15$ s; zbog velikog $T$ treba brz ulaz i izlaz (<code>scanf</code>/<code>printf</code>). Memorija je $O(1)$.</p>
+<p>Jedan testni primjer traži $O(|P|)$ operacija i $O(k)$ poziva Euklidova algoritma s brojevima do $A \lt 2^{64}$, ukupno $O(m + |P| + k \log A)$. Za $T = 5 \cdot 10^5$ to je nekoliko stotina milijuna jednostavnih operacija u najgorem slučaju, a u praksi oko $0.2$ s; zbog velikog $T$ treba brz ulaz i izlaz (<code>scanf</code>/<code>printf</code>). Memorija je $O(1)$.</p>
 ''',
-    'verified': r'''uzorak 1/1; 300 slučajnih malih testova ($m \le 7$, $|P| \le 9$, uključujući slučajeve $k = m$ i $m = 2$) protiv brute forcea koji isproba sva pridruživanja slova znamenkama; dodatno je na $3000$ velikih slučajeva ($m \le 16$, $|P| \le 16$) odgovor uspoređen s NZD-om $400$ slučajno odabranih valjanih brojeva; 3 velika testa s $T = 5 \cdot 10^5$, $m = 16$, $|P| = 16$ (najviše $0.14$ s uz ograničenje $2$ s).''',
+    'verified': r'''uzorak 1/1; 300 slučajnih malih testova ($m \le 7$, $|P| \le 9$, uključujući slučajeve $k = m$ i $m = 2$) protiv brute forcea koji isproba sva pridruživanja slova znamenkama; dodatno je na $3000$ velikih slučajeva ($m \le 16$, $|P| \le 16$) odgovor uspoređen s NZD-om $400$ slučajno odabranih valjanih brojeva; 3 velika testa s $T = 5 \cdot 10^5$, $m = 16$, $|P| = 16$ (najviše $0.19$ s uz ograničenje $2$ s).''',
 }
