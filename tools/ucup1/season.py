@@ -24,3 +24,16 @@ CONTESTS = {
     },
     2: {2: 1356, 3: 1358, 4: 1382, 5: 1388},
 }[SEASON]
+
+
+def load_problems(stage_no):
+    """Zadaci stagea zapisani jedan po datoteci: content/stage<N>_zadaci/<slovo>.py s varijablom PROBLEM."""
+    d = os.path.join(CONTENT, f'stage{stage_no}_zadaci')
+    out = []
+    for name in sorted(os.listdir(d)):
+        if name.endswith('.py') and not name.startswith('_'):
+            ns = {}
+            with open(os.path.join(d, name), encoding='utf-8') as f:
+                exec(compile(f.read(), os.path.join(d, name), 'exec'), ns)
+            out.append(ns['PROBLEM'])
+    return out
