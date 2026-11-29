@@ -387,7 +387,7 @@ def head(title, depth, mapa=False):
             f'    <link rel="stylesheet" href="{rel}assets/css/zadatak.css">',
             f'    <link rel="stylesheet" href="{rel}assets/css/pozadina.css">',
             f'    <script defer src="{rel}assets/js/pozadina.js"></script>',
-            f'    <link rel="stylesheet" href="{rel}assets/css/trener.css">',
+            f'    <link rel="stylesheet" href="{rel}assets/css/spoiler.css">',
             f'    <link rel="stylesheet" href="{rel}assets/css/joisc.css">',
             f'    <link rel="stylesheet" href="{rel}assets/css/matematika.css">',
         ]

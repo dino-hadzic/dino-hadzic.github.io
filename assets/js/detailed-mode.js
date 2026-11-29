@@ -1,10 +1,10 @@
-// Detaljno rješenje – globalna postavka stranice (uz Trenerski način).
+// Detaljno rješenje – globalna postavka stranice.
 //
 // Stanje se čuva u localStorage i preslikava na atribut data-detaljno ("on"/"off")
 // korijenskog <html> elementa. Sadržaj koji ovisi o postavci označen je u HTML-u
 // isključivo klasama "rjesenje-sazeto" / "rjesenje-detaljno" (statični tekst);
-// prikaz i skrivanje rješava CSS u assets/css/trener.css, a ova skripta upravlja
-// samo stanjem i prekidačem. Učitava se u <head> (bez defer), nakon coach-mode.js,
+// prikaz i skrivanje rješava CSS u assets/css/spoiler.css, a ova skripta upravlja
+// samo stanjem i prekidačem. Učitava se u <head> (bez defer),
 // kako bi se atribut postavio prije prvog iscrtavanja.
 (function () {
     var STORAGE_KEY = 'detaljnoRjesenje';

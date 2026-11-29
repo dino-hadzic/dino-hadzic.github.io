@@ -34,16 +34,6 @@ PROBLEMS = [
 <p>Potez na neposebnoj vrijednosti $x$ uspijeva ako i samo ako su svi bitovi u rasponu $[l, r]$ u $x$ nule i $x \gt 2^r$. Postoji li takva vrijednost provjeravamo tako da za svaki $r$ pohranimo segmentno stablo minimuma nad nizom čiji je $i$-ti element najveći bit $b \le r$ sadržan u $A_i$.</p>
 <p>Promotrimo sada posebnu vrijednost $x$. Ako je bit $j$ sadržan samo u $x$, moramo osigurati da $j$-ti bit ostane postavljen i nakon operacije. Primijetimo da $j$ mora biti jedini posebni bit od $x$, jer postoji najviše jedan bit koji je jedinica i prije i poslije primjene operacije. Dakle moramo odabrati neki $i \le l$ takav da je $j$ najmanji bit $\gt l$ postavljen u $x$. To radi ako su svi bitovi u $[l, r]$ u $x$ nule i $j \gt r$.</p>
 ''',
-    'coach': [
-        (r'Što točno potez radi s binarnim zapisom broja $x$?',
-         r'''<p>Oduzimanje $2^i$ mijenja samo bitove od $i$ prema gore: ako je bit $i$ postavljen, on se ugasi i ništa drugo; inače „posudba” pretvori nule na pozicijama $i, \dots, j-1$ u jedinice i ugasi bit $j$, gdje je $j$ najniži postavljeni bit iznad $i$. XOR s $x$ zadrži točno promijenjene bitove: rezultat je <strong>blok jedinica $[i, j]$</strong> (u prvom slučaju $j = i$, tj. $2^i$). Rezultat je dakle uvijek blok $[i, j]$ gdje je $j$ postavljen u $x$, a $x$ nema postavljenih bitova strogo između $i$ i $j$; svi ostali bitovi od $x$ su izgubljeni.</p>'''),
-        (r'Koja je najveća moguća vrijednost ILI-ja i zašto ne veća?',
-         r'''<p>Blok $[i, j]$ nikad ne prelazi najviši bit $j$ od $x$, pa nijedan potez ne stvara bit iznad $k$ = najvišeg bita koji se pojavljuje u $B$: maksimum je $\le 2^{k+1} - 1$. S druge strane, dva poteza na elementu $x$ s bitom $k$ daju točno taj broj: $i = k$ daje $2^k$, a zatim $i = 0$ na $2^k$ daje blok $[0, k] = 2^{k+1} - 1$. Ostaje samo pitanje treba li $0$, $1$ ili $2$ poteza.</p>'''),
-        (r'Kad je dovoljan jedan potez?',
-         r'''<p>Neka su $l \le r$ najniži i najviši bit koji nedostaju u ILI-ju $O$. Jedan potez mijenja jedan element $x$ u blok $[i, j]$ koji mora sadržavati $l$ i $r$ ($i \le l$, $j \ge r + 1$), pa $x$ ne smije imati postavljene bitove u $[i, j-1] \supseteq [l, r]$ i mora imati neki bit iznad $r$. Uz to, bitove koje je jedino $x$ držao (posebne bitove) ne smijemo izgubiti — oni moraju ostati u bloku, a blok od bitova od $x$ zadržava samo $j$. Dakle: $x \ge 2^{r+1}$, $x$ nema bitova u $[l, r]$, i svaki posebni bit od $x$ jednak je $j$ (najnižem bitu od $x$ iznad $r$). Takav $x$ s potezom $i = l$ daje puni ILI.</p>'''),
-        (r'Kako to provjeriti brzo za $10^5$ upita?',
-         r'''<p>Podijelimo elemente na <em>posebne</em> (drže barem jedan bit sami) i ostale. Posebnih je u rasponu najviše $31$ — po jedan za svaki bit s brojem pojavljivanja $1$ — a nalazimo ih preko prefiksnih brojača bitova i tablice „prva pozicija $\ge i$ s bitom $b$”; svakog provjerimo izravno. Za neposebne treba samo znati postoji li u $[L, R]$ element s $x \ge 2^{r+1}$ i bez bitova u $[l, r]$; uvjet „bez bitova u $[l,r]$” znači da je najviši bit od $x$ koji je $\le r$ manji od $l$. Zato za svaki $r$ pozicije elemenata $\ge 2^{r+1}$ grupiramo po tom najvišem bitu; upit prebroji pozicije u $[L, R]$ u grupama s vrijednošću $\lt l$ binarnim pretraživanjem i oduzme posebne koji su ondje ubrojeni.</p>'''),
-    ],
     'tips': [
         r'''Operacije oblika $x \oplus (x - 2^i)$, $x \,\&\, (x-1)$, $x \oplus (x+1)$ i slične uvijek prvo „prevedi” u riječi: koje bitove mijenjaju i kako — gotovo uvijek ispadne blok uzastopnih bitova.''',
         r'''Kad je odgovor ograničen malom konstantom (ovdje $0$, $1$ ili $2$ poteza), zadatak se pretvara u niz odluka „je li moguće u $t$ poteza?”; najlakše granice dokaži prvo (maksimum i gornja ograda broja poteza), pa razradi jedini netrivijalni slučaj.''',
@@ -114,16 +104,6 @@ PROBLEMS = [
 <p>Potreban je oprez s vrijednostima blizu $M$, jer može biti optimalno dijeliti s vrijednošću većom od $M$. No zanima nas samo prvi višekratnik svakog cijelog broja koji premašuje $M$, pa možemo npr. računati $f(y)$ do $2M$ (nedostajuće cijene tretiramo kao $\infty$). Konačno, kako dijeljenje većim brojevima nije gore, $f(y)$ postavimo na sufiksni minimum $\min(f(y), f(y+1), \dots, f(M))$.</p>
 <p>Kad su sve vrijednosti $f(y)$ poznate, cijena da medijan bude $\le x$ računa se lako u $O(N)$: jednostavno zbrojimo $f\!\left(\left\lceil \frac{A_i+1}{x+1} \right\rceil\right)$ po svim relevantnim $A_i$.</p>
 ''',
-    'coach': [
-        (r'Kako pretvoriti „minimiziraj medijan” u pitanje na koje se lako odgovara?',
-         r'''<p>Medijan niza duljine $N = 2k+1$ je $\le x$ ako i samo ako je barem $k+1$ elemenata $\le x$. Svojstvo „medijan se može spustiti na $\le x$ uz cijenu $\le K$” je monotono u $x$ (što smijemo za $x$, smijemo i za $x+1$), pa binarno pretražujemo najmanji takav $x$. Preostaje: za fiksni $x$ izračunati <em>najmanju cijenu</em> da barem $k+1$ elemenata bude $\le x$.</p>'''),
-        (r'Koliko košta spustiti jedan element $A_i$ na $\le x$, i koje elemente spuštati?',
-         r'''<p>Niz dijeljenja $\lfloor\lfloor A/a\rfloor/b\rfloor = \lfloor A/(ab)\rfloor$ ponaša se kao jedno dijeljenje umnoškom; $\lfloor A_i / y \rfloor \le x \iff y \ge \lfloor A_i/(x+1) \rfloor + 1 =: y_i$. Dakle cijena za $A_i$ je $F(y_i)$, gdje je $F(y)$ najmanja cijena da umnožak djelitelja bude <em>barem</em> $y$. $F$ je neopadajuća, a $y_i$ raste s $A_i$, pa su najjeftiniji upravo $k+1$ najmanjih elemenata — njih spuštamo, sve ostale ne diramo.</p>'''),
-        (r'Kako izračunati $F(y)$ za sve $y$ odjednom?',
-         r'''<p>Prvo $cost_d \leftarrow \min(cost_d, \dots, cost_M)$: dijeljenje većim brojem nikad nije gore, pa „dijeljenje s $d$” smijemo tumačiti kao „dijeljenje s nekim $d' \ge d$ po najjeftinijoj cijeni”. Zatim $f(y)$ = najmanja cijena za umnožak <em>točno</em> $y$: $f(1) = 0$, i za svaki $y$ s konačnim $f(y)$ relaksiramo $f(yd) \leftarrow f(y) + cost_d$ za $d = 2, \dots, M$. To je sito: ukupno $\sum_y L/y = O(L \log L)$ koraka. Na kraju $F(y) = \min_{y' \ge y} f(y')$ sufiksnim minimumom.</p>'''),
-        (r'Do kojeg umnoška treba računati $f$ i zašto ne samo do $M$?',
-         r'''<p>Potrebni $y_i \le A_i + 1 \le M + 1$, ali optimalni umnožak može biti veći od $M$ (npr. $M = 5$, $y = 5$, jeftin samo djelitelj $3$: $3 \cdot 3 = 9$). Uzmimo optimalni multiskup djelitelja $d_1 \le \dots \le d_t$ umnoška $P \ge y$. Umnožak bez najvećeg, $P' = P/d_t$, je $\lt y$ (inače bismo izbacili $d_t$ i uštedjeli). Zamijenimo $d_t$ s $e = \lceil y/P' \rceil \le d_t$: nakon sufiksnog minimuma $cost_e \le cost_{d_t}$, pa cijena ne raste, a $P' e \lt y + P' \le 2M + 1$. Dakle uvijek postoji optimalni umnožak $\le 2M+1$ i dovoljno je računati $f$ do $L = 2M+2$.</p>'''),
-    ],
     'tips': [
         r'''„Minimiziraj $k$-tu statistiku (medijan, maksimum…) uz budžet” gotovo uvijek znači binarno pretraživanje po odgovoru i podzadatak „najmanja cijena da barem $k$ elemenata zadovolji prag”.''',
         r'''Cjelobrojna dijeljenja se slažu: $\lfloor\lfloor A/a\rfloor/b\rfloor = \lfloor A/(ab)\rfloor$. Niz operacija „podijeli” postaje jedna operacija s umnoškom, pa se cijene mogu računati DP-om po umnošku (sitom).''',
@@ -188,16 +168,6 @@ PROBLEMS = [
 <p>Budući da preklapajućih raspona može biti $O(N^2)$, u našem izrazu može biti $O(N^2)$ „ili” uvjeta. Da smanjimo broj implikacijskih bridova u 2-SAT grafu, možemo stvoriti pomoćne vrhove nalik segmentnom stablu, odgovorne za „segment” — kontinuirani raspon ispita sortiranih po vremenu početka ili završetka.</p>
 <p>Sada za svaki ispit, umjesto izravnih implikacijskih bridova prema svim ispitima koji se s njim preklapaju, dodajemo bridove prema $O(\log N)$ pomoćnih vrhova segmentnog stabla koji su odgovorni za raspone ispita koji počinju ili završavaju unutar raspona ovog ispita. To smanjuje broj bridova grafa na $O(N \log N)$, a ukupna vremenska složenost je također $O(N \log N)$.</p>
 ''',
-    'coach': [
-        (r'Kako zapisati sve što se traži kao logičke uvjete na odluke „idem / ne idem na ispit $i$”?',
-         r'''<p>Uvedimo $x_i$ = „prisustvujem ispitu $i$”. Uvjet za diplomu $(A, B)$ kaže $x_A \lor x_B$. Ograničenje rasporeda kaže da za svaki par ispita $X, Y$ koji se preklapaju vrijedi $\lnot x_X \lor \lnot x_Y$. Svaki uvjet je disjunkcija <em>dva</em> literala, a svi moraju vrijediti odjednom: to je 2-CNF, dakle 2-SAT, rješiv u linearnom vremenu preko implikacijskog grafa i jako povezanih komponenti.</p>'''),
-        (r'Zašto izravni 2-SAT ne prolazi i što točno treba smanjiti?',
-         r'''<p>Preklapajućih parova može biti $\Theta(N^2)$ (svi ispiti u istom trenutku), a svaki daje dvije implikacije: $10^{10}$ bridova. Klauzule s uvjetima su samo $M$; problem su isključivo klauzule preklapanja, i one imaju strukturu: sortiramo li ispite po početku, ispit $i$ preklapa se točno s ispitima čiji početak leži u $[S_i, E_i]$ — to je <em>kontinuirani raspon</em> pozicija u sortiranom redoslijedu (bez $i$ samog). Svaki preklapajući par uočava barem jedan od svoja dva ispita (onaj s ranijim početkom).</p>'''),
-        (r'Kako izraziti „$x_i \Rightarrow$ nitko iz raspona pozicija $[l, r]$ ne ide” s $O(\log N)$ klauzula?',
-         r'''<p>Pomoćnim varijablama nalik segmentnom stablu. Za svaki čvor $v$ stabla nad sortiranim ispitima uvedemo $U_v$ = „nitko iz raspona čvora $v$ ne prisustvuje”, s klauzulama $U_v \Rightarrow U_{\text{lijevo}}$, $U_v \Rightarrow U_{\text{desno}}$ i za list $U_{\text{list}(j)} \Rightarrow \lnot x_j$. Tada „$x_i \Rightarrow$ nitko iz $[l, r]$” zapišemo kao $x_i \Rightarrow U_v$ za $O(\log N)$ kanonskih čvorova koji pokrivaju $[l, r]$; implikacije se lančano spuštaju do listova. Ukupno $O(N \log N)$ klauzula.</p>'''),
-        (r'Zašto je proširena formula zadovoljiva točno kad je izvorna?',
-         r'''<p>Ako izvorna ima rješenje, postavimo $U_v$ istinitim točno kad nitko iz raspona $v$ ne ide: sve pomoćne klauzule vrijede (podskup od „nitko” je „nitko”; ako $x_i$ vrijedi, svi iz njegova raspona se s njim preklapaju pa ne idu). Obratno, iz rješenja proširene formule slijede sve izvorne klauzule preklapanja: za preklapajući par $(i, j)$ u kojem $i$ vidi $j$, $x_i \Rightarrow U_v \Rightarrow \dots \Rightarrow U_{\text{list}(j)} \Rightarrow \lnot x_j$. Pomoćne varijable ne dodaju nova ograničenja na $x$.</p>'''),
-    ],
     'tips': [
         r'''Kad su svi uvjeti oblika „barem jedno od dvoje” ili „ne oboje” — to je 2-SAT. Prepoznaj ga i onda razmišljaj samo o broju klauzula.''',
         r'''Klauzula od jedne varijable prema <em>rasponu</em> varijabli (u nekom sortiranom poretku) standardno se komprimira pomoćnim varijablama segmentnog stabla: $O(\log N)$ implikacija umjesto $O(N)$. Isti trik radi za bridove grafa općenito („segment tree graph”).''',
@@ -277,16 +247,6 @@ PROBLEMS = [
 <p>U svakoj iteraciji dodajemo točno jedan vrh u $S$, pa je $|S|$ jednak broju iteracija. U svakoj iteraciji uklanjamo iz stabla barem $\lceil \sqrt N \rceil$ vrhova. Kako vrhova ima samo $N$, iteracija može biti najviše $\lceil \sqrt N \rceil$. Stoga je $|S| \le \lceil \sqrt N \rceil$, pa je $S$ valjan podskup.</p>
 <p>Naivno izvođenje gornjeg algoritma daje složenost $O(N \sqrt N)$, ali može se optimizirati ako predračunamo dubine svih vrhova i stavimo ih u skup. Budući da trebamo i DSU za razapinjuće stablo, konačna vremenska složenost je $O(N \log N + (N + M) \cdot \alpha(N))$, a prostorna $O(N)$. Postoji i alternativno rješenje složenosti $O((N + M) \cdot \alpha(N))$ s jednim DFS-om nakon dobivanja razapinjućeg stabla.</p>
 ''',
-    'coach': [
-        (r'Zašto smijemo zaboraviti većinu bridova i raditi na razapinjućem stablu?',
-         r'''<p>Za razapinjuće stablo $T$ grafa $G$ svaki put u $T$ je i put u $G$, pa je $\mathrm{dist}_G(u,v) \le \mathrm{dist}_T(u,v)$. Ako nađemo $S$ koji u stablu pokriva svaki vrh unutar udaljenosti $s = \lceil\sqrt N\rceil$, isti $S$ pokriva i graf. Stabla su ugodnija: imaju korijen, dubinu, podstabla — sve što treba za pohlepni argument. Stablo dobivamo jednim BFS-om.</p>'''),
-        (r'Koji je vrh „najhitnije” pokriti i tko ga najbolje pokriva?',
-         r'''<p>Najdublji nepokriveni list $v$. Njegov pokrivač mora biti na udaljenosti $\le s$; najkorisniji izbor je predak $a$ točno $s$ razina iznad $v$ (ili korijen ako je $v$ pliće), jer je „najviši” dopušteni vrh pa pokriva najveće podstablo. Ključno: <em>svaki</em> vrh $u$ u podstablu od $a$ udaljen je od $a$ za najviše $s$ — dubina od $u$ ne prelazi dubinu od $v$ (v je najdublji), a $\mathrm{depth}(v) - \mathrm{depth}(a) = s$. Dakle dodavanjem $a$ u $S$ cijelo podstablo od $a$ je pokriveno i smijemo ga odrezati.</p>'''),
-        (r'Zašto se to ne dogodi više od $\lceil\sqrt N\rceil$ puta?',
-         r'''<p>Svaki put kad dodamo vrh $a \ne$ korijen, odrežemo njegovo podstablo koje sadrži cijeli put $v \to a$, dakle barem $s + 1$ vrhova koji do tada nisu bili odrezani. Odrezani skupovi su disjunktni, pa je takvih koraka najviše $\lfloor N/(s+1) \rfloor$. Na kraju eventualno dodamo korijen. Kako je $N \le s^2$, vrijedi $\lfloor N/(s+1)\rfloor + 1 \le \lfloor s^2/(s+1)\rfloor + 1 \le (s - 1) + 1 = s$. Odgovor $-1$ dakle nikad ne treba.</p>'''),
-        (r'Kako to izvesti u linearnom vremenu bez stalnog traženja najdubljeg lista?',
-         r'''<p>Obradimo vrhove od najdubljih prema korijenu (obrnuti BFS redoslijed) i za svaki vrh $x$ računamo $h(x)$ = udaljenost do najdaljeg <em>još nepokrivenog</em> vrha u njegovu podstablu ($h = 0$ ako je jedini takav sam $x$, $-1$ ako ga nema). Kad $h(x)$ dosegne $s$, stavimo $x$ u $S$ i označimo podstablo odrezanim ($h(x) \leftarrow -1$). Roditelj dobiva $h(p) = \max(h(p), h(x) + 1)$. To je isti pohlepni postupak: vrh $x$ postaje centar točno kad je predak na udaljenosti $s$ najdubljeg nepokrivenog lista. Na kraju, ako je $h(\text{korijen}) \ge 0$, dodamo korijen.</p>'''),
-    ],
     'tips': [
         r'''Kad uvjet zadatka govori o udaljenostima u grafu i traži se <em>pokrivanje</em>, često smiješ prijeći na razapinjuće stablo — udaljenosti u stablu su gornje ograde za udaljenosti u grafu, a stablo ima strukturu (dubina, podstabla) koja omogućuje pohlepu i indukciju.''',
         r'''Granica oblika $\sqrt N$ gotovo uvijek dolazi iz argumenta „svaki korak troši barem $\sqrt N$ objekata, a objekata je $N$” — kad je vidiš, traži što se u svakom koraku nepovratno troši.''',
@@ -355,16 +315,6 @@ PROBLEMS = [
 <p>Konačno, sve $S_i$ stavimo u trie i pomoću niza $cost$ nađemo najmanji broj poteza za formiranje svakog prefiksa. To nam ujedno daje vrijednosti $c(x, y)$ koje trebamo za početni DP, jer su jedini relevantni stringovi koje možemo formirati kombinacije prefiksa stringova $S_i$.</p>
 <p>Složenost je $O\!\left(K\sqrt{\sum|S_i|} + 26 \cdot \sum |S_i| + |T|^2\right)$. Napomena: zbroj $K$ preko testova nije ograničen, pa bi $O(K^2)$ po testu prekoračilo vremensko ograničenje.</p>
 ''',
-    'coach': [
-        (r'Kako izgleda konačni string $T$ u odnosu na pritisnute tipke?',
-         r'''<p>Backspace briše samo s kraja, pa ako je neki znak dodanog stringa $S$ preživio, preživjeli su i svi znakovi ispred njega iz istog $S$. Dakle od svakog pritiska preživi <em>prefiks</em> (možda prazan) i $T = P_1 P_2 \cdots P_b$, gdje su $P_j$ neprazni prefiksi pritisnutih stringova, u redoslijedu pritisaka. Pritisci s praznim preživjelim prefiksom su „smeće” koje služi samo za poravnanje brisanja.</p>'''),
-        (r'Što se mora dogoditi između pritiska koji daje $P_j$ i pritiska koji daje $P_{j+1}$?',
-         r'''<p>U trenutku pritiska za $P_{j+1}$ string mora biti točno $P_1 \cdots P_j$: sve što bi stajalo iza $P_j$ ostalo bi između $P_j$ i $P_{j+1}$, a brisanje toga poslije bi prvo uništilo $P_{j+1}$. Zato se rad dijeli na neovisne blokove: pritisni $S$ (cijena $1$), pa obriši točno višak $x = |S| - |P_j|$ znakova uz eventualno dodavanje smeća. Cijena bloka je $1 + cost(x)$, gdje $cost(x)$ ovisi samo o $x$, ne o tome što je ispred.</p>'''),
-        (r'Kako izračunati $cost(x)$, najmanji broj poteza da se obriše točno $x$ zadnjih znakova?',
-         r'''<p>Ako je $x \ge K$, backspace odmah: $cost(x) = 1 + cost(x-K)$ (backspace se može pomaknuti ispred svih dodavanja bez promjene broja poteza). Ako je $0 \lt x \lt K$, backspace bi zagrizao u sačuvani dio ili ne bi radio ništa, pa moramo dodati neki string; važna je samo njegova duljina $L$: $cost(x) = 1 + \min_L cost(x+L)$. Slijedi $cost(x) = \lfloor x/K \rfloor + cost(x \bmod K)$, a za ostatke $r \lt K$ dobivamo najkraći put u grafu na $K$ vrhova s bridovima $r \to (r+L) \bmod K$ težine $1 + \lfloor (r+L)/K \rfloor$ do cilja $0$. Različitih duljina $L$ je $O(\sqrt{\sum|S_i|})$, pa Dijkstra ima $O(K\sqrt{\sum|S_i|})$ bridova.</p>'''),
-        (r'Kako za svaki podstring $T[i..i+l)$ brzo naći najjeftiniji $S$ kojemu je on prefiks?',
-         r'''<p>Trie svih $S_i$: čvor $u$ na dubini $l$ predstavlja prefiks, a $val[u] = \min_{S \text{ kroz } u} cost(|S| - l)$ računamo hodajući svakim $S$ kroz njegove čvorove — ukupno $\sum |S_i|$ koraka. Zatim $dp[i+l] = \min(dp[i] + 1 + val[u])$ gdje $u$ dobivamo hodanjem trie-om po $T$ od pozicije $i$; hodanje staje kad slovo ne postoji. Kako je $\sum |T| \le 5000$, $O(|T|^2)$ prijelaza je zanemarivo.</p>'''),
-    ],
     'tips': [
         r'''Operacije „dodaj na kraj / briši s kraja” daju stogovnu strukturu: od svakog dodavanja preživi prefiks, a konačni string je konkatenacija takvih prefiksa. To odmah sugerira DP po prefiksima cilja.''',
         r'''Kad cijena nekog koraka ovisi o brojevima do $K$ preko „zbroj modulo $K$”, radi se o najkraćem putu na ostacima — Dijkstra ili BFS po $K$ vrhova, a ne DP kvadratne složenosti.''',
@@ -427,14 +377,6 @@ PROBLEMS = [
     'solution': r'''
 <p>Postoji mnogo valjanih rješenja. Jedno je odabrati $a = b$ i zatim provjeriti zadovoljava li dane LIS uvjete. Može se dokazati da, ako je odgovor <code>YES</code>, tada i $a = b$ zadovoljava uvjete.</p>
 ''',
-    'coach': [
-        (r'Kako se duljina najduljeg strogo rastućeg podniza može promijeniti kad nizu dodamo jedan element?',
-         r'''<p>Ne može pasti (svaki rastući podniz prefiksa ostaje rastući podniz duljeg prefiksa) i ne može porasti za više od $1$ (iz rastućeg podniza duljine $b_{i+1}$ koji koristi novi element izbacimo taj element i dobijemo rastući podniz prefiksa $[1..i]$ duljine $b_{i+1}-1 \le b_i$). Uz $b_1 = 1$ to daje nužan uvjet: $b_1 = 1$ i $b_{i+1} - b_i \in \{0, 1\}$ za svaki $i$.</p>'''),
-        (r'Je li taj nužan uvjet i dovoljan, tj. možemo li za svaki takav $b$ naći niz $a$?',
-         r'''<p>Da, i to gotovo besplatno: probajmo $a = b$. Niz $b$ je tada neopadajući i na prefiksu $[1..i]$ poprima točno vrijednosti $1, 2, \dots, b_i$ (kreće od $1$ i raste u koracima po $1$). Strogo rastući podniz neopadajućeg niza ne može dvaput uzeti istu vrijednost, pa ima najviše $b_i$ članova; a podniz koji uzme prvo pojavljivanje svake vrijednosti $1, \dots, b_i$ ima točno $b_i$ članova. Dakle LIS prefiksa je $b_i$.</p>'''),
-        (r'Zašto u kodu ipak isplati izravno provjeriti LIS svakog prefiksa od $a = b$?',
-         r'''<p>Jer time uvjet „$b$ je valjan” i konstrukciju provjeravamo istim kodom: ako $a = b$ zadovoljava uvjete, odgovor je <code>YES</code>; ako ne, po prethodnom koraku nikakav $a$ ne postoji, pa je odgovor <code>NO</code>. Uz $n \le 10$ provjera u $O(n^2)$ je zanemariva, a štiti od pogreške u ručnom zapisu uvjeta.</p>'''),
-    ],
     'tips': [
         r'''Kad se traži niz s zadanim „prefiksnim statistikama” (LIS, maksimum, broj inverzija…), prvo odredi kako se statistika može promijeniti dodavanjem jednog elementa — to odmah daje nužne uvjete i često sugerira konstrukciju.''',
         r'''Najjednostavniji kandidat (ovdje $a = b$) često je i ispravan; prije traženja pametne konstrukcije provjeri trivijalne.''',
@@ -493,16 +435,6 @@ PROBLEMS = [
 <p>Također $f(0) = 1$ i $f(n) = c\sum_{k=0}^{n-1} g(k)\,f(n-1-k)$ za $n \ge 1$. Stoga $F(x) - 1 = c\,x\,G(x)\,F(x)$, tj. $F(x) = \dfrac{1}{1 - c\,x\,G(x)}$.</p>
 <p>Dakle $F(x) = \dfrac{1}{1 - \frac{c}{2(c-1)}\left(1 - \sqrt{1 - 4(c-1)x}\right)}$, što se može preurediti u oblik $\dfrac{\alpha + \beta\sqrt{1 - \gamma x}}{1 - \delta x}$ za neke konstante $\alpha, \beta, \gamma, \delta$. Razvoj toga daje formulu složenosti $O(n)$.</p>
 ''',
-    'coach': [
-        (r'Kako prepoznati savršen string bez traženja podjele na parove?',
-         r'''<p>U svakoj podjeli bez ispreplitanja postoji par susjednih indeksa $(i, i+1)$: uzmi par $(i, j)$ s najmanjim $j - i$; svaki $k$ strogo između bio bi sparen s nekim izvan $(i, j)$, što je ispreplitanje, ili unutar, što proturječi minimalnosti. Dalje, ako su $S[i] = S[i+1]$ susjedni jednaki znakovi, oni se <em>smiju</em> spariti međusobno: ako su bili spareni s $i'$ i $j'$, zamjena za $(i, i+1), (i', j')$ opet je bez ispreplitanja (provjera slučajeva). Zato je string savršen ako i samo ako ga redukcija stogom — skini vrh kad je jednak trenutnom znaku, inače stavi — svede na prazan stog.</p>'''),
-        (r'Koja je prirodna rekurzija za takve „zagradne” strukture?',
-         r'''<p>Rastav po <em>prvom povratku</em> stoga na početnu razinu, kao za Catalanove brojeve. Neka $g(k)$ broji stringove duljine $2k$ koji, obrađeni nad stogom čiji je vrh $a$, nikad ne skidaju $a$ i završavaju s istim stogom; $g(0) = 1$, a za $k \ge 1$ prvi znak je $b \ne a$ ($c - 1$ izbora), skida se na poziciji $2j + 2$ uz unutrašnjost $g(j)$ i ostatak $g(k - 1 - j)$: $g(k) = (c-1)\sum_j g(j)\,g(k-1-j)$. Slično $f(n) = c\sum_j g(j)\,f(n-1-j)$ za sve savršene stringove (prvi znak slobodan).</p>'''),
-        (r'Kako od rekurzija konvolucijskog tipa doći do formule u $O(n)$?',
-         r'''<p>Konvolucije su umnošci funkcija izvodnica: $G = 1 + (c-1)xG^2$ i $F = 1 + cxGF$. Prva je kvadratna, $G = \frac{1 - \sqrt{1 - 4(c-1)x}}{2(c-1)x}$; uvrštavanjem u $F = 1/(1 - cxG)$ i racionalizacijom dobivamo $F(x) = \dfrac{(2-c) + c\sqrt{1-4(c-1)x}}{2(1 - c^2x)}$. Korijen razvijamo poznatim redom $\sqrt{1-4y} = 1 - 2\sum_{k\ge1} \mathrm{Cat}(k-1) y^k$, a $1/(1-c^2x)$ je geometrijski red; koeficijent uz $x^n$ je konačna suma.</p>'''),
-        (r'Kako izračunati $10^7$ Catalanovih brojeva modulo prost broj dovoljno brzo?',
-         r'''<p>Iterativno: $\mathrm{Cat}(k) = \mathrm{Cat}(k-1)\cdot\frac{2(2k-1)}{k+1}$, a inverze $1, \dots, 10^7 + 1$ predračunamo linearno formulom $inv[i] = -\lfloor p/i \rfloor \cdot inv[p \bmod i]$. Uz $\sum n \le 10^7$ svaki test košta $O(n)$ množenja, bez ikakvog logaritma u petlji.</p>'''),
-    ],
     'tips': [
         r'''Uvjet „parovi se ne isprepliću” = zagradna struktura; uvijek postoji „najuži” par, koji je susjedan. To daje redukciju stogom i rekurzije Catalanova tipa (rastav po prvom povratku na početnu razinu).''',
         r'''Rekurzija oblika $a_n = \sum_k b_k a_{n-1-k}$ je umnožak funkcija izvodnica; kvadratna jednadžba za $G$ rješava se korijenom, a $\sqrt{1-4y}$ ima poznat razvoj preko Catalanovih brojeva.''',
@@ -572,16 +504,6 @@ PROBLEMS = [
 <p>Ako je $S_x = z$, želimo osigurati da je $x$ jedini vrh koji dobije $z$ glasova, a svi ostali dobiju $\lt z$. Prvo nađemo vrijednosti $f_{z-1,y}$ za sve $y$; pri tome smo koristili uvjet da svaki vrh može dobiti najviše $z-1$ glasova. Treba jedna mala promjena: kakve su nove $f$-vrijednosti ako se ta granica za vrh $x$ podigne sa $z-1$ na $z$? Dakle želimo vidjeti promjenu $f$-vrijednosti ako $f_{z-1,x}$ (točnije njegov dio „preljeva” $\max(0, \cdot)$, koji je zbog $S_x = z$ najviše $1$) postavimo na $0$.</p>
 <p>Ako neki predak $y$ od $x$ (uključujući sam $x$) ima preljev $0$, tada $x$ ne može biti jedini pobjednik, jer se $f$-vrijednosti predaka od $y$ — a time ni korijena — ne mogu promijeniti. Inače je preljev u $x$ jednak $1$ i $f$-vrijednosti predaka od $x$ možemo smanjiti za najviše $1$; dakle mora biti i $f_{z-1,1} = 1$.</p>
 ''',
-    'coach': [
-        (r'Koje je jednostavnije pitanje od „može li $x$ biti jedini pobjednik”?',
-         r'''<p>„Postoji li glasanje u kojem nitko ne dobije više od $t$ glasova?” To je pitanje o kapacitetima i monotono je u $t$. Na stablu ga rješava pohlepni DP odozdo: $f_t(x)$ = najmanji broj glasova koji iz podstabla od $x$ <em>moraju</em> otići strogim precima od $x$. Djeca su neovisna, $x$ upije najviše $t$ dolaznih glasova, ostatak i vlastiti glas od $x$ idu gore: $f_t(x) = [x \ne 1] + \max(0, \sum_{y} f_t(y) - t)$. Glasanje postoji ako i samo ako $f_t(1) = 0$. Najmanji takav $t$ zovemo $z$ i nalazimo ga binarnim pretraživanjem.</p>'''),
-        (r'Što $z$ govori o pobjedniku, i koje vrhove odmah možemo razvrstati?',
-         r'''<p>U svakom glasanju netko dobije $\ge z$ glasova, a postoji glasanje s maksimumom točno $z$. Vrh $x$ može dobiti najviše $S_x$ glasova (broj strogih potomaka). Ako je $S_x \lt z$, $x$ ne može biti jedini pobjednik. Ako je $S_x \gt z$, uzmemo glasanje s maksimumom $z$ i sve potomke od $x$ preusmjerimo na $x$: $x$ ima $S_x \gt z$, a ostali nisu dobili ništa novo — $x$ pobjeđuje. Ostaje granični slučaj $S_x = z$.</p>'''),
-        (r'Što točno mora vrijediti kad je $S_x = z$?',
-         r'''<p>Svi potomci od $x$ glasaju za $x$ (inače $x$ ima $\lt z$), a svi ostali vrhovi smiju dobiti najviše $z - 1$. To je isti problem s kapacitetima kao prije, samo s kapacitetom $z - 1$ svugdje osim u $x$, gdje je $z$. Vrijednosti $f_{z-1}$ mijenjaju se samo na putu od $x$ do korijena, pa gledamo kako se promjena širi.</p>'''),
-        (r'Kako se povećanje kapaciteta u $x$ za $1$ odražava na $f$ predaka?',
-         r'''<p>Označimo $e(y) = \max(0, \sum_{\text{djeca}} f_{z-1} - (z-1))$ „višak” u $y$. Kako je $\sum_{\text{djeca}} f \le S_x = z$, u $x$ je $e(x) \le 1$ i s kapacitetom $z$ višak postaje $0$: $f(x)$ padne za $e(x)$. Ako je $e(x) = 0$, ništa se ne mijenja i $f_{z-1}(1) \ge 1$ ostaje — nemoguće. Ako je $e(x) = 1$, smanjenje za $1$ putuje prema korijenu: roditelj $p$ prenosi smanjenje točno ako je $e(p) \ge 1$ (inače ga $\max(0, \cdot)$ proguta). Dakle uvjet je: $e(y) \ge 1$ za sve $y$ na putu od $x$ do korijena i $f_{z-1}(1) = 1$ (smanjenje za $1$ mora korijen spustiti na $0$).</p>'''),
-    ],
     'tips': [
         r'''„Može li $x$ biti strogi maksimum?” razdvoji na „koliki je najmanji mogući maksimum $z$” (binarno pretraživanje + provjera izvedivosti) i „može li $x$ premašiti / točno dostići $z$”.''',
         r'''Provjera izvedivosti s kapacitetima na stablu gotovo je uvijek pohlepni DP odozdo: svako podstablo izvozi najmanje što mora, jer upijanje bliže izvoru nikad ne šteti.''',
@@ -656,18 +578,6 @@ PROBLEMS = [
 <p>Na kraju sweepa imamo nekoliko povezanih komponenata kružnica, određenih disjunktnim intervalima duž $x$-osi. Da sve povežemo, crtamo dužine od lijevog kraja jednog intervala do desnog kraja prethodnog; one očito ne sijeku vertikalne dužine stvorene tijekom sweepa.</p>
 <p>Neke vertikalne dužine mogle bi imati negativne $x$-koordinate; no sve ih se može pomaknuti na $x = 0$ bez gubitka povezanosti (ponovno pazeći da se ne preklapaju), jer sve kružnice imaju desne krajeve s pozitivnim $x$-koordinatama.</p>
 ''',
-    'coach': [
-        (r'Postoji li uopće ulaz s odgovorom <code>NO</code>?',
-         r'''<p>Ne — pokazat ćemo konstrukciju koja uvijek uspijeva, pa je odgovor uvijek <code>YES</code>. Ključ je da su diskovi disjunktni: između svaka dva „susjedna” diska postoji prazan prostor kroz koji se dužina može provući ne dodirujući ništa treće. Treba samo odabrati poredak u kojem se „susjedstvo” lako određuje.</p>'''),
-        (r'Koji poredak diskova čini „tko je kome susjed” jednodimenzionalnim pitanjem?',
-         r'''<p>Sweep vertikalnim pravcem $x = X$. Disk je <em>aktivan</em> dok pravac prolazi kroz njega ($x_i - r_i \le X \le x_i + r_i$); tada ga pravac siječe u tetivi sa središtem u $(X, y_i)$. Tetive aktivnih diskova su disjunktne (diskovi su), pa su na pravcu potpuno uređene, i to isto kao njihova središta po $y$: ako je tetiva $A$ ispod tetive $B$, onda je i $y_A \lt y_B$. Dakle skup aktivnih diskova, sortiran po $y_i$ u <code>std::set</code>, u svakom trenutku daje geometrijski poredak duž pravca.</p>'''),
-        (r'Gdje nacrtati dužinu kad se novi disk pojavi, tako da sigurno ne dira ništa drugo?',
-         r'''<p>Na samom pravcu $x = X$ ulaska: vertikalna dužina od $(X, y_u)$ do $(X, y_v)$ gdje su $u$ i $v$ susjedi u poretku aktivnih. Obje krajnje točke su unutar (ili na rubu) svojih diskova, a između tetiva $u$ i $v$ nema tetive trećeg aktivnog diska (susjedi su), dok neaktivni diskovi pravac uopće ne sijeku. Dužina dira točno dva diska. Dvije vertikalne dužine na istom $X$ spajaju različite susjedne parove pa dijele najviše krajnju točku; na različitim $X$ se ne mogu ni dodirnuti.</p>'''),
-        (r'Što ostaje nespojeno i kako to spojiti bez presijecanja?',
-         r'''<p>Svaki novi disk spoji se na barem jedan već aktivan disk, ako takav postoji; kad se pravac nađe u praznini (nijedan aktivan disk), počinje nova komponenta. Komponente su intervali unije $x$-projekcija diskova. Susjedne komponente spajamo dužinom od najdesnije točke lijeve komponente $(x_j + r_j, y_j)$ do najljevije točke desne $(x_k - r_k, y_k)$: ona prolazi kroz $x$-prazninu bez diskova i bez vertikalnih dužina, a krajnje točke dira samo s diskovima $j, k$ i eventualno kao zajednički kraj s vertikalnim dužinama na $x = x_k - r_k$. Brojanje: $n - (\text{broj komponenata}) + (\text{broj komponenata} - 1) = n - 1$.</p>'''),
-        (r'Kako osigurati koordinate u $[0, 10^9]$ kad diskovi mogu stršati izvan tog kvadrata?',
-         r'''<p>Koristimo samo apscise ulaska $\max(0, x_i - r_i)$ i ordinate središta $y_i$, sve u $[0, 10^9]$. Za disk koji strši lijevo od $0$ „ulazak” pomaknemo na $X = 0$: pravac $x = 0$ i dalje ga siječe. Spojnica komponenata počinje u $x_j + r_j$, što bi moglo biti $\gt 10^9$ — ali iza nje počinje druga komponenta u $x_k - r_k \le x_k \le 10^9$, pa je $x_j + r_j \lt x_k - r_k \le 10^9$ automatski.</p>'''),
-    ],
     'tips': [
         r'''Kod konstruktivnih geometrijskih zadataka s disjunktnim objektima traži poredak u kojem se „susjed” definira jednodimenzionalno — sweep po jednoj koordinati uz uređeni skup aktivnih objekata.''',
         r'''Ključna lema sweepa: presjeci disjunktnih konveksnih likova s istim pravcem su disjunktni intervali čiji poredak odgovara poretku središta, i ne mijenja se dok su oba lika aktivna. Zato je <code>std::set</code> po fiksnom ključu (koordinata središta) ispravan.''',
@@ -738,16 +648,6 @@ PROBLEMS = [
 <p>Sada još treba ukloniti doprinos svih $1 \le i \lt p$, $1 \le d \le t$ s $i + 2d \ge p$. Formiramo novi niz $A$ duljine $4t$, gdje je $A_{2t-i} = g_{p-i}$ za $1 \le i \le 2t$ i $A_{2t+i} = g_i$ za $0 \le i \lt 2t$. U tom nizu treba naći zbroj $A_i A_{i+d} + A_{i+d} A_{i+2d} + A_{i+2d} A_i + 1$ po svim $i$ i $d$ koji zadovoljavaju $0 \le i \lt 2t$, $2t \le i + 2d \lt 4t$. To se može u $O(t)$ pomoću prefiksnih i sufiksnih zbrojeva pohranjenih zasebno za neparne i parne indekse.</p>
 <p>Ukupna vremenska složenost je $O(t \log p)$, za računanje niza $A$.</p>
 ''',
-    'coach': [
-        (r'Kako uvjet „$w_i = w_j = w_k$” pretvoriti u algebru s kojom se može računati?',
-         r'''<p>Znak $w_x$ je Legendreov simbol $g_x = \left(\frac{x}{p}\right) = x^{(p-1)/2} \bmod p \in \{-1, 1\}$ (uz $g_0 = 0$). Za tri vrijednosti $a, b, c \in \{\pm 1\}$ izraz $ab + bc + ca + 1$ jednak je $4$ ako su sve tri jednake, a $0$ inače. Dakle broj „monokromatskih” trojki s razlikom $d$ je $\frac14\sum_i (g_i g_{i+d} + g_{i+d} g_{i+2d} + g_{i+2d} g_i + 1)$ — zbroj umnožaka Legendreovih simbola, a o njima se puno zna.</p>'''),
-        (r'Što znamo o $\sum_{i} \left(\frac{i}{p}\right)\left(\frac{i+d}{p}\right)$ po svim ostacima $i$?',
-         r'''<p>Za $d \not\equiv 0$ taj je zbroj točno $-1$: za $i \ne 0$ vrijedi $\left(\frac{i(i+d)}{p}\right) = \left(\frac{i^2}{p}\right)\left(\frac{1 + d i^{-1}}{p}\right) = \left(\frac{1 + d i^{-1}}{p}\right)$, a $1 + d i^{-1}$ prolazi svim ostacima osim $1$; zbroj svih simbola je $0$, pa ostaje $-\left(\frac{1}{p}\right) = -1$. To omogućuje da se ciklički zbroj po svim $i = 1, \dots, p-1$ (indeksi modulo $p$) izračuna bez gledanja stringa: $4\cdot\text{total}_d = (p-1) - 1 - 1 - (1 + g_d g_{2d}) = p - 4 - g_d g_{2d}$.</p>'''),
-        (r'Ciklički zbroj broji i „omotane” trojke; koliko ih je i gdje se nalaze?',
-         r'''<p>Omotane su one s $i + 2d \ge p$, tj. $i \in [p - 2d, p - 1]$: za svaki $d$ točno $2d$ vrijednosti, ukupno $O(t^2)$ članova — previše za izravno brojanje, ali svi indeksi koji se pojavljuju leže u prozoru $g_{p-2t}, \dots, g_{p-1}, g_0, \dots, g_{2t}$ od $4t + 1$ vrijednosti. Uz $g_{p-i} = g_{-1}\, g_i$ i $g_{-1} = (-1)^{(p-1)/2}$ cijeli prozor računamo iz $g_1, \dots, g_{2t}$.</p>'''),
-        (r'Kako dvostruku sumu po $(d, i)$ svesti na linearno vrijeme?',
-         r'''<p>Svaki od tri umnoška $A_a A_{a+d}$, $A_{a+d}A_{a+2d}$, $A_a A_{a+2d}$ fiksiramo po većem indeksu: skup dopuštenih manjih indeksa je tada interval (za $A_a A_{a+2d}$ još i s uvjetom parnosti, jer $a \equiv a + 2d \pmod 2$). Intervalne zbrojeve daju prefiksne sume, odvojeno za parne i neparne indekse, pa je sve $O(t)$ po testu; jedini logaritam je računanje Legendreovih simbola Jacobijevim algoritmom, $O(t \log p)$.</p>'''),
-    ],
     'tips': [
         r'''Indikator „sve tri vrijednosti $\pm1$ jednake” je $(ab + bc + ca + 1)/4$; općenito, zamjena indikatora polinomom u $\pm1$ varijablama pretvara brojanje u zbroj korelacija.''',
         r'''Zbroj $\sum_i \left(\frac{i(i+d)}{p}\right) = -1$ (za $p \nmid d$) standardna je činjenica o Legendreovom simbolu; pamti trik množenja s $\left(\frac{i^{-2}}{p}\right) = 1$.''',
@@ -814,14 +714,6 @@ PROBLEMS = [
 <p>Promotrimo brojeve oblika $d \times (a_0 + a_1 \times 2^6 + a_2 \times 2^{12})$, gdje je svaki $a_i$ jednak $0$ ili $1$. To su brojevi kojima su bitovi $0 \dots 5$ jednaki ili $0$ ili $d$; isto tako bitovi $6 \dots 11$ jednaki su ili $0$ ili $d$, a isto vrijedi i za bitove $12 \dots 17$.</p>
 <p>Za izbore $a_0, a_1, a_2$ postoji $8$ takvih brojeva, a za svaku kockicu možemo odabrati bilo kojih $6$ od njih.</p>
 ''',
-    'coach': [
-        (r'Zašto je XOR „nezgodan” za djeljivost i kako ga možemo ukrotiti?',
-         r'''<p>Djeljivost s $d$ svojstvo je zbroja s prijenosom, a XOR nema prijenosa među bitovima — općenito XOR dvaju višekratnika od $d$ nije višekratnik od $d$ (npr. $3 \oplus 6 = 5$). Nema smisla tražiti proizvoljne višekratnike; tražimo <em>podskup</em> višekratnika od $d$ koji je <strong>zatvoren na XOR</strong>. Ako svaka strana svake kockice pripada takvom skupu, XOR bilo kojeg izbora strana opet je u skupu, dakle djeljiv s $d$.</p>'''),
-        (r'Koji skup višekratnika od $d$ je zatvoren na XOR?',
-         r'''<p>Bitovi ne međudjeluju u XOR-u, pa razmišljamo po disjunktnim blokovima bitova. Kako je $d \le 60 \lt 64 = 2^6$, zapis od $d$ stane u $6$ bitova. Uzmimo brojeve kojima je svaki od blokova bitova $[0,5]$, $[6,11]$, $[12,17]$ ili sav $0$ ili točno kopija od $d$: to su $d\,(a_0 + a_1 2^6 + a_2 2^{12})$ uz $a_i \in \{0,1\}$. XOR više takvih brojeva računa se blok po blok, a u bloku XOR-amo kopije od $d$ i nule: rezultat je $d$ (neparno kopija) ili $0$. Rezultat je opet istog oblika, a svaki takav broj je $d$ puta cijeli broj.</p>'''),
-        (r'Ima li dovoljno takvih brojeva i staju li u ograničenja?',
-         r'''<p>Trojki $(a_0, a_1, a_2)$ ima $2^3 = 8$, a treba $6$ različitih po kockici — dovoljno (zato tri bloka, a ne dva: s dva bloka imali bismo samo $4$ broja). Najveći je $d(1 + 64 + 4096) = 4161 d \le 249\,660 \le 10^6$. Sve kockice mogu biti jednake; ispis je $O(n)$.</p>'''),
-    ],
     'tips': [
         r'''Kad kombiniraš XOR i djeljivost (ili zbroj i XOR), traži skup <em>zatvoren</em> na operaciju: podijeli bitove u disjunktne blokove tako da se svaki blok ponaša neovisno, i u svaki blok upiši samo $0$ ili jednu fiksnu vrijednost.''',
         r'''Provjeri veličinu skupa koji konstruiraš prije nego ga fiksiraš: ovdje treba $\ge 6$ elemenata, pa su nužna barem $3$ bloka ($2^3 = 8$), ali i gornja granica $10^6$ ograničava broj blokova.''',
@@ -879,18 +771,6 @@ PROBLEMS = [
 <li>Ako je na potezu drugi igrač, on gubi ako i samo ako sve hrpe imaju po jedan kamenčić i $N \equiv 0 \pmod 3$.</li>
 </ul>
 ''',
-    'coach': [
-        (r'Koji je najjednostavniji netrivijalni slučaj kojim možemo početi?',
-         r'''<p>Sve hrpe imaju po jedan kamenčić. Tada nema izbora: Sprague uzima jedan kamenčić, Grundy dva (ili jedan, ako je to sve što ostaje). U jednom krugu nestaju $3$ kamenčića, pa ishod ovisi samo o $N \bmod 3$: $N = 1$ — Sprague uzima posljednji; $N = 2, 3$ — Grundy uzima ostatak; $N = 4$ — nakon $1 + 2$ ostaje $1$ za Spraguea. Dakle Sprague (na potezu) pobjeđuje ako i samo ako $N \equiv 1 \pmod 3$, a Grundy (na potezu) gubi ako i samo ako $N \equiv 0 \pmod 3$.</p>'''),
-        (r'Koja veličina razlikuje „prisiljene” pozicije od onih s izborom?',
-         r'''<p>Broj $k$ hrpa s više od jednog kamenčića. Dok je $k \ge 1$, igrač na potezu ima izbor koliko kamenčića ostaviti u velikoj hrpi, dakle može <em>birati</em> u koji razred (po $N \bmod 3$) pozicije s jedinicama ubaciti protivnika. Jedan potez smanjuje $k$ za najviše $1$; Grundy u svom redu ima dva poteza, Sprague samo jedan. To je asimetrija koja odlučuje igru.</p>'''),
-        (r'Što Sprague može napraviti kad je $k = 1$, a što kad je $k \ge 2$?',
-         r'''<p>Za $k = 1$ Sprague veliku hrpu spusti na $1$ (Grundy dobiva $N$ jedinica) ili na $0$ (Grundy dobiva $N-1$ jedinica). Grundy gubi točno kad je broj jedinica djeljiv s $3$, pa Sprague pobjeđuje ako je $N \equiv 0$ ili $N \equiv 1 \pmod 3$, tj. $N \not\equiv 2$. Za $N \equiv 2$ ne pomaže ni ostavljanje velike hrpe (Grundy tada ima $k \ge 1$ i pobjeđuje, vidi sljedeći korak). Za $k \ge 2$ nakon Spragueova poteza ostaje $k \ge 1$, pa Grundy uvijek pobjeđuje.</p>'''),
-        (r'Zašto Grundy pobjeđuje uvijek kad na potezu ima barem jednu veliku hrpu?',
-         r'''<p>Jer s dva poteza može pogoditi bilo koji od razreda koje Sprague gubi. Ako je $k \ge 3$, dva poteza ne mogu $k$ spustiti ispod $1$, a Grundy lako ostavi $k \ge 2$ (npr. smanjuje velike hrpe za po jedan kamenčić; ako time nastane jedinica, drugim potezom uzme jednu jedinicu). Ako je $k = 2$ s $m$ jedinica, Grundy obje velike hrpe spusti na $0$ ili $1$ i tako Spragueu preda $m$, $m+1$ ili $m+2$ jedinica — barem jedan od tih brojeva nije $\equiv 1 \pmod 3$. Ako je $k = 1$ s $m \ge 1$ jedinica, Grundy velikom hrpom i jednom jedinicom napravi $m$ ($m \equiv 0, 2$) ili $m - 1$ ($m \equiv 1$) jedinica; za $m = 0$ hrpu spusti na $1$ pa je uzme i pobijedi odmah.</p>'''),
-        (r'Kako sve tvrdnje složiti u dokaz?',
-         r'''<p>Indukcijom po ukupnom broju kamenčića dokazujemo istodobno: (S1) Sprague na potezu, $k \ge 2$: gubi; (S2) $k = 1$: pobjeđuje ako i samo ako $N \not\equiv 2$; (S3) $k = 0$: pobjeđuje ako i samo ako $N \equiv 1$; (G) Grundy na potezu gubi ako i samo ako $k = 0$ i $N \equiv 0 \pmod 3$. Svaka tvrdnja provjerava se tako da se pokaže postojanje poteza u protivnikovu gubitničku poziciju, odnosno da svi potezi vode u protivnikovu pobjedničku poziciju (koje su „manje” pa za njih tvrdnje već vrijede).</p>'''),
-    ],
     'tips': [
         r'''U igrama s nestandardnim pravilima poteza ne posezi odmah za Sprague–Grundyjevom teorijom (ovdje se ne primjenjuje jer igrači nemaju iste poteze); umjesto toga nađi malu „normalnu formu” pozicija (ovdje: broj velikih hrpa i $N \bmod 3$) i dokaži tvrdnje indukcijom.''',
         r'''Uvijek prvo riješi prisiljene pozicije (sve hrpe po $1$) — one su baza indukcije, a ostatak analize svodi se na pitanje „tko može birati u koji razred prisiljene pozicije ubaciti protivnika”.''',
@@ -951,16 +831,6 @@ PROBLEMS = [
 <p>Za svaki $j \ne i$ vrh $2j$ susjedan je (u boji $i$) s $2i$ ili $2i+1$; isto vrijedi za vrh $2j+1$, pa je dijametar svake boje $i$ najviše $3$.</p>
 <p>Za neparni $N$ prvo napravimo rješenje za $N - 1$, a zatim za svaki $i \lt N-1$ brid $(i, N-1)$ obojimo bojom $\lfloor i/2 \rfloor$.</p>
 ''',
-    'coach': [
-        (r'Što uvjet „dijametar $\le 4$” zapravo govori o grafu jedne boje?',
-         r'''<p>Da je konačan, dakle da je graf boje $j$ <em>povezan na svih $N$ vrhova</em> (udaljenost nepovezanih vrhova je $\infty$). Povezan graf na $N$ vrhova ima barem $N - 1$ bridova. Kako svaki od $\binom N2$ bridova ima točno jednu boju, mora biti $K(N-1) \le \frac{N(N-1)}{2}$, tj. $K \le N/2$. Za $K \gt \lfloor N/2 \rfloor$ odgovor je <code>NO</code>.</p>'''),
-        (r'Zašto je dovoljno riješiti samo najteži slučaj $K = \lfloor N/2 \rfloor$?',
-         r'''<p>Ako imamo bojanje s $K_0 = \lfloor N/2 \rfloor$ boja, za manji $K$ sve bridove boja $K, \dots, K_0 - 1$ (0-indeksirano) prebojimo u boju $0$. Graf boje $0$ time samo dobiva bridove, a dodavanje bridova ne povećava nijednu udaljenost, pa dijametar ostaje $\le 4$; ostale boje se ne mijenjaju.</p>'''),
-        (r'Kako podijeliti $\binom N2$ bridova na $N/2$ povezanih grafova malog dijametra?',
-         r'''<p>Svaka boja mora imati približno $N - 1$ bridova — praktički razapinjuće stablo. Graf malog dijametra s malo bridova je „zvijezda” ili „dvostruka zvijezda”: svakoj boji $i$ dodijelimo par <em>predstavnika</em> $2i, 2i+1$ spojenih bridom boje $i$, a svaki drugi vrh spojimo bojom $i$ s <em>jednim</em> od njih. Tada je svaki vrh na udaljenosti $\le 1$ od predstavnika, a predstavnici su susjedni: dijametar $\le 3$.</p>'''),
-        (r'Kako osigurati da svaki brid dobije točno jednu boju?',
-         r'''<p>Brid između para $i$ i para $j$ ($i \lt j$) mora pripasti boji $i$ ili $j$, i to tako da svaki vrh para $j$ dobije točno jedan brid boje $i$ prema paru $i$, i obrnuto. Četiri brida između parova podijelimo na „paralelne” $(2i,2j), (2i+1,2j+1)$ — boja $i$ — i „ukrižene” $(2i,2j+1), (2i+1,2j)$ — boja $j$. Vrh $2j$ ima tada brid boje $i$ do $2i$, vrh $2j+1$ do $2i+1$; vrh $2i$ ima brid boje $j$ do $2j+1$, a $2i+1$ do $2j$. Za neparni $N$ zadnji vrh spojimo s vrhom $v$ bojom $\lfloor v/2 \rfloor$: susjedan je s oba predstavnika svake boje.</p>'''),
-    ],
     'tips': [
         r'''Kod „podijeli sve bridove potpunog grafa na $K$ podgrafa sa svojstvom X” prvo prebroj: koliko bridova svaki podgraf <em>mora</em> imati (ovdje $\ge N-1$ zbog povezanosti) — to daje gornju granicu na $K$, a konstrukcija je onda obično najgušća moguća i simetrična.''',
         r'''Graf s $\approx N$ bridova i malim dijametrom gotovo uvijek je zvijezda ili dvostruka zvijezda; kad tražiš takve podgrafove, biraj „središta” (predstavnike) za svaku boju.''',
@@ -1012,16 +882,6 @@ PROBLEMS = [
 <p>Neka je stupanj ćelije broj ćelija susjednih njoj. Želimo da zbroj stupnjeva crvenih ćelija bude jednak $K$. Za svaki $d = 2, 3, 4$ postoji pozitivan broj parnih ćelija stupnja $d$.</p>
 <p>Dovoljno je proći parne ćelije po padajućem stupnju i pohlepno odlučivati hoćemo li ih uključiti, uz nekoliko malih prilagodbi.</p>
 ''',
-    'coach': [
-        (r'Koji je najveći mogući $K$ i koje bojanje ga postiže?',
-         r'''<p>Susjednih parova ćelija ima točno $2N(N-1)$ ($N(N-1)$ vodoravnih i isto toliko okomitih), pa je $K \le 2N(N-1)$. Šahovnica čini <em>sve</em> parove raznobojnima, jer susjedne ćelije $(i,j)$ i $(i,j+1)$ ili $(i+1,j)$ uvijek imaju različit paritet zbroja $i + j$. To sugerira da paritet ćelije treba biti glavni alat.</p>'''),
-        (r'Kako dobiti bojanje čiji se broj raznobojnih parova lako kontrolira?',
-         r'''<p>Obojimo sve „neparne” ćelije ($i+j$ neparno) crno i biramo samo koje će „parne” ćelije biti crvene. Dvije parne ćelije nikad nisu susjedne, pa svaki susjedni par crvene parne ćelije čini raznobojni par, a par dviju crnih ćelija nije raznobojan. Broj raznobojnih parova je stoga točno <strong>zbroj stupnjeva</strong> (broja susjeda: $2$, $3$ ili $4$) odabranih crvenih parnih ćelija — zadatak postaje: odaberi podskup parnih ćelija sa zbrojem stupnjeva $K$.</p>'''),
-        (r'Zašto su $K = 1$ i $K = 2N(N-1) - 1$ nemogući, i to za <em>svako</em> bojanje?',
-         r'''<p>Svaki susjedni par je stranica nekog kvadrata $2 \times 2$ (za $N \ge 2$). Obilaskom četiriju ćelija kvadrata u krugu vraćamo se na početnu boju, pa je broj promjena boje — tj. broj raznobojnih parova u kvadratu — paran: $0$, $2$ ili $4$. Kad bi ukupno postojao točno jedan raznobojni par, kvadrat koji ga sadrži imao bi točno jedan — kontradikcija. Isto vrijedi za jednobojne parove (u kvadratu ih je $4 - \text{raznobojni}$, opet paran broj), pa ni „svi osim jednog” nije moguće. Za $N \le 3$ jednostavno isprobamo sva $2^{N^2} \le 512$ bojanja.</p>'''),
-        (r'Koje zbrojeve stupnjeva možemo dobiti podskupom parnih ćelija za $N \ge 4$?',
-         r'''<p>Sve $K \in [0, 2N(N-1)]$ osim $1$ i $2N(N-1) - 1$. Zbroj stupnjeva svih parnih ćelija je točno $2N(N-1)$ (svaki susjedni par ima točno jednu parnu ćeliju), pa komplement podskupa daje zbroj $2N(N-1) - K$: dovoljno je riješiti $K \le N(N-1)$. Za $N \ge 4$ postoje parne ćelije stupnja $2$ (kut), $3$ (rub) i $4$ (unutrašnjost), i to dovoljno mnogo; brojevi $\ge 2$ se prikazuju kao $4a + 3b + 2c$ s malim $b, c$, npr. $r = K \bmod 4$: $r = 0 \to$ samo četvorke, $r = 2 \to$ jedna dvojka, $r = 3 \to$ jedna trojka, $r = 1 \to$ jedna trojka i jedna dvojka umjesto jedne četvorke.</p>'''),
-    ],
     'tips': [
         r'''Na mreži je paritet $i + j$ (šahovnica) prirodna bipartitna struktura: susjedne ćelije imaju različit paritet, a ćelije istog pariteta se ne dodiruju. Kad treba kontrolirati broj „loših” susjednih parova, fiksiraj jednu klasu i biraj u drugoj — doprinosi se tada zbrajaju neovisno.''',
         r'''Kad tražiš zbroj $K$ elemenata iz multiskupa s vrijednostima $\{2, 3, 4\}$, ne treba DP: uzmi što više najvećih i ostatak pokrij jednim ili dva mala elementa.''',

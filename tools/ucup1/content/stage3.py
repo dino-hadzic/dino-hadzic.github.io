@@ -36,24 +36,6 @@ PROBLEMS = [
 <p>Kandidata $(a, b, c)$ je jako malo. Isprobaj ih po rastućem zbroju $a+b+c$ i za svaki izračunaj najveću skupinu jednakih slovnih dijelova (sortiranjem ili hash-tablicom).</p>
 ''',
     ],
-    'coach': [
-        ('Zašto je odgovor uvijek mali, tj. zašto ne moramo gledati velike $a$, $b$, $c$?',
-         r'''
-<p>Uzmemo li $a = b = 0$ i $c = 6$, svi nadimci su šesteroznamenkasti nizovi, a njih ima $10^6 \ge 200\,000 \ge n$. Dakle uvijek postoji rješenje sa zbrojem $6$, pa optimalno rješenje ima $a + b + c \le 6$. To ostavlja samo $\binom{6+3}{3} = 84$ trojke, a među njima nas zanimaju one s najmanjim zbrojem.</p>
-'''),
-        ('Kad je konkretna trojka $(a, b, c)$ dobra? Što točno treba biti različito?',
-         r'''
-<p>Za fiksne $a$ i $b$ svaki sudionik ima <em>slovni dio</em>: prvih $a$ slova imena (ili cijelo kraće ime) spojeno s prvih $b$ slova prezimena. Dva sudionika s različitim slovnim dijelovima uvijek dobiju različite nadimke. Sudionici s jednakim slovnim dijelom razlikuju se samo sufiksom od $c$ znamenaka, a takvih sufiksa ima točno $10^c$ (za $c = 0$ samo jedan, prazan). Trojka je dobra ako i samo ako nijedna skupina jednakih slovnih dijelova nema više od $10^c$ članova.</p>
-'''),
-        ('Kako brzo naći najveću skupinu jednakih slovnih dijelova?',
-         r'''
-<p>Slovni dio ima najviše $a + b \le 6$ slova. Kodiramo ga kao broj u bazi $27$ (slovo $\to 1..26$) — to je injektivno za nizove do $6$ slova i stane u 64 bita, pa nema kolizija kao kod hashiranja. Sortiramo $n$ ključeva i prebrojimo najdulji blok jednakih. Za jedan par $(a,b)$ to je $O(n \log n)$, a parova s $a + b \le 6$ ima $28$.</p>
-'''),
-        ('U kojem redoslijedu isprobavati trojke da prva dobra bude i optimalna?',
-         r'''
-<p>Po rastućem zbroju $s = a+b+c = 1, 2, \dots$; za svaki $s$ prođemo sve $(a, b)$ s $a + b \le s$ i stavimo $c = s - a - b$. Prva dobra trojka ima najmanji zbroj, pa je odgovor. Ako više trojki ima isti zbroj, bilo koja je točna.</p>
-'''),
-    ],
     'tips': [
         r'''Kad je odgovor omeđen malim brojem (ovdje $a+b+c \le 6$), potpuna pretraga po kandidatima uz brzu provjeru često pobjeđuje „pametnu” konstrukciju.''',
         r'''Kratke nizove slova kodiraj kao cijele brojeve u bazi $27$ umjesto da ih hashiraš — provjera je egzaktna, a sortiranje brojeva puno je brže od sortiranja stringova.''',
@@ -104,28 +86,6 @@ PROBLEMS = [
         r'''
 <p>Površinu ispod izlomljene linije kroz podskup točaka s fiksnim krajevima maksimizira gornja konveksna ljuska. Izračunaj je monotonim stogom u $O(n)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Koliko gostiju ima pojedini bar i kako se to zapisuje preko susjednih otvorenih barova?',
-         r'''
-<p>Neka su otvoreni $i_1 \lt \dots \lt i_m$. Stanovnici između $i_{j-1}$ i $i_j$ (uključivo $i_{j-1}$) imaju $i_j$ kao najbliži bar strogo desno, a stanovnici između $i_j$ i $i_{j+1}$ (uključivo $i_{j+1}$) kao najbliži strogo lijevo. Ukupno bar $i_j$ ima $i_{j+1} - i_{j-1}$ gostiju. Krajnji barovi nemaju jednog susjeda: prvi ima $i_2 - 1$ gostiju, a posljednji $n - i_{m-1}$, što je ista formula uz „virtualne” susjede $i_0 = 1$ i $i_{m+1} = n$. Prihod je $\sum_j p_{i_j}\,(i_{j+1} - i_{j-1})$.</p>
-'''),
-        ('Zašto se smije pretpostaviti da su barovi $1$ i $n$ otvoreni?',
-         r'''
-<p>Otvorimo bar $1$ uz već odabran skup. Broj gostiju dosadašnjeg prvog bara $i_1$ ostaje $i_2 - 1$ (virtualni susjed $1$ postaje pravi), ostali se ne mijenjaju, a novi bar donosi $p_1 (i_1 - 1) \ge 0$. Isto vrijedi za bar $n$. Dakle postoji optimalno rješenje s otvorenim krajevima, pa krajeve fiksiramo.</p>
-'''),
-        ('Kakvu geometrijsku interpretaciju ima $\sum_j p_{i_j}(i_{j+1} - i_{j-1})$ kad su krajevi otvoreni?',
-         r'''
-<p>Spojimo točke $(i_j, p_{i_j})$ izlomljenom linijom. Dvostruka površina ispod nje (iznad osi $x$, od $x = 1$ do $x = n$) je zbroj trapeza $\sum_j (p_{i_j} + p_{i_{j+1}})(i_{j+1} - i_j)$. Raspišemo li ga po točkama, svaki $p_{i_j}$ množi $(i_{j+1} - i_j) + (i_j - i_{j-1}) = i_{j+1} - i_{j-1}$, a krajevi $(i_2 - i_1)$ i $(i_m - i_{m-1})$ upravo odgovaraju $i_1 = 1$, $i_m = n$. Prihod je točno dvostruka površina ispod izlomljene linije.</p>
-'''),
-        ('Koji podskup točaka daje najveću površinu?',
-         r'''
-<p>Gornja konveksna ljuska. Svaka točka $(i, p_i)$ leži na ljusci ili strogo ispod nje, pa je svaka izlomljena linija kroz podskup točaka (s fiksnim krajevima) po točkama ispod ljuske — površina ispod nje nije veća. Linija kroz vrhove ljuske se poklapa s ljuskom i postiže maksimum. Točke koje leže <em>na</em> bridu ljuske možemo uključiti ili ne — površina je ista.</p>
-'''),
-        ('Kako izračunati gornju ljusku u linearnom vremenu i bez prelijevanja?',
-         r'''
-<p>Točke su već sortirane po $x$ (indeksu). Prolazimo ih redom i držimo stog: dok su zadnje dvije točke stoga $A, B$ i nova točka $C$ takve da $B$ nije strogo iznad spojnice $AC$ (vektorski produkt $(B - A) \times (C - A) \ge 0$), izbacimo $B$. Svaka točka uđe i izađe najviše jednom: $O(n)$. Vektorski produkt je reda $n \cdot 10^9 \le 5 \cdot 10^{14}$ pa stane u 64 bita; ukupni prihod je do $2 n \cdot 10^9 = 10^{15}$, također 64-bitni.</p>
-'''),
     ],
     'tips': [
         r'''Prihod tipa „svatko plaća susjednim odabranim elementima” prvo zapiši kao zbroj po odabranima s doprinosom $p_{i_j}(i_{j+1} - i_{j-1})$ — takav zbroj je često trapezna formula, tj. površina ispod izlomljene linije.''',
@@ -184,24 +144,6 @@ PROBLEMS = [
 <p>Kad promijeniš znak, možeš li time <em>stvoriti</em> novu pojavu? Odaberi znak zamjene tako da ne možeš (npr. <code>#</code> ili bilo koje slovo koje nije u <code>ania</code>) i pazi da nova pojava ne nastane ni preklapanjem.</p>
 ''',
     ],
-    'coach': [
-        ('Kako se promjena jednog znaka odražava na pojave riječi <code>ania</code>?',
-         r'''
-<p>Pojava na poziciji $i$ zauzima znakove $i, i+1, i+2, i+3$. Promjena znaka $j$ uništava sve pojave s $i \le j \le i+3$ — najviše četiri. Zadatak je pogoditi svaku pojavu barem jednom promjenom, dakle „pogađanje intervala točkama” s intervalima duljine $4$.</p>
-'''),
-        ('Zašto je pohlepno biranje „najranijeg kraja” optimalno?',
-         r'''
-<p>Standardni argument zamjene: pojava koja završava najranije (kraj $e$) mora biti pogođena nekom točkom $\le e$. Svaki interval koji sadrži takvu točku sadrži i točku $e$ (intervali su duljine $4$ i završavaju najranije na $e$, pa počinju najranije... ne prije od $e - 3$, a točka $\le e$ koja ih pogađa leži u $[e-3, e]$; interval koji sadrži nju sadrži i $e$ jer završava na $\ge e$). Zato smijemo pomaknuti tu točku na $e$ bez gubitka. Ponavljamo za preostale nepogođene pojave.</p>
-'''),
-        ('Može li promjena znaka stvoriti novu pojavu, pa da algoritam podcijeni odgovor?',
-         r'''
-<p>Ako novi znak nije <code>a</code>, <code>n</code> ni <code>i</code>, nijedna pojava ne može sadržavati promijenjeni znak, pa nove pojave nema. U kodu na mjesto zadnjeg <code>a</code> pohlepno odabrane pojave stavljamo <code>#</code>; zamjena je „mehanizam brojanja”, a stvarni sadržaj zamjene u izlazu nije bitan jer se traži samo broj.</p>
-'''),
-        ('Kako to izvesti u jednom prolazu?',
-         r'''
-<p>Prolazimo $i = 3, \dots, L-1$ i provjeravamo je li $s[i-3..i]$ jednako <code>ania</code>. Ako jest, to je nepogođena pojava s najranijim krajem (sve ranije su već razriješene), pa povećamo odgovor i postavimo $s[i] = $ <code>#</code>. Time su pokvarene i sve pojave koje počinju na $i-2, i-1, i$ (one sadrže znak $i$), što je točno učinak točke na kraju intervala. Složenost $O(L)$.</p>
-'''),
-    ],
     'tips': [
         r'''Zadaci „najmanji broj promjena da se uzorak više ne pojavljuje” za uzorak fiksne duljine su pogađanje intervala točkama: pohlepno biraj kraj najranije završavajućeg nepogođenog intervala.''',
         r'''Pri mijenjanju znakova uvijek provjeri može li promjena stvoriti novu pojavu uzorka; biraj znak koji se ne pojavljuje u uzorku.''',
@@ -255,24 +197,6 @@ PROBLEMS = [
         r'''
 <p>Kad su podstabla disjunktna, listove koje pokrivaju možeš jednostavno zbrojiti. Zbroji broj listova po veličini podstabla i usporedi s ukupnim brojem listova.</p>
 ''',
-    ],
-    'coach': [
-        ('Kad list $\ell$ prolazi kroz vidikovac $x$ na putu do vrha?',
-         r'''
-<p>Točno kad je $\ell$ u podstablu od $x$ (put od $\ell$ do korijena prolazi kroz sve pretke od $\ell$ i samo njih; $x$ je pretk od $\ell$ ili $\ell$ sam). Dakle $d$ je dobar ako i samo ako je svaki list sadržan u podstablu nekog vrha veličine $d$.</p>
-'''),
-        ('Zašto su podstabla dvaju različitih vrhova iste veličine disjunktna?',
-         r'''
-<p>Dva podstabla u ukorijenjenom stablu su ili disjunktna ili je jedno sadržano u drugome. Ako je podstablo od $y$ strogo sadržano u podstablu od $x$, tada je $|T_y| \lt |T_x|$ (barem $x$ nije u $T_y$). Stoga vrhovi iste veličine $d$ imaju međusobno disjunktna podstabla.</p>
-'''),
-        ('Kako iz disjunktnosti dobiti brz kriterij?',
-         r'''
-<p>Broj listova pokrivenih vidikovcima veličine $d$ jednak je $\sum_{x : |T_x| = d} \text{list}(x)$, gdje je $\text{list}(x)$ broj listova u $T_x$ — zbog disjunktnosti nema dvostrukog brojanja. Dakle $d$ je dobar ako i samo ako je taj zbroj jednak ukupnom broju listova $L$. Zbrojeve po $d$ skupimo u polje <code>pokriveno[d]</code> jednim prolazom po vrhovima.</p>
-'''),
-        ('Kako izračunati veličine podstabala i brojeve listova za $n$ do $10^6$ bez rekurzije?',
-         r'''
-<p>BFS-om od korijena dobijemo redoslijed u kojem je roditelj uvijek prije djeteta; prolazeći taj redoslijed <em>unatrag</em> dodajemo $|T_v|$ i $\text{list}(v)$ roditelju. List je vrh $\ne 1$ stupnja $1$ (i za $n = 2$ vrh $2$ je list). Sve je $O(n)$; rekurzija bi na lančastom stablu s $10^6$ vrhova preplavila stog.</p>
-'''),
     ],
     'tips': [
         r'''Podstabla jednake veličine u ukorijenjenom stablu su disjunktna — koristan trik kad treba „pokrivanje po veličini podstabla” bez presjeka.''',
@@ -329,28 +253,6 @@ PROBLEMS = [
         r'''
 <p>Broj dobrih parova za fiksni $d$ je $D(\lfloor n/d \rfloor - 1)$, gdje je $D(m) = \sum_{i \le m} \lfloor m/i \rfloor$. Grupiraj $d$ po jednakom $\lfloor n/d \rfloor$; male vrijednosti $D$ izračunaj sitom broja djelitelja u segmentima (memorija!), velike formulom u $O(\sqrt m)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Koji se brojevi mogu pojaviti na ploči i koji je najmanji?',
-         r'''
-<p>Neka je $g = y - x \gt 0$. Ako su $a \equiv b \equiv x \pmod g$, onda i $2a - b \equiv x \pmod g$; indukcijom su svi brojevi na ploči kongruentni $x$ modulo $g$. Obratno, iz susjednih $a$ i $a + g$ dobivamo $2a - (a+g) = a - g$ i $2(a+g) - a = a + 2g$, pa počevši od $x, x+g$ dosežemo svaki pozitivan broj $\equiv x \pmod g$. Najmanji takav je $r = x \bmod g$ ako je $r \gt 0$, inače $g$.</p>
-'''),
-        ('Kad je rezultat algoritma jednak $\gcd(x, y)$?',
-         r'''
-<p>Vrijedi $\gcd(x, y) = \gcd(x, g)$. Ako $g \mid x$, algoritam vraća $g$, a $\gcd(x, g) = g$ — točno. Inače vraća $r = x \bmod g$ s $0 \lt r \lt g$, a $\gcd(x, g) = \gcd(r, g)$; jednakost $r = \gcd(r, g)$ znači točno $r \mid g$. Dakle: <em>algoritam je točan ako i samo ako $x \bmod g$ dijeli $g$ (uz konvenciju da $0$ „dijeli”, tj. slučaj $g \mid x$)</em>.</p>
-'''),
-        ('Kako prebrojati parove koji zadovoljavaju taj uvjet?',
-         r'''
-<p>Neka je $d = \gcd(x, y)$ i $g = dk$. Uvjet daje $x = d(1 + pk)$ i $y = x + g = d(1 + (p+1)k)$ za neke $k \ge 1$, $p \ge 0$ (slučaj $k = 1$ je $g \mid x$). Prikaz je jednoznačan: $g$ i $d$ određuju $k$, a $x$ zatim $p$. Za fiksni $d$ i $m = \lfloor n/d \rfloor$ trebamo $1 + (p+1)k \le m$, tj. broj parova $(k, q)$ s $q k \le m - 1$, $q = p+1 \ge 1$ — to je $D(m-1) = \sum_{i=1}^{m-1} \lfloor (m-1)/i \rfloor$. Odgovor je $\sum_{d=1}^{n} D(\lfloor n/d \rfloor - 1)$.</p>
-'''),
-        ('Zašto naivno zbrajanje ne prolazi za $n = 10^{11}$ i što ga zamjenjuje?',
-         r'''
-<p>Vrijednost $v = \lfloor n/d \rfloor$ poprima $O(\sqrt n)$ različitih vrijednosti; za svaki blok jednakih $v$ dodamo $(\text{broj } d) \cdot D(v-1)$. Formula $D(m) = 2\sum_{i \le \sqrt m} \lfloor m/i \rfloor - \lfloor \sqrt m \rfloor^2$ radi u $O(\sqrt m)$, ali zbroj $\sum_{d} \sqrt{n/d}$ je reda $n^{3/4} \approx 10^{8.25}$ — pregranično. Zato za $m \le T \approx n^{2/3}$ vrijednosti $D(m)$ uzimamo iz sita: $D(m) = \sum_{i \le m} \tau(i)$ gdje je $\tau$ broj djelitelja, a $D$ pozivamo za rastuće $m$. Za $m \gt T$ (samo $d \lt n/T \approx n^{1/3}$) koristimo formulu; ukupno $O(n^{2/3} \log n)$.</p>
-'''),
-        ('Kako sito stane u 8 MB kad je $T \approx 2 \cdot 10^7$?',
-         r'''
-<p>Ne čuvamo cijelo polje $\tau$: obrađujemo segmente od $2^{18}$ brojeva (polje <code>unsigned short</code>, $0.5$ MB). Za segment $[L, R)$ za svaki $i$ s $i^2 \lt R$ dodamo $2$ svakom višekratniku $m = i \cdot j$ s $j \gt i$ u segmentu (i $1$ za $m = i^2$) — tako svaki par djelitelja $(i, m/i)$ brojimo jednom. Prefiksni zbroj $\sum \tau$ održavamo tekuće dok $m$ raste, pa segmente posjećujemo redom i točno jednom.</p>
-'''),
     ],
     'tips': [
         r'''Kod operacija tipa $2a - b$ (refleksija) prvo gledaj invarijantu modulo razlike početnih brojeva — često skup dosežnih vrijednosti postaje cijela aritmetička progresija.''',
@@ -414,28 +316,6 @@ PROBLEMS = [
 <p>Skup ljubičica mora biti zatvoren prema sljedbenicima u grafu implikacija, a veličine mu je u $[n, 2n]$. Sažmi graf u jako povezane komponente (težina komponente = broj gredica u njoj) i traži zatvoren skup komponenti odgovarajuće težine.</p>
 ''',
     ],
-    'coach': [
-        ('Kako se dekret prevodi u implikacije i što je „rješenje” u tom jeziku?',
-         r'''
-<p>Uvjet „$[a,b]$ sve ruže ili $[c,d]$ sve ljubičice” je ekvivalentan: <em>ako je bilo koja gredica $p \in [a,b]$ ljubičica, onda su sve gredice $q \in [c,d]$ ljubičice</em>, tj. $x_p \Rightarrow x_q$ za sve takve $p, q$. Raspored je valjan ako i samo ako skup $F$ ljubičica ne krši nijednu implikaciju, tj. $F$ je <strong>zatvoren prema sljedbenicima</strong> u usmjerenom grafu implikacija. Ograničenje na broj cvjetova ($\le 2n$ svake vrste od ukupno $3n$) daje $n \le |F| \le 2n$.</p>
-'''),
-        ('Kako izbjeći $O(|[a,b]| \cdot |[c,d]|)$ bridova po uvjetu?',
-         r'''
-<p>Standardni trik sa segmentnim stablima. <em>Ulazno</em> stablo ima bridove dijete $\to$ roditelj, pa se iz gredice $p$ dolazi do svakog čvora čiji segment sadrži $p$. <em>Izlazno</em> stablo ima bridove roditelj $\to$ dijete, pa se iz čvora dolazi do svih gredica njegova segmenta. Za uvjet dodamo pomoćni vrh $h$: bridovi iz $O(\log n)$ ulaznih čvorova koji rastavljaju $[a,b]$ u $h$, i iz $h$ u $O(\log n)$ izlaznih čvorova koji rastavljaju $[c,d]$. Put $p \to \dots \to h \to \dots \to q$ postoji točno za $p \in [a,b]$, $q \in [c,d]$. Ukupno $O(n + q \log n)$ bridova.</p>
-'''),
-        ('Zašto sažimanje u jako povezane komponente i što je težina komponente?',
-         r'''
-<p>Ako su $x_p$ i $x_q$ u istoj jako povezanoj komponenti, $p \in F \iff q \in F$. Zatvoreni skupovi su zato unije cijelih komponenti, zatvorene prema sljedbenicima u kondenzaciji (DAG-u). Težina komponente je broj <em>gredica</em> u njoj (čvorovi stabala i pomoćni vrhovi ne nose cvjetove, težina $0$). Tražimo zatvoren skup komponenti ukupne težine u $[n, 2n]$.</p>
-'''),
-        ('Kako naći zatvoren skup težine u $[n, 2n]$?',
-         r'''
-<p>Dva slučaja. (1) Postoji komponenta težine $\ge n$ (najviše tri takve): njezino zatvaranje (sve dosežne komponente) izračunamo DFS-om; ako mu je težina $\le 2n$, to je rješenje. (2) Inače svaka komponenta koja se smije uzeti ima težinu $\lt n$; komponente iz kojih se dosegne neka „velika” komponenta su zabranjene (njihovo zatvaranje bi imalo težinu $\gt 2n$, jer bi inače slučaj (1) uspio). Preostale komponente dodajemo u obrnutom topološkom redu (ponori prvi) — svaki prefiks tog niza je zatvoren skup — dok težina ne dosegne $n$; kako svaki korak dodaje $\lt n$, težina u tom trenutku ne premašuje $2n$. Ako ukupna dopuštena težina ne dosegne $n$, odgovor je <code>NIE</code>.</p>
-'''),
-        ('Zašto <code>NIE</code> u tom slučaju zaista znači da rješenja nema?',
-         r'''
-<p>Svako rješenje $F$ je zatvoren skup težine u $[n, 2n]$. Sadrži li $F$ veliku komponentu, sadrži i njezino zatvaranje, pa bi ono imalo težinu $\le 2n$ i slučaj (1) bi ga našao. Inače $F$ ne sadrži nijednu veliku komponentu ni komponentu koja do velike vodi (zatvorenost), pa se sastoji samo od dopuštenih komponenti, čija je ukupna težina stoga $\ge |F| \ge n$ — i pohlepno dodavanje uspijeva. Dakle, algoritam ne uspijeva samo kad rješenja nema.</p>
-'''),
-    ],
     'tips': [
         r'''Uvjet oblika „(sve u $A$ imaju svojstvo $0$) ILI (sve u $B$ imaju svojstvo $1$)” je skup implikacija $A \Rightarrow B$; kad su $A$ i $B$ intervali, graf gradi preko ulaznog i izlaznog segmentnog stabla s pomoćnim vrhom po uvjetu.''',
         r'''Rješenja monotone implikacijske strukture su zatvoreni skupovi; nakon kondenzacije u SCC-ove svaki prefiks obrnutog topološkog reda (koji Tarjanov algoritam daje besplatno) je zatvoren skup.''',
@@ -496,28 +376,6 @@ PROBLEMS = [
 <p>$L$ raste, $R$ pada, pa je $L(t) \lt R(t)$ monotono svojstvo u $t$. Binarno pretraži prvi trenutak $T$ u kojem više ne vrijedi i ispiši $v \cdot T$; pazi na preciznost ($10^{-8}$ relativno) i koristi <code>long double</code>.</p>
 ''',
     ],
-    'coach': [
-        ('Trebamo li simulirati svako okretanje razbojnika?',
-         r'''
-<p>Ne. Razbojnik trči brzinom $v$ bez prekida — okret je trenutan — pa je prijeđeni put jednostavno $v \cdot T$, gdje je $T$ trenutak završetka potjere. Smjerovi i broj okreta ne utječu na duljinu puta. Preostaje odrediti $T$.</p>
-'''),
-        ('Kad potjera završava i zašto to ne ovisi o razbojnikovoj putanji?',
-         r'''
-<p>Razbojnik je brži od svih policajaca, kreće iz $0$ između njih i okreće se kad dođe do policajca, pa je stalno strogo između najbližeg lijevog i najbližeg desnog policajca (nikad ih ne može „prestići”, jer se okreće čim ih dotakne). Potjera završava točno kad se ti dvoje sretnu, tj. u najranijem trenutku $T$ s $L(T) \ge R(T)$, gdje je $L(t) = \max_{p_i \lt 0}(p_i + v_i t)$ položaj najdesnijeg lijevog policajca, a $R(t) = \min_{p_j \gt 0}(p_j - v_j t)$ položaj najljevijeg desnog. Tko je „najbliži” može se mijenjati kroz vrijeme (brži sustižu sporije), ali maksimum i minimum to automatski prate.</p>
-'''),
-        ('Zašto je $T$ jednoznačan i kako ga pronaći?',
-         r'''
-<p>$L$ je maksimum rastućih linearnih funkcija — strogo rastuća; $R$ je minimum padajućih — strogo padajuća. Zato je $L(t) \lt R(t)$ istina na $[0, T)$ i laž nakon $T$: monotono svojstvo. Binarnim pretraživanjem po $t$ s provjerom u $O(n)$ nalazimo $T$. Gornja granica: razmak je $\le 2 \cdot 10^{12}$, a brzine $\ge 1$, pa je $T \le 2 \cdot 10^{12}$ (do tada se sretnu i najsporiji par).</p>
-'''),
-        ('Kolika je preciznost potrebna i kako je postići?',
-         r'''
-<p>Traži se relativna/apsolutna greška $10^{-8}$. Sa $100$ iteracija binarnog pretraživanja interval širine $2 \cdot 10^{12}$ pada daleko ispod strojne preciznosti; preciznost je ograničena tipom — <code>long double</code> (64-bitna mantisa, relativna greška $\sim 10^{-19}$) je sasvim dovoljan; s <code>double</code> ($\sim 10^{-16}$) bi također prošlo, ali margina je manja jer $p_i v_i$ za $t \approx 10^{12}$ daje vrijednosti reda $10^{18}$. Odgovor ispisujemo u decimalnom zapisu s npr. $9$ decimala (ne znanstveno).</p>
-'''),
-        ('Može li se $T$ izračunati i egzaktno, bez binarnog pretraživanja?',
-         r'''
-<p>Da: $L(t) \ge R(t)$ vrijedi točno kad postoji par (lijevi $i$, desni $j$) s $p_i + v_i t \ge p_j - v_j t$, pa je $T = \min_{i,j} \frac{p_j - p_i}{v_i + v_j}$. To je $O(n^2)$ parova — koristimo ga u brute forceu s egzaktnim razlomcima; za $n$ do $4 \cdot 10^5$ binarno pretraživanje s $O(n \log)$ je jednostavnije od geometrijskih trikova.</p>
-'''),
-    ],
     'tips': [
         r'''Kad se objekt giba konstantnom brzinom s trenutnim okretima, ukupni put je brzina puta trajanje — ne simuliraj putanju, odredi samo trenutak završetka.''',
         r'''Događaj „dva skupa se sretnu” često je presjek strogo rastuće i strogo padajuće funkcije: binarno pretraživanje po vremenu s $O(n)$ provjerom.''',
@@ -576,28 +434,6 @@ PROBLEMS = [
 <p>Multiskup duljina za svaki vrh čuvaj u perzistentnom segmentnom stablu po težinama $1..50\,000$ s 64-bitnim hashom po čvoru: usporedba dvaju multiskupova je spust do najveće težine na kojoj se hashevi razlikuju, $O(\log W)$. Stvaraj nove čvorove samo za pobjednički brid svakog vrha — memorija je 64 MB.</p>
 ''',
     ],
-    'coach': [
-        ('Kako svesti problem na DAG?',
-         r'''
-<p>Dijkstrom od $1$ izračunamo $\mathrm{dist}$. Put $1 \to n$ je najkraći ako i samo ako za svaki njegov brid $(u, v, d)$ vrijedi $\mathrm{dist}[u] + d = \mathrm{dist}[v]$ (zbroj takvih jednakosti daje $\mathrm{dist}[n]$; obrnuto, svaki brid najkraćeg puta je „napet”). Zadržimo samo napete bridove: to je DAG (udaljenost strogo raste), a svaki put $1 \to n$ u njemu je najkraći put i svaki najkraći put je u njemu.</p>
-'''),
-        ('Što točno znači „leksikografski najveći nerastuće sortirani niz” i zašto je usporediv preko brojača?',
-         r'''
-<p>Za multiskup $M$ neka je $c_M(w)$ broj elemenata težine $w$. Sortirani nerastući nizovi $A \gt B$ (istog zbroja) točno kad na najvećoj težini $w$ s $c_A(w) \ne c_B(w)$ vrijedi $c_A(w) \gt c_B(w)$: sve veće težine se podudaraju, pa se nizovi podudaraju do pozicije na kojoj $A$ ima $w$, a $B$ nešto manje. Ključno svojstvo: <strong>dodavanje istog elementa $d$ u oba multiskupa ne mijenja ishod</strong> (brojači se promijene jednako). Zato ako je $M_1 \ge M_2$, i $M_1 \cup \{d\} \ge M_2 \cup \{d\}$.</p>
-'''),
-        ('Zašto onda vrijedi dinamičko programiranje po DAG-u?',
-         r'''
-<p>Neka je $\mathrm{best}[v]$ najveći multiskup među svim putovima $1 \leadsto v$ u DAG-u. Optimalni put do $v$ završava bridom $(u, v, d)$; kad bi njegov prefiks do $u$ bio lošiji od $\mathrm{best}[u]$, zamjena prefiksa bi (po svojstvu iz prethodnog koraka) dala bolji put do $v$. Dakle $\mathrm{best}[v] = \max_{(u,v,d)} \big(\mathrm{best}[u] \cup \{d\}\big)$, obrađujući vrhove po rastućoj udaljenosti. Pamtimo i pobjednički prethodnik za ispis puta.</p>
-'''),
-        ('Kako usporediti multiskupove brzo i u malo memorije?',
-         r'''
-<p>Multiskup prikazujemo perzistentnim segmentnim stablom nad težinama $1..W$ ($W = 50\,000$); svaki čvor čuva 64-bitni hash $\sum_w c(w)\, r_w$ sa slučajnim $r_w$. Dva multiskupa uspoređujemo spustom: ako se hashevi podstabala podudaraju, tu nema razlike; inače najprije u desno (veće težine) dijete. Najveća težina s različitim brojačem nađe se u $O(\log W)$, a brojači se pročitaju spustom. Usporedba $\mathrm{best}[u] \cup \{d_1\}$ s $\mathrm{best}[u'] \cup \{d_2\}$ radi se bez stvaranja čvorova (dodani elementi se uračunaju „virtualno”), a novih $O(\log W)$ čvorova stvaramo samo za pobjednički brid. To je $\approx n \log W \approx 1.7 \cdot 10^6$ čvorova po $16$ B, oko $27$ MB.</p>
-'''),
-        ('Koje su zamke s memorijom i hashiranjem?',
-         r'''
-<p>Kad bismo stvarali čvorove za svaki od $m$ DAG-bridova, bilo bi ih $3\times$ više i memorija bi pukla; zato prvo usporedimo, pa umetnemo. Hash kolizija bi dala krivu odluku; s 64-bitnim slučajnim vrijednostima vjerojatnost je zanemariva ($\sim 2^{-64}$ po usporedbi). Testova je do $600$, pa spremnik čvorova praznimo između testova, a graf držimo u CSR poljima.</p>
-'''),
-    ],
     'tips': [
         r'''„Među najkraćim putovima onaj s najboljim X” gotovo uvijek znači: Dijkstra, zatim DAG napetih bridova, zatim DP po DAG-u — provjeri samo da X ima optimalnu podstrukturu (dodavanje istog brida ne mijenja usporedbu).''',
         r'''Leksikografska usporedba sortiranih nizova jednakog zbroja svodi se na usporedbu multiskupova „od najveće težine nadolje”; multiskupove drži u perzistentnom segmentnom stablu s hashevima da usporedba bude $O(\log W)$.''',
@@ -650,24 +486,6 @@ PROBLEMS = [
         r'''
 <p>Ostaje: podijeli niz na $\min(k+1, n)$ blokova tako da je zbroj inverzija <em>unutar</em> blokova najmanji. Cijena bloka zadovoljava nejednakost četverokuta, pa DP po slojevima ide u $O(n \log n)$ po sloju s optimizacijom „podijeli pa vladaj”; inverzije svih intervala predračunaj u $O(n^2)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Zašto smijemo pretpostaviti da je svaka operacija sufiks niza?',
-         r'''
-<p>Uzmimo operaciju $+t$ na $[l, r]$ s $r \lt n$ i proširimo je na $[l, n]$: elementi na $(r, n]$ dodatno dobiju $+t$. Parovi $i \lt j$ s oba indeksa unutar $(r, n]$ ili oba izvan ostaju isti. Parovi $i \in [l, r]$, $j \gt r$: oba su sada uvećana za $t$, relativni poredak nepromijenjen. Parovi $i \lt l$, $j \gt r$: $a_j$ raste, $a_i$ ne — inverzija može samo nestati. Dakle proširenje nikad ne povećava broj inverzija, pa postoji optimalno rješenje u kojem su sve operacije sufiksi.</p>
-'''),
-        ('Što točno mogu $k$ sufiksnih operacija i koja je donja granica?',
-         r'''
-<p>Sufiksi $[l_1, n], \dots, [l_k, n]$ dijele niz na najviše $k+1$ blokova; unutar bloka svi elementi dobiju isti prirast, pa inverzije unutar bloka ostaju točno one iz $a$. Zato je broj inverzija barem zbroj inverzija unutar blokova. Obratno, odaberemo li ogromne, međusobno različite priraste (npr. $t_j = j \cdot 10^{10}$), svaki element kasnijeg bloka veći je od svakog elementa ranijeg bloka pa među blokovima nema inverzija i donja granica se postiže. Odgovor je dakle najmanji zbroj unutarblokovskih inverzija po podjelama na $\le k+1$ blokova — a jednako je uzeti točno $K = \min(k+1, n)$ blokova jer cijepanje bloka nikad ne škodi.</p>
-'''),
-        ('Kako računati DP dovoljno brzo za $n = 6000$?',
-         r'''
-<p>Neka je $\mathrm{inv}(l, r)$ broj inverzija u $a_l..a_r$; sve vrijednosti dobijemo u $O(n^2)$ iz $\mathrm{inv}(l, r) = \mathrm{inv}(l, r-1) + \#\{i \in [l, r-1] : a_i \gt a_r\}$ (brojač koji se smanjujući $l$ inkrementalno ažurira). DP: $f_j(i) = \min_{p \lt i} f_{j-1}(p) + \mathrm{inv}(p+1, i)$ za $j = 1..K$. Naivno je $O(K n^2)$, previše za $K \approx n$.</p>
-'''),
-        ('Zašto vrijedi optimizacija „podijeli pa vladaj” i kolika je složenost?',
-         r'''
-<p>Za $a \le b \le c \le d$: $\mathrm{inv}(a, d) + \mathrm{inv}(b, c) - \mathrm{inv}(a, c) - \mathrm{inv}(b, d) = \#\{(i, j) : i \in [a, b), j \in (c, d], a_i \gt a_j\} \ge 0$, tj. cijena zadovoljava nejednakost četverokuta (Mongeovo svojstvo). Tada je optimalna točka prijelaza $\mathrm{opt}_j(i)$ nepadajuća u $i$, pa sloj $j$ računamo rekurzivno: za srednji $i$ nađemo optimum linearno, a lijevoj/desnoj polovici ograničimo raspon kandidata. Sloj stoji $O(n \log n)$, ukupno $O(K n \log n) \le 6000^2 \cdot 13 \approx 4.7 \cdot 10^8$ jednostavnih operacija, uz tablicu inverzija od $(n+1)^2$ 32-bitnih brojeva ($\approx 144$ MB, dopušteno je 1024 MB).</p>
-'''),
     ],
     'tips': [
         r'''Kad operacija „dodaj konstantu na interval” smije biti proizvoljno velika, pitaj se može li se interval proširiti bez štete — često optimalna rješenja koriste samo prefikse/sufikse i problem postaje podjela na blokove.''',
@@ -729,28 +547,6 @@ PROBLEMS = [
 <p>Kad je zbijeni raspored (sve boje uzastopne u redoslijedu čitanja) gotov, obradi prstene od zadnjeg prema prvom i svaki pomakni $0$–$2$ stupa udesno na njegov konačni stup. Broji poteze: $O(n^2 k^2) \approx 2.5 \cdot 10^5 \ll 10^6$.</p>
 ''',
     ],
-    'coach': [
-        ('Koji je nužan uvjet za rješivost?',
-         r'''
-<p>Neka boja $c$ ima $\mathrm{cnt}_c$ prstenova. U završnom rasporedu svaki stup je jednobojan s najviše $k$ prstenova, pa boja $c$ zauzima barem $\lceil \mathrm{cnt}_c / k \rceil$ stupova, a stupova je $n + 2$. Nužno je $\sum_c \lceil \mathrm{cnt}_c / k \rceil \le n + 2$. Ako je $k = 1$, uvjet je trivijalno ispunjen i početni raspored već je rješenje ($0$ poteza).</p>
-'''),
-        ('Kako iskoristiti dva prazna stupa da bilo koji prsten dovedemo na željeno mjesto?',
-         r'''
-<p>Najprije sve pomaknemo za jedan stup udesno (stup $n$ na $n+1$, …, stup $1$ na $2$; svaki od tih $n$ prijenosa je $k$ poteza u susjedni prazan stup), pa su prazni stupovi $0$ i $1$. Gradimo stup $i$ dok su stupovi $i$ (djelomično izgrađen) i $i+1$ prazni ili radni, a desno je ostatak. Ključna operacija: „rupa” (prazan stup) je na $p-1$, traženi prsten $v$ je u stupu $p$ na visini $y$. Prstene od $v$ nagore prebacimo na $p-1$ (v završi na vrhu), a zatim sadržaj stupa $p-2$ prebacimo <em>preko</em> $p-1$ na $p$ dok ima mjesta, ostatak ostaje na $p-1$ iznad $v$. Sada je $p-2$ prazan, a $v$ je u $p-1$: par (rupa, prsten) pomaknuo se za jedan stup ulijevo. Kapacitet je dovoljan jer je ukupno prstenova u tri stupa $\le 2k$ nakon što je jedan ispražnjen.</p>
-'''),
-        ('Što ako je $v$ na dnu punog stupa?',
-         r'''
-<p>Tada bi prebacivanje svih $k$ prstenova napunilo $p-1$ i ne bi ostalo mjesta za prolaz sadržaja stupa $p-2$. Zato najprije oslobodimo jedno mjesto na $p-2$ (pomaknemo po jedan gornji prsten ulijevo od $p-2$ do prvog nepunog stupa — stup $i$ sigurno nije pun), gornji prsten stupa $p$ privremeno spremimo na $p-2$, preostalih $k-1$ prstenova prebacimo na $p-1$ ($v$ na vrhu, jedno mjesto slobodno), sadržaj $p-2$ prebacimo kroz $p-1$ na sada prazan $p$, vratimo pomaknute prstene i eventualni ostatak s $p-2$ stavimo na $p-1$. Učinak je isti: rupa i $v$ pomaknuti za jedan ulijevo.</p>
-'''),
-        ('Kako od zbijenog sortiranog rasporeda doći do jednobojnih stupova?',
-         r'''
-<p>Zbijeni raspored ima stupove $0..n-1$ pune s bojama u nepadajućem redoslijedu čitanja (stup po stup, odozdo prema gore), a stupovi $n$ i $n+1$ prazni. Unaprijed odredimo konačni stup svakog prstena: boje redom, boja $c$ zauzima sljedećih $\lceil \mathrm{cnt}_c/k \rceil$ stupova — ukupno $\le n+2$ po uvjetu. Prsten na indeksu $t$ (stup $\lfloor t/k \rfloor$) ide na stup $\ge \lfloor t/k \rfloor$, a razlika je najviše $2$ (samo dva dodatna stupa). Obrađujemo prstene od zadnjeg prema prvom; svaki je u tom trenutku na vrhu svog stupa i sva mjesta desno od njega na putu su slobodna ili već popunjena „svojim” bojama s mjesta, pa ga pomaknemo susjed po susjed udesno.</p>
-'''),
-        ('Koliko poteza konstrukcija troši?',
-         r'''
-<p>Za jedan prsten faza 1 pomiče rupu do njegovog stupa ($O(nk)$ poteza) i zatim ga hoda ulijevo najviše $n$ koraka po $O(k)$ poteza; nakon svakog izgrađenog stupa zgušnjavanje udesno stoji $O(nk)$. Ukupno $O(n^2 k^2) \approx 50^2 \cdot 10^2 = 2.5 \cdot 10^5$, mjereno oko $2 \cdot 10^5$ za $n = 50$, $k = 10$ — unutar $10^6$. Faza 2 dodaje najviše $2nk$ poteza.</p>
-'''),
-    ],
     'tips': [
         r'''Kod „Hanoi” zadataka s ograničenim kapacitetom i susjednim potezima prvo odredi nužni uvjet brojanjem (koliko stupova treba svaka boja), a zatim pokušaj konstrukciju koja ga dostiže — dva prazna stupa obično su dovoljan radni prostor.''',
         r'''Gradi rješenje u fazama s jasnom invarijantom (npr. „stupovi $i$, $i+1$ prazni, lijevo gotovo, desno ostatak”) i nakon svake faze eksplicitno obnovi invarijantu (zgušnjavanje).''',
@@ -807,28 +603,6 @@ PROBLEMS = [
         r'''
 <p>Kad ti uvjeti vrijede, poredak poteza je lako izgraditi: naizmjence, prvi igra onaj s više znakova (ili bilo tko pri jednakosti), pobjednikovo polje koje leži na svim njegovim linijama ide na kraj. Provjeri zašto se ni u jednom ranijem trenutku ne pojavljuje linija.</p>
 ''',
-    ],
-    'coach': [
-        ('Koji su nužni uvjeti na broj znakova?',
-         r'''
-<p>Potezi se izmjenjuju, a početi može bilo tko, pa je $|\#x - \#o| \le 1$. Ako je pobijedio igrač $P$, igra je stala odmah nakon njegova poteza, pa je on odigrao zadnji potez: ako je $P$ počeo, $\#P = \#Q + 1$; ako je $Q$ počeo, $\#P = \#Q$. Dakle $\#P \ge \#Q$. U primjeru <code>x.. / .x. / ..x</code> je $\#x = 3$, $\#o = 0$ — NIE.</p>
-'''),
-        ('Zašto zadnji potez mora ležati na svim pobjedničkim linijama i zašto ne mogu oba igrača imati liniju?',
-         r'''
-<p>Prije zadnjeg poteza na ploči nije bilo nijedne linije (inače bi igra već stala). Zadnji potez dodaje jedno polje $P$-a; svaka linija $P$-a na završnoj ploči koja ne sadrži to polje postojala je već prije — nemoguće. Dakle presjek svih $P$-ovih linija sadrži zadnji potez, pa mora biti neprazan. Linija igrača $Q$ nije nastala zadnjim potezom (on je $P$-ov), pa bi postojala ranije — nemoguće; zato $Q$ nema liniju.</p>
-'''),
-        ('Što ako nitko nema liniju?',
-         r'''
-<p>Igra završava samo pobjedom ili punom pločom, pa ploča mora biti puna; uz $|\#x - \#o| \le 1$ to je remi. Primjer <code>xo. / ..x / xo.</code> s $k = 2$ nema linije, a ploča nije puna — igra nije završila, NIE.</p>
-'''),
-        ('Zašto su ti uvjeti i dovoljni, tj. kako izgraditi partiju?',
-         r'''
-<p>Ako uvjeti vrijede, poredamo poteze naizmjence: prvi igra igrač s više znakova (pri jednakosti onaj koji <em>nije</em> zadnji), a ostala polja u bilo kojem redoslijedu, s tim da pobjednikovo polje iz presjeka svih njegovih linija stavimo na kraj. Svako međustanje je podskup završne ploče bez tog polja: $Q$ nema linija ni na cijeloj ploči, a svaka $P$-ova linija sadrži izostavljeno polje, pa ni $P$ nema linije prije zadnjeg poteza. Igra se dakle ne prekida ranije, a zadnji potez stvara pobjedu (ili popunjava ploču za remi).</p>
-'''),
-        ('Kako to učinkovito provjeriti za $10^4$ testova?',
-         r'''
-<p>Ploča ima $\le 36$ polja: sve linije duljine $k$ u četiri smjera nabrojimo u $O(n^2 \cdot 4 \cdot k)$, svaku prikažemo 64-bitnom maskom i presjek $P$-ovih linija računamo AND-om. Prvi postavljeni bit presjeka je zadnji potez. Ukupno nekoliko stotina operacija po testu.</p>
-'''),
     ],
     'tips': [
         r'''Za „je li završna pozicija dostižna” zadatke krenite od <em>zadnjeg</em> poteza: pravilo o trenutnom završetku daje najjače uvjete upravo na njega.''',
@@ -890,28 +664,6 @@ PROBLEMS = [
 <p>Obrni vrijeme: kreni od stanja nakon svih krađa i <em>dodaji</em> pruge. Pruga težine $c$ smije se dodati kad je $c$ paran i $c \le S_v$ u oba kraja bez okretišta; dodavanje samo povećava $S$, pa je pohlepno dodavanje dopuštenih pruga (red s čekanjem, pruge po vrhu sortirane po težini) točno.</p>
 ''',
     ],
-    'coach': [
-        ('Koji je nužan uvjet da opterećenja odgovaraju nekoj mreži linija?',
-         r'''
-<p>Linija je jednostavan put među okretištima. U vrhu $v$ <em>bez</em> okretišta nijedna linija ne počinje ni ne završava, pa svaki prolazak linije koristi točno dvije pruge kod $v$. Zbroj opterećenja aktivnih pruga kod $v$, $S_v$, je zato $2 \cdot (\text{broj prolazaka})$ — paran. Svaki prolazak koristi zadanu prugu $e$ najviše jednom, pa $c_e \le S_v / 2$, tj. $2 \max_e c_e \le S_v$. U vrhovima s okretištem nema uvjeta.</p>
-'''),
-        ('Zašto su ti lokalni uvjeti i dovoljni?',
-         r'''
-<p>U vrhu bez okretišta imamo $S_v$ „polubridova” ($c_e$ kopija pruge $e$); uz $S_v$ paran i $2\max \le S_v$ možemo ih spariti tako da nijedan par ne sadrži dvije kopije iste pruge (klasična tvrdnja: sortiraj kopije po prugi u niz i spari $i$-tu s $(i + S_v/2)$-tom). Sada slijedimo kopiju pruge kroz stablo: u vrhu bez okretišta nastavljamo sparenom kopijom (druge pruge), u okretištu stajemo. Šetnja bez trenutnog povratka u stablu je jednostavan put, pa završava — a završiti može samo u okretištu (u listu bez okretišta uvjet $2\max \le S$ ne bi vrijedio, ali listovi su ionako okretišta). Svaka kopija tako pripada točno jednom putu među okretištima i opterećenja se točno podudaraju.</p>
-'''),
-        ('Kako krađa mijenja uvjete i zašto je zgodno okrenuti vrijeme?',
-         r'''
-<p>Krađa pruge $e = (u, v)$ težine $c$ smanjuje $S_u$ i $S_v$ za $c$ i uklanja kandidata za maksimum — uvjeti se mogu i pokvariti i popraviti, pa je teško rasuđivati unaprijed. Unatrag, od stanja nakon svih krađa, pruge <em>dodajemo</em>: dodavanje $e$ u vrh $u$ bez okretišta čuva parnost točno kad je $c$ paran, a uvjet maksimuma $2\max(m_u, c) \le S_u + c$ svodi se (uz već ispunjeno $2 m_u \le S_u$) na $c \le S_u$. Dopuštenost dodavanja ovisi samo o $S_u$ i $S_v$, a oni dodavanjem samo rastu.</p>
-'''),
-        ('Zašto pohlepno dodavanje bilo koje dopuštene pruge ne može zakazati?',
-         r'''
-<p>Monotonost: jednom dopuštena pruga ostaje dopuštena. Pretpostavimo da postoji valjani redoslijed krađa, tj. valjani redoslijed dodavanja, i da je pohlepa zapela sa skupom $R$ nedodanih pruga. U valjanom redoslijedu prva dodana pruga iz $R$ dodaje se u stanju čiji je skup aktivnih pruga podskup našeg (sve prije nje su izvan $R$, dakle već dodane), pa su $S$ tada $\le$ našima — a bila je dopuštena; onda je dopuštena i sada, proturječje. Uz to početno stanje (nakon svih krađa) mora samo zadovoljavati lokalne uvjete, a to provjerimo izravno.</p>
-'''),
-        ('Kako to implementirati u $O(n \log n)$?',
-         r'''
-<p>Za svaki vrh bez okretišta držimo ukradene pruge kod njega sortirane po težini i pokazivač; brojač <code>treba[e]</code> govori koliko krajeva još čeka dopuštenje. Kad $S_v$ poraste, pomičemo pokazivač dok je $c \le S_v$ i smanjujemo brojače; pruga s brojačem $0$ ide u red. Obrađujemo red, dodajemo prugu, povećavamo $S$ krajeva i otvaramo nove. Ako red presuši prije $k$ pruga: NIE; inače je redoslijed krađa obrnuti redoslijed dodavanja.</p>
-'''),
-    ],
     'tips': [
         r'''Rastav opterećenja na putove u stablu provjeravaj <em>lokalno</em> po vrhovima: parnost zbroja i uvjet $2\max \le$ zbroj su tipičan „uvjet sparivanja” koji je u stablu i dovoljan.''',
         r'''Kad se stanje kroz proces samo pogoršava/poboljšava u jednom smjeru, okreni vrijeme: brisanje postaje dodavanje, a dodavanje je često monotono pa dopušta pohlepni algoritam s redom čekanja.''',
@@ -972,24 +724,6 @@ PROBLEMS = [
         r'''
 <p>Obrađuj susrete od zadnjeg prema prvom: ako $b_i$ još treba umrijeti, a $a_i$ nije neprijatelj koji tek treba umrijeti (na ranijem susretu), ubij $b_i$ ovdje. Na kraju provjeri je li svaki neprijatelj dobio susret. $O(n + k)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Trebamo li ikad ubiti nekoga tko nije neprijatelj?',
-         r'''
-<p>Ne. Smrt ne-neprijatelja samo uklanja susrete (na kojima bismo možda ubili neprijatelja) — nikad ne pomaže. Zato u svakom susretu s $b_i$ koji nije neprijatelj bacimo čaroliju; ne-neprijatelji su uvijek živi i nikad ne blokiraju susret kao $a_i$.</p>
-'''),
-        ('Zašto neprijatelja treba ubiti što kasnije?',
-         r'''
-<p>Neprijatelj $v$ mora umrijeti točno jednom, na susretu $(a_i, v)$ gdje su oboje živi. Dok je živ, $v$ može kao $a_j$ omogućavati susrete na kojima umiru drugi neprijatelji; mrtav ništa ne omogućuje. Kasnija smrt $v$-a zato nikome ne šteti (susreti u kojima je $v$ žrtva a ne želimo ga ubiti — samo čarolija), a može pomoći. Idealno: svaki neprijatelj gine na <em>najkasnijem</em> susretu na kojem je to legalno.</p>
-'''),
-        ('Kako obrada unatrag točno odlučuje što je „legalno”?',
-         r'''
-<p>Idemo od $i = k$ do $1$ i držimo skup $M$ neprijatelja koji još nemaju dodijeljenu smrt (na susretu $\gt i$). Za susret $i$: ako $b_i \in M$ i $a_i \notin M$, dodijelimo $b_i$ susret $i$ ($T$) i uklonimo ga iz $M$. Uvjet $a_i \notin M$ znači: $a_i$ je ne-neprijatelj (uvijek živ) ili neprijatelj koji gine kasnije — dakle u trenutku $i$ je živ i susret se održava. Ako je $a_i \in M$, on mora umrijeti prije susreta $i$, pa se susret $i$ ne bi ni održao — ubojstvo tu nije moguće.</p>
-'''),
-        ('Zašto pohlepa uspijeva kad god postoji rješenje?',
-         r'''
-<p>Neka valjani plan ubija neprijatelja $v$ na susretu $d(v)$, a pohlepa mu dodjeljuje $g(v)$. Tvrdimo $g(v) \ge d(v)$ za sve $v$ (pa je svaki dodijeljen). Indukcija unatrag po $i$: pogledajmo $i = d(v)$, $b_i = v$. Ako je $v$ već dodijeljen, $g(v) \gt i$. Inače je $v \in M$; u valjanom planu $a_i$ je živ na susretu $i$, pa je $a_i$ ne-neprijatelj ili neprijatelj s $d(a_i) \gt i$, a po induktivnoj pretpostavci $g(a_i) \ge d(a_i) \gt i$, tj. $a_i \notin M$. Pohlepa dakle uzima $i$: $g(v) = i$. Konstruirani plan je valjan: svaki susret označen $T$ se održava (žrtva živa do tada, $a_i$ živ jer umire kasnije ili nikad), a svaki neprijatelj umire.</p>
-'''),
     ],
     'tips': [
         r'''Kad događaje smiješ preskočiti, a svaki cilj treba „pogoditi” jednim događajem uz uvjete na živost sudionika, obrada unatrag s pravilom „što kasnije” često daje pohlepu s jednostavnim dokazom razmjenom.''',

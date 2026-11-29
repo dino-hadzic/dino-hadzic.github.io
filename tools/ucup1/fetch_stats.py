@@ -1,4 +1,4 @@
-"""Dohvat statistike UCup 1 zadataka.
+"""Dohvat statistike UCup zadataka (sezona: vidi season.py).
 
 - contest.ucup.ac/contest/<id>/standings  -> broj timova koji su riješili zadatak / broj timova s barem
   jednim slanjem ("participated"); "teams" je ukupan broj timova na ljestvici (i bez slanja)
@@ -11,16 +11,11 @@ Usage: python3 fetch_stats.py [standings|zan|contest|all] [stage ...]
 """
 import json, os, re, sys, time, urllib.request
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'content', 'stats.json')
-OUT_STAGE = os.path.join(HERE, 'content', 'stage_stats.json')
+import season
 
-# stage -> contest id na contest.ucup.ac (isti id vrijedi i za qoj.ac/contest)
-CONTESTS = {
-    1: 1096, 2: 1099, 3: 1103, 4: 1106, 5: 1111, 6: 1124, 7: 1129, 8: 1070,
-    9: 1187, 10: 1195, 11: 1197, 12: 1207, 13: 1212, 14: 1214, 15: 1221,
-    16: 1223, 17: 1244, 18: 1245, 19: 1248, 20: 1259, 21: 1277, 22: 1287,
-}
+OUT = os.path.join(season.CONTENT, 'stats.json')
+OUT_STAGE = os.path.join(season.CONTENT, 'stage_stats.json')
+CONTESTS = season.CONTESTS
 
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/133.0 Safari/537.36'
 

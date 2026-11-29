@@ -36,24 +36,6 @@ PROBLEMS = [
 <p>$F(x) = \sum_{i \le x} f(i)$ je polinom stupnja $\deg f + 1$, a $f'(k) = F(T_k - 1)$ polinom stupnja $2\deg F$. Stupnjevi su $1, 3, 7, 15, 31$ – mali. Evaluiraj polinome Lagrangeovom interpolacijom iz vrijednosti u $0..\deg$ u točnoj velikoj aritmetici.</p>
 ''',
     ],
-    'coach': [
-        ('Kako se rekurzija za $Q$ pretvara u zbroj i zašto $P(n)$ tako brzo pada?',
-         r'''
-<p>Iz $Q(i) - Q(i-1) = Q(P(i))$ i $Q(1) = 1 = Q(P(1))$ slijedi $Q(n) = \sum_{i=1}^{n} Q(P(i))$. $P(n)$ je najveći $k$ s $T_k = \frac{k(k+1)}{2} \le n$, dakle $P(n) \approx \sqrt{2n}$: iz $10^{40}$ dobivamo $\approx 1.4 \cdot 10^{20}$, pa $1.7 \cdot 10^{10}$, pa $1.8 \cdot 10^5$, pa $\approx 600$. Cilj je izraziti $Q(n)$ preko vrijednosti u $P(n)$, i tako dalje do malih argumenata koje predračunamo.</p>
-'''),
-        ('Kako Abelova sumacija svodi $g(f, n) = \\sum_{i \\le n} f(i) Q(P(i))$ na $P(n)$?',
-         r'''
-<p>Neka je $K = P(n)$, $F(x) = \sum_{i=1}^{x} f(i)$ i $h(k) = F(T_k - 1)$. Grupiranjem po $P(i) = k$: $g(f, n) = \sum_{k=1}^{K-1} Q(k)\,[h(k+1) - h(k)] + Q(K)\,[F(n) - h(K)]$. Parcijalnom sumacijom ($\sum Q(k)(h(k+1) - h(k)) = Q(K-1)h(K) - Q(1)h(1) - \sum_{k=2}^{K-1} (Q(k) - Q(k-1)) h(k)$, uz $h(1) = F(0) = 0$ i $Q(k) - Q(k-1) = Q(P(k))$) dobivamo $$g(f, n) = F(n)\, Q(K) - \sum_{k=1}^{K} h(k)\, Q(P(k)) = F(n)\, g(1, K) - g(h, K).$$ Dakle $g$ s težinom $f$ na $n$ izražava se preko $g$ s težinama $1$ i $h$ na $K = P(n)$.</p>
-'''),
-        ('Zašto su sve težine polinomi malog stupnja i kako ih evaluirati u točkama do $10^{40}$?',
-         r'''
-<p>Krenemo s $f^{(0)} = 1$. Prefiksna suma polinoma stupnja $d$ je polinom stupnja $d + 1$ (Faulhaber), a $f^{(d+1)}(k) = F^{(d)}(T_k - 1)$ je kompozicija s kvadratnim polinomom: stupanj se udvostručuje. Stupnjevi $F^{(d)}$ su $1, 3, 7, 15, 31, \dots$ ($2^{d+1} - 1$). Polinom stupnja $D$ s cjelobrojnim vrijednostima zadajemo vrijednostima u $0, 1, \dots, D$ i evaluiramo Lagrangeovom formulom $F(x) = \frac{1}{D!} \sum_{i} (-1)^{D-i} \binom{D}{i} y_i \prod_{j \ne i} (x - j)$; sve je cjelobrojno, pa radimo u vlastitoj velikoj aritmetici (brojevi imaju do $\approx 40 \cdot 31$ znamenki).</p>
-'''),
-        ('Kako izgleda cijeli postupak za jedan upit i zašto je dovoljno brz?',
-         r'''
-<p>Izgradimo lanac $n_0 = n$, $n_{l+1} = P(n_l)$ dok $n_L \le 2000$ ($L \le 4$). Za $n \le 2000$ predračunamo tablice $S_d(n) = g(f^{(d)}, n)$ za $d \le 5$. Zatim od dna prema vrhu: $G_d(n_l) = F^{(d)}(n_l)\, G_0(n_{l+1}) - G_{d+1}(n_{l+1})$ za $d = 0..l$; odgovor je $G_0(n_0)$. Po upitu je to $O(L^2)$ evaluacija polinoma stupnja $\le 15$ na brojevima od $\approx 40$ znamenki plus računanje $P$ (procjena korijenom u <code>long double</code> i korekcija za $\pm$ nekoliko): $10^4$ upita prolazi u dijelu sekunde.</p>
-'''),
-    ],
     'tips': [
         r'''Rekurzije oblika $Q(n) = \sum_{i \le n} Q(P(i))$ s $P(n) \ll n$ rješavaj „skokovima”: izrazi vrijednost u $n$ preko vrijednosti u $P(n)$ pa nastavi – broj skokova je logaritamski ili bolji.''',
         r'''Abelova (parcijalna) sumacija $\sum a_k (h_{k+1} - h_k) = a_K h_K - \sum (a_k - a_{k-1}) h_k$ pretvara težinu iz „razlike” u „prirast” niza – ovdje $Q(k) - Q(k-1) = Q(P(k))$ vraća isti oblik zbroja.''',
@@ -126,24 +108,6 @@ PROBLEMS = [
 <p>Modove podstabala računaj tehnikom DSU na stablu (sack): u jednom prolazu održavaj multiskup podstabla i istodobno multiskup komplementa (sve što dodaš u prvi, makni iz drugog). Mod se održava u $O(1)$ brojačem „koliko vrijednosti ima brojnost $c$”.</p>
 ''',
     ],
-    'coach': [
-        ('Koliko pitanja BaoBao može točno odgovoriti uz fiksan skup grešaka?',
-         r'''
-<p>Uvjet „isti odgovor na $u$ i $v$” je tranzitivan preko lanaca grešaka, pa sva pitanja u istoj komponenti povezanosti grafa grešaka dobivaju isti odgovor $x$. Točnih je u komponenti onoliko koliko pitanja ima $a_i = x$, što je najveće kad je $x$ najčešća vrijednost: doprinos komponente je njezin mod (brojnost najčešće vrijednosti). Odgovor je zbroj modova komponenata; nazovimo ga $B$.</p>
-'''),
-        ('Koji bridovi uopće mijenjaju $B$ kad ih uklonimo?',
-         r'''
-<p>Ako brid nije most, njegovo uklanjanje ne mijenja komponente (krajevi ostaju povezani drugim putem), pa je $c_i = B$. To pokriva i višestruke bridove i petlje $u = v$. Ako je most, njegova komponenta $K$ raspada se na dva dijela $K_1, K_2$ i $c_i = B - \mathrm{mod}(K) + \mathrm{mod}(K_1) + \mathrm{mod}(K_2)$. Mostove nalazimo Tarjanovim algoritmom ($\mathrm{low}[v] > \mathrm{tin}[u]$ za stablasti brid $u \to v$), pri čemu preskačemo <em>brid</em> prema roditelju po identifikatoru, a ne roditeljski vrh, kako bi paralelni bridovi bili ispravno prepoznati kao ne-mostovi.</p>
-'''),
-        ('Kako izgledaju $K_1$ i $K_2$ i kako izračunati modove svih takvih parova?',
-         r'''
-<p>Most je uvijek brid DFS stabla; ako vodi od roditelja u dijete $v$, tada je $K_1 = $ podstablo od $v$ (u DFS stablu), a $K_2 = K \setminus K_1$. Modovi podstabala standardno se dobivaju tehnikom DSU na stablu (sack): za vrh $v$ prvo obradimo laku djecu i ispraznimo strukturu, zatim teško dijete čiji sadržaj zadržimo, pa dodamo $v$ i cijela podstabla lake djece. Svaki se vrh dodaje $O(\log n)$ puta (jednom po lakom bridu na putu do korijena). Trik za komplemente: držimo dvije strukture, $S_1$ (trenutno podstablo) i $S_2$ (komponenta bez $S_1$); svaka operacija „dodaj u $S_1$” prati se s „makni iz $S_2$” i obrnuto, pa je u trenutku kad $S_1$ = podstablo od $v$ automatski $S_2 = K \setminus \text{podstablo}(v)$.</p>
-'''),
-        ('Kako održavati mod multiskupa uz umetanje i brisanje u $O(1)$?',
-         r'''
-<p>Osim brojača $\mathrm{cnt}[x]$ držimo $\mathrm{freq}[c]$ = broj vrijednosti s brojnošću točno $c$. Pri umetanju $x$ brojnost raste s $c$ na $c+1$ i mod postaje $\max(\mathrm{mod}, c+1)$. Pri brisanju brojnost pada s $c$ na $c-1$; ako je $c$ bio mod i $\mathrm{freq}[c]$ postane $0$, mod pada na $c - 1$ (ne može pasti više jer se mod mijenja za najviše $1$ po operaciji). Ukupno $O((n + m) \log n)$ po testu, što uz $\sum n, \sum m \le 10^6$ prolazi u limitu.</p>
-'''),
-    ],
     'tips': [
         r'''„Za svaki brid: što ako ga uklonimo?” – prvo provjeri je li most; ne-mostovi ne mijenjaju povezanost, a mostovi su bridovi DFS stabla pa dijele komponentu na podstablo i ostatak.''',
         r'''DSU na stablu (sack) daje odgovore za sva podstabla u $O(n \log n)$; za komplemente drži drugu, „zrcalnu” strukturu koja uvijek sadrži ostatak komponente.''',
@@ -209,24 +173,6 @@ PROBLEMS = [
 <p>Za nula blokova oba intervala moraju biti jednaka. Za jedan blok $[l, r]$ intervali su ili dva susjedna komada bloka, ili jedan sadrži drugi i dijele točno jedan rub. Za dva bloka postoje samo tri para intervala, svaki u dva poretka.</p>
 ''',
     ],
-    'coach': [
-        ('Zašto možemo zaboraviti $s$ i $t$ i gledati samo jedan niz?',
-         r'''
-<p>Preokretanje intervala u $s$ mijenja $s_i$ u $1 - s_i$, a to na razliku $d_i = s_i \oplus t_i$ djeluje jednako kao da smo preokrenuli isti interval u $d$. Uvjet „$s = t$ nakon operacija” glasi „$d$ je sve nule nakon operacija”. Dva preokreta intervala $[a_1, a_2]$ i $[a_3, a_4]$ na $d$ zapravo XOR-aju $d$ s karakterističnim vektorom simetrične razlike tih intervala, pa je uvjet: simetrična razlika $[a_1,a_2] \triangle [a_3,a_4]$ mora biti točno skup pozicija gdje je $d_i = 1$.</p>
-'''),
-        ('Kako izgleda simetrična razlika dvaju intervala?',
-         r'''
-<p>Ako su intervali disjunktni, razlika je njihova unija: dva bloka (ili jedan ako se dodiruju). Ako se preklapaju, razlika je unija dva „viška” lijevo i desno od presjeka: opet najviše dva bloka, a ako dijele rub onda jedan blok; jednaki intervali daju prazan skup. Dakle skup jedinica u $d$ mora imati $0$, $1$ ili $2$ maksimalna bloka, inače je odgovor $0$.</p>
-'''),
-        ('Koliko uređenih parova daje prazan skup, a koliko točno jedan blok $[l, r]$?',
-         r'''
-<p>Prazan skup nastaje jedino kad su intervali jednaki: $\frac{n(n+1)}{2}$ izbora. Za jedan blok $[l, r]$: ili su intervali dva susjedna komada $[l, k]$ i $[k+1, r]$ ($r - l$ rezova, po $2$ poretka), ili jedan interval pokriva blok i „viri” ulijevo pa drugi je taj višak $[l', l-1]$ ($l - 1$ izbora, $2$ poretka), ili simetrično udesno ($n - r$ izbora, $2$ poretka). Ukupno $2(r - l) + 2(l - 1) + 2(n - r) = 2(n - 1)$, neovisno o položaju bloka.</p>
-'''),
-        ('Zašto je za dva bloka odgovor uvijek $6$?',
-         r'''
-<p>Neka su blokovi $[l_1, r_1]$ i $[l_2, r_2]$ s $r_1 < l_2 - 1$. Rubovi simetrične razlike su točno rubovi intervala, pa su krajnje točke oba intervala među $l_1, r_1, l_2, r_2$. Mogućnosti kao neuređeni par: $\{[l_1, r_1], [l_2, r_2]\}$ (disjunktni), $\{[l_1, r_2], [r_1 + 1, l_2 - 1]\}$ (veliki i rupa), $\{[l_1, l_2 - 1], [r_1 + 1, r_2]\}$ (preklapanje točno na rupi). Svaki u $2$ poretka: $6$ načina.</p>
-'''),
-    ],
     'tips': [
         r'''Kad se ista operacija primjenjuje na dva objekta koje treba izjednačiti, promatraj njihovu <strong>razliku</strong> (XOR, oduzimanje) i cilj postaje „svedi na nulu”.''',
         r'''Dva preokreta intervala = XOR s simetričnom razlikom; ona ima najviše dva bloka, što odmah odbacuje sve ulaze s puno blokova.''',
@@ -291,24 +237,6 @@ PROBLEMS = [
 <p>Kad je cijeli $B$ rekonstruiran, znamenka $b_1$ na isti način daje svaki $a_i$ iz početka $i$-tog bloka, a ostatak bloka samo provjeravaš. Najmanji $a_1$ koji uspije daje najmanji $A$, a $B$ je tada jedinstven.</p>
 ''',
     ],
-    'coach': [
-        ('Zašto se sve vrti oko prve znamenke $a_1$?',
-         r'''
-<p>$C$ počinje umnošcima $a_1 b_1, a_1 b_2, \dots, a_1 b_m$ (prvi „redak”). Ako znamo $a_1$, iz tih umnožaka čitamo cijeli $B$. Kad znamo $B$ (posebno $b_1 \ge 1$), svaki daljnji redak počinje umnoškom $a_i b_1$ koji određuje $a_i$, a ostatak retka je provjera. Dakle za fiksan $a_1$ postoji najviše jedno rješenje, i ukupno ima najviše $9$ kandidata.</p>
-'''),
-        ('Kako iz početka niza jednoznačno pročitati umnožak $d \\cdot y$ kad znamo $d \\ge 1$, a $y \\in \\{0,\\dots,9\\}$?',
-         r'''
-<p>Umnožak ima jednu znamenku ($< 10$) ili dvije ($10..81$, bez vodeće nule). Pogledajmo prvu znamenku $x$. Ako je $x = 0$, umnožak je $0$ (dvoznamenkasti nema vodeću nulu), pa $y = 0$. Ako je $x \ne 0$ i $d \mid x$, tada je $y = x/d$ jednoznamenkasto rješenje – a dvoznamenkasto $10x + x'$ ne može biti umnožak jer $10x + x' \ge 10x \ge 10d > 9d$. Ako $d \nmid x$, jednoznamenkasti ne postoji, pa mora biti dvoznamenkasti $10x + x'$: provjeri $d \mid 10x + x'$ i $(10x+x')/d \le 9$, inače neuspjeh. Svaki korak je dakle prisiljen.</p>
-'''),
-        ('Zašto najmanji uspješni $a_1$ daje leksikografski najmanji par $(A, B)$?',
-         r'''
-<p>$A$ i $B$ imaju fiksne duljine $n$ i $m$, pa je „najmanji” isto što i numerički najmanji. Za dani $a_1$ postoji najviše jedan par $(A, B)$, i njegov $A$ počinje s $a_1$. Rješenje s manjim $a_1$ ima manji $A$. Prvi $a_1 \in \{1..9\}$ za koji rekonstrukcija uspije i potroši točno cijeli $C$ daje odgovor; ako nijedan ne uspije: <code>Impossible</code>.</p>
-'''),
-        ('Što treba provjeriti da se ne bi prihvatilo pogrešno rješenje?',
-         r'''
-<p>Da $b_1 \ne 0$ (inače $B$ ima vodeću nulu i ne može odrediti $a_i$), da svaki odgriz ne izlazi izvan $C$, da se ostali umnošci $a_i b_j$ ($j \ge 2$) doslovno podudaraju s odgovarajućim znamenkama (npr. umnožak $12$ ne smije se podudariti s „1” pa „2” drukčije), i da se na kraju potroši točno $|C|$ znamenki. Složenost je $O(9 |C|)$ po testu, ukupno $O(\sum |C|)$.</p>
-'''),
-    ],
     'tips': [
         r'''Kad izlaz ovisi o malom broju „ključnih” nepoznanica (ovdje jedna znamenka), isprobaj sve njihove vrijednosti i za svaku napravi deterministično parsiranje.''',
         r'''Prije parsiranja dokaži jednoznačnost (ovdje: jednoznamenkasti i dvoznamenkasti kandidat ne mogu istodobno biti valjani); tako izbjegavaš backtracking.''',
@@ -360,24 +288,6 @@ PROBLEMS = [
         r'''
 <p>Ne vraćaj se ulijevo nikad i prekini provjeru čim broj koraka premaši $m$ (inače prijeti prelijevanje). Gornja granica za $x$ je $\max a_i \cdot m \le 10^{17}$.</p>
 ''',
-    ],
-    'coach': [
-        ('Zašto se odgovor traži binarnim pretraživanjem, a ne izravno?',
-         r'''
-<p>Izravno optimiranje puta je teško, ali je predikat „u $m$ koraka može se postići $\min_i d_i \ge x$” monoton u $x$: ako put radi za $x$, radi i za svaki manji $x$. Zato je dovoljno napisati provjeru za fiksan $x$ i binarno pretražiti najveći $x$ za koji uspijeva. Granice: $0$ (uvijek moguće) i $m \cdot \max a_i$ (jedna biljka ne može dobiti više).</p>
-'''),
-        ('Kako izgleda optimalan put za fiksan $x$ i zašto se nikad ne vraćamo ulijevo?',
-         r'''
-<p>Svaki posjet biljci $i$ osim prvog zahtijeva da s nje odemo i vratimo se – to su barem dva koraka. Odlazak ulijevo zalijeva biljku $i-1$, koja je već zadovoljena kad obrađujemo redom slijeva, dok odlazak udesno zalijeva biljku $i+1$ koja će nam tek trebati. Dakle svaki par koraka „$i \to i-1 \to i$” možemo zamijeniti parom „$i \to i+1 \to i$” bez štete: broj koraka je isti, biljka $i$ dobiva isto, a umjesto nepotrebne obrane biljke $i-1$ dobiva korisnu obranu biljka $i+1$. Zato promatramo samo puteve oblika: kreni s položaja $0$, na svakoj biljci napravi potreban broj šetnji $i \to i+1 \to i$, pa prijeđi dalje.</p>
-'''),
-        ('Koliko koraka pohlepa troši na biljci $i$ i što daruje biljci $i+1$?',
-         r'''
-<p>Kad stupimo na $i$ (1 korak) ona ima obranu $d_i$ (od ranijih posjeta s biljke $i-1$) uvećanu za $a_i$. Treba joj $t_i = \lceil (x - d_i)/a_i \rceil$ zalijevanja ukupno, pa je potrebno $t_i - 1$ dodatnih šetnji, svaka po 2 koraka: ukupno $2t_i - 1$ koraka. Svaka šetnja stupa i na $i+1$, pa $d_{i+1}$ raste za $(t_i - 1) a_{i+1}$. Ako je $d_i \ge x$ već pri dolasku, dovoljno je stupiti na nju (1 korak) samo ako dalje ima posla; ako nema, možemo stati. Zato broj koraka uspoređujemo s $m$ samo kad neka biljka zaista zahtijeva zalijevanje.</p>
-'''),
-        ('Kako izbjeći prelijevanje i koliko je sve zajedno brzo?',
-         r'''
-<p>$t_i$ može biti do $\approx 10^{17}$ pa $2t_i - 1$ stane u 64 bita, ali $(t_i - 1) a_{i+1}$ ne bi stalo ($10^{17} \cdot 10^5$). Rješenje: prvo dodaj korake i prekini ako su premašili $m$; tek tada je $t_i - 1 \le m/2 \le 5 \cdot 10^{11}$, pa je $(t_i - 1) a_{i+1} \le 5 \cdot 10^{16}$ sigurno. Binarno pretraživanje ima $\log_2 10^{17} \approx 57$ iteracija, svaka $O(n)$: $O(n \log(m \max a))$.</p>
-'''),
     ],
     'tips': [
         r'''„Maksimiziraj minimum” + monoton uvjet = binarno pretraživanje po odgovoru; sav trud ide u brzu provjeru za fiksan prag.''',
@@ -431,24 +341,6 @@ PROBLEMS = [
         r'''
 <p>Orbite imaju veličinu potenciju broja $2$, a svaka mora sadržavati $k + 1$ različitih vitezova (vitez i njegovih $k$ protivnika). Zato je nužno $k < \mathrm{lowbit}(n)$. Za konstrukciju probaj protivnika $j \oplus i$ (XOR, indeksi od $0$) i uvjeri se da je to leksikografski najmanje.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako uvjet zadatka izgleda u jeziku permutacija?',
-         r'''
-<p>Runda $i$ je involucija bez fiksnih točaka $\sigma_i$ ($\sigma_i(a) = b \Leftrightarrow$ $a$ i $b$ se bore). Uvjet kaže: ako je $\sigma_i(a) = b$, $\sigma_i(c) = d$ i $\sigma_j(a) = c$, tada $\sigma_j(b) = d$, tj. $\sigma_j(\sigma_i(a)) = \sigma_i(\sigma_j(a))$. Uvjet „$a, b, c, d$ različiti” automatski vrijedi: $b \ne a$, $c \ne a$ (nema fiksnih točaka), $b \ne c$ (par se bori najviše jednom, pa $\sigma_i(a) \ne \sigma_j(a)$), $d \ne c$, $d \ne a$ (inače $\sigma_i(a) = c = \sigma_j(a)$), $d \ne b$ (inače $c = a$). Dakle uvjet je točno $\sigma_i \sigma_j = \sigma_j \sigma_i$ za svaki par rundi, uz to da su sva sparivanja po parovima „disjunktna”.</p>
-'''),
-        ('Zašto su orbite veličine $2^s$ i zašto svaka ima barem $k + 1$ elemenata?',
-         r'''
-<p>Neka je $G$ grupa generirana svim $\sigma_i$. Generatori komutiraju i involucije su, pa je $G$ komutativna i svaki element $g$ zadovoljava $g^2 = \mathrm{id}$: $G$ je vektorski prostor nad $\mathbb{Z}_2$, $|G| = 2^r$. Orbita viteza $a$ je $\{g(a) : g \in G\}$; preslikavanje $g \mapsto g(a)$ je konstantno na klasama podgrupe stabilizatora $H_a$ i različito na različitim klasama, pa je $|\text{orbita}| = |G|/|H_a|$ – potencija broja 2. Nadalje, $a, \sigma_1(a), \dots, \sigma_k(a)$ su $k + 1$ različitih vitezova (protivnici su različiti) i svi su u orbiti od $a$. Dakle svaka orbita ima veličinu $2^s \ge k + 1$.</p>
-'''),
-        ('Kako iz toga slijedi nužan uvjet $k < \\mathrm{lowbit}(n)$?',
-         r'''
-<p>Orbite particioniraju vitezove, pa je $n$ zbroj potencija broja $2$ od kojih je svaka $\ge 2^s$, gdje je $2^s$ najmanja orbita. Sve su potencije $\ge 2^s$ višekratnici od $2^s$, pa $2^s \mid n$, dakle $2^s \le \mathrm{lowbit}(n)$ (najveća potencija dvojke koja dijeli $n$). Zajedno s $k + 1 \le 2^s$ dobivamo $k + 1 \le \mathrm{lowbit}(n)$. Za $k \ge \mathrm{lowbit}(n)$ odgovor je <code>Impossible</code>.</p>
-'''),
-        ('Zašto XOR-konstrukcija radi i zašto je leksikografski najmanja?',
-         r'''
-<p>Neka je $L = \mathrm{lowbit}(n)$ i vitezovi indeksirani $0..n-1$. U rundi $i$ ($1 \le i \le k < L$) protivnik viteza $j$ je $j \oplus i$. Kako je $i < L$ i $L \mid n$, $j \oplus i$ ostaje u istom bloku od $L$ uzastopnih indeksa, dakle unutar $[0, n)$. Preslikavanje je involucija bez fiksnih točaka, različite runde daju različite protivnike ($j \oplus i \ne j \oplus i'$), a XOR-ovi komutiraju. Leksikografska minimalnost: indukcijom po rundama, ako su runde $1..i-1$ XOR-runde, grupa koju generiraju je $\{x \mapsto x \oplus t : t < 2^p\}$ za najmanji $2^p \ge i$. Vitez $0$ već se borio s $1, \dots, i-1$, pa je najmanji dopušteni protivnik $i$; komutiranje s $x \mapsto x \oplus t$ tada <em>prisiljava</em> $\sigma_i(t) = i \oplus t$ za sve $t < 2^p$. Sljedeći još nesparen vitez je početak idućeg bloka i argument se ponavlja. Svaki je zapis dakle najmanji mogući, a raspored se može dovršiti (XOR radi za sve $k < L$).</p>
-'''),
     ],
     'tips': [
         r'''Uvjete oblika „ako se $a$–$b$, $c$–$d$ i $a$–$c$ bore, onda i $b$–$d$” pokušaj zapisati kao <strong>komutiranje permutacija</strong>; time se kombinatorni uvjet pretvara u algebarski.''',
@@ -505,24 +397,6 @@ PROBLEMS = [
         r'''
 <p>Broj intervala bez jedinica je zbroj $\frac{g(g+1)}{2}$ po prazninama duljine $g$ između blokiranih pozicija. DP po posljednjoj blokiranoj poziciji: $f(i, j, p)$ = broj podskupova s posljednjom blokadom na $i$, $j$ intervala, parnost $p$; prijelaz preskače samo nule i dvojke do sljedeće blokade.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako riješiti zadatak bez dvojki?',
-         r'''
-<p>Ako su samo $0$ i $1$, svaka operacija bira jedan od $k$ intervala koji ne sadrže jedinicu, neovisno o prethodnima, i nema što pokrivati: točno $k^m$ nizova. Intervali bez jedinica su podintervali maksimalnih blokova nula; blok duljine $g$ daje $\frac{g(g+1)}{2}$ intervala.</p>
-'''),
-        ('Kako se uvjet „svaka dvojka mora biti pokrivena” pretvara u zbroj lakših zadataka?',
-         r'''
-<p>Za jednu dvojku: (mora biti pokrivena) $=$ (smije biti pokrivena, tj. ponaša se kao $0$) $-$ (nije pokrivena, tj. nijedan interval ne smije sadržavati tu poziciju: ponaša se kao $1$). Za više dvojki primjenom istog identiteta po svakoj dobivamo uključivanje–isključivanje: $$\text{odg} = \sum_{S \subseteq \text{dvojke}} (-1)^{|S|}\, k(S)^m,$$ gdje $k(S)$ = broj intervala koji ne sadrže nijednu jedinicu ni poziciju iz $S$. To je točno formula „broj nizova koji pokrivaju sve” = $\sum_S (-1)^{|S|} \cdot$ (broj nizova koji izbjegavaju $S$).</p>
-'''),
-        ('Podskupova je $2^{\\#2}$ – kako ih ne nabrajati?',
-         r'''
-<p>Pribrojnik ovisi samo o parnosti $|S|$ i o $k(S)$. Nazovimo <em>blokiranima</em> jedinice i pozicije iz $S$; $k(S)$ je zbroj $\frac{g(g+1)}{2}$ po prazninama duljine $g$ između uzastopnih blokiranih pozicija (uz rubne blokade $a_0 = a_{n+1} = 1$). Zato je prirodan DP po blokiranim pozicijama: $f(i, j, p)$ = broj izbora $S$ među dvojkama na pozicijama $\le i$, takvih da je $i$ blokirana, ukupno $j$ intervala lijevo od $i$ i $|S| \equiv p \pmod 2$. Prijelaz: sljedeća blokirana pozicija $i' > i$, između njih samo nule i dvojke (koje nisu u $S$); ako je $a_{i'} = 1$, parnost ostaje, ako je $a_{i'} = 2$, parnost se mijenja; $j$ raste za $\frac{g(g+1)}{2}$, $g = i' - i - 1$. Preko jedinice se ne može preskočiti.</p>
-'''),
-        ('Kolika je složenost i kako se računa konačni odgovor?',
-         r'''
-<p>Stanja: $i \le n + 1$, $j \le \frac{n(n+1)}{2} \approx 5050$, $p \in \{0,1\}$; prijelaza po stanju do $n$. Ali do pozicije $i$ broj intervala je najviše $\frac{i(i+1)}{2}$, pa je ukupni rad $\sum_i (n - i) \cdot \frac{i^2}{2} \approx \frac{n^4}{24} \approx 4 \cdot 10^6$ za $n = 100$ – daleko ispod granice, čak i za $50$ velikih testova. Odgovor je $\sum_j \big(f(n+1, j, 0) - f(n+1, j, 1)\big) \cdot j^m \bmod (10^9 + 7)$, s $j^m$ brzim potenciranjem; pripazi da razlika bude nenegativna prije množenja.</p>
-'''),
     ],
     'tips': [
         r'''„Svaki element skupa $X$ mora biti pokriven” $\Rightarrow$ uključivanje–isključivanje po podskupu $S \subseteq X$ nepokrivenih: $\sum_S (-1)^{|S|}\cdot$(broj načina koji izbjegavaju $S$).''',
@@ -607,24 +481,6 @@ PROBLEMS = [
 <p>Čvor segmentnog stabla čuva $2 \times 2$ tablicu $f[l][r]$: najmanji maksimum podjele segmenta, gdje $l$ (odnosno $r$) kaže je li lijevi (desni) rubni vojnik u timu koji izlazi iz segmenta. Spajanje: $f[i][j] = \min_k \max(L[i][k], R[k][j])$ – (min, max)-umnožak matrica.</p>
 ''',
     ],
-    'coach': [
-        ('Zašto je dovoljno promatrati samo $2n - 1$ vrijednosti donje granice?',
-         r'''
-<p>U svakoj podjeli najslabiji tim ima snagu iz skupa $V = \{a_i\} \cup \{a_i + a_{i+1}\}$. Za $v \in V$ neka je $M(v)$ najmanji mogući maksimum među podjelama u kojima je svaki tim $\ge v$ ($\infty$ ako nema takve). Optimalna podjela s minimumom $v^*$ i maksimumom $\mu$ daje $M(v^*) \le \mu$, pa je $M(v^*) - v^* \le \mu - v^* = \text{opt}$. Obratno, podjela koja postiže $M(v)$ ima minimum $\ge v$, dakle razliku $\le M(v) - v$, pa je $\text{opt} \le M(v) - v$ za svaki $v$. Zato je $\text{opt} = \min_{v \in V} (M(v) - v)$.</p>
-'''),
-        ('Kako izračunati $M(v)$ za jedan fiksan $v$?',
-         r'''
-<p>Dinamičkim programiranjem slijeva: $\mathrm{dp}[i]$ = najmanji maksimum podjele prvih $i$ vojnika; $\mathrm{dp}[i] = \min(\max(\mathrm{dp}[i-1], a_i),\ \max(\mathrm{dp}[i-2], a_{i-1} + a_i))$, uz zabranu timova sa snagom $< v$ (tretiramo ih kao $+\infty$). To je $O(n)$ po $v$, ukupno $O(n^2)$ – previše. No kad $v$ prijeđe na sljedeći kandidat, promijeni se (zabrani) samo tim čija je snaga jednaka prethodnom kandidatu: jedna točkasta promjena.</p>
-'''),
-        ('Kako DP po nizu pretvoriti u strukturu koja podržava točkaste promjene?',
-         r'''
-<p>Segmentno stablo nad pozicijama. Za segment $[l, r]$ čuvamo $f[p][q]$, $p, q \in \{0, 1\}$: najmanji maksimum podjele vojnika $l..r$ pri čemu $p = 1$ znači da je vojnik $l$ desni član para $(l-1, l)$ (trošak tog para plaćen je lijevo), a $q = 1$ da je vojnik $r$ lijevi član para $(r, r+1)$ (trošak plaćen ovdje). List $i$: $f[0][0] = a_i$ (sam), $f[0][1] = a_i + a_{i+1}$ (par počinje), $f[1][0] = -\infty$ (član para plaćenog lijevo – neutralno za $\max$), $f[1][1] = +\infty$ (nemoguće). Spajanje lijevog $L$ i desnog $R$: $f[p][q] = \min_{k} \max(L[p][k], R[k][q])$, gdje $k = 1$ znači da par prelazi granicu. To je asocijativan (min, max)-umnožak $2 \times 2$ matrica, pa stablo radi; identitet ima $-\infty$ na dijagonali i $+\infty$ izvan nje (za prazne listove). $M(v) = f_{\text{korijen}}[0][0]$.</p>
-'''),
-        ('Kako sve zajedno teče i kolika je složenost?',
-         r'''
-<p>Sortiraj kandidate $(v, \text{list}, \text{tip})$. Za svaki različiti $v$ rastuće: pročitaj $M(v)$ iz korijena i ažuriraj odgovor $M(v) - v$; zatim za svaki tim snage točno $v$ postavi njegovu vrijednost u listu na $+\infty$ i prepravi put do korijena. Ukupno $2n - 1$ ažuriranja po $O(\log n)$, plus sortiranje: $O(n \log n)$. Ako je $M(v) = \infty$ (nema podjele bez slabih timova), preskoči. Snage do $2 \cdot 10^9$ po apsolutnoj vrijednosti: 64-bitni tip, a $\infty$ neka bude npr. $\mathrm{LLONG\_MAX}/4$ da zbrajanja ne preliju.</p>
-'''),
-    ],
     'tips': [
         r'''„Minimiziraj (max − min)” često se rješava fiksiranjem minimuma (ili maksimuma) iz malog skupa kandidata i optimiranjem druge veličine.''',
         r'''DP po nizu s konstantno mnogo stanja može se ubaciti u segmentno stablo kao umnožak malih matrica u (min, max) ili (min, +) polugrupi – time točkaste promjene ulaza koštaju $O(\log n)$.''',
@@ -682,24 +538,6 @@ PROBLEMS = [
 <p>Kad je skup kupljenih knjiga fiksiran, najviše novca je „zbroj kupljenih plus najjeftinija nekupljena minus jedan”. Zašto točno tako, i zašto postoji nekupljena knjiga?</p>
 ''',
     ],
-    'coach': [
-        ('Koje knjige BaoBao kupuje bez obzira na iznos novca i što to odmah rješava?',
-         r'''
-<p>Knjige cijene $0$: uvjet „novac $\ge$ cijena” uvijek vrijedi. Neka ih je $z$. Ako je $m < z$, nemoguće je kupiti samo $m$ knjiga: <code>Impossible</code>. Ako je $m = n$, novac možemo uzeti beskonačno velik: <code>Richman</code>. Inače $m < n$ i $m \ge z$.</p>
-'''),
-        ('Ako znamo da će se kupiti točno $k = m - z$ knjiga pozitivne cijene, koje su to?',
-         r'''
-<p>Uvijek prvih $k$ pozitivnih knjiga u redoslijedu obilaska. Naime, pretpostavimo da je s nekim iznosom kupljena pozitivna knjiga $j$, a preskočena pozitivna knjiga $i < j$. U trenutku $i$ novac je bio barem toliki kao u trenutku $j$ (novac samo pada), a ipak $a_i >$ novac $\ge a_j$. To je moguće, ali tada postoji strogo bolji iznos? Ne trebamo to; dovoljno je primijetiti sljedeće: skup kupljenih knjiga jednoznačno je određen iznosom, a mi tražimo <em>najveći</em> iznos s točno $m$ kupljenih. Za najveći iznos tvrdimo da se kupuje baš prvih $k$ pozitivnih: idući korak pokazuje da je iznos $S + p - 1$ ostvariv s prvih $k$ knjiga, a svaki iznos $\ge S + p$ kupuje barem $k + 1$ pozitivnih knjiga (kupuje sve prve $k$ jer je novac u trenutku svake od njih barem $S + p - (\text{zbroj prethodnih}) \ge$ njena cijena, i još stigne do knjige cijene $p$ s barem $p$ novca).</p>
-'''),
-        ('Zašto je odgovor $S + p - 1$, gdje je $S$ zbroj prvih $k$ pozitivnih knjiga, a $p$ najmanja cijena među preostalim pozitivnim knjigama?',
-         r'''
-<p>S iznosom $S + p - 1$: kad dođemo do $i$-te od prvih $k$ pozitivnih knjiga, imamo $S + p - 1 - (\text{zbroj prethodnih}) \ge a_i + p - 1 \ge a_i$, pa je kupujemo; nakon svih $k$ ostaje $p - 1$, što je manje od svake preostale cijene (sve su $\ge p$), pa ne kupujemo više ništa. Točno $m$ knjiga. S iznosom $S + p$ ili većim kupili bismo i knjigu cijene $p$ (pokazano u prethodnom koraku), dakle više od $m$. Zato je $S + p - 1$ maksimum.</p>
-'''),
-        ('Zašto uvijek postoji „najjeftinija preostala” knjiga i na što paziti pri računanju?',
-         r'''
-<p>Jer je $m < n$: kupujemo $z$ nula i $k = m - z$ pozitivnih, dakle $n - m \ge 1$ pozitivnih ostaje. Zbroj $S$ može biti do $10^5 \cdot 10^9 = 10^{14}$, pa treba 64-bitni tip. Redoslijed provjera: prvo $m = n$ (<code>Richman</code>), zatim $m < z$ (<code>Impossible</code>).</p>
-'''),
-    ],
     'tips': [
         r'''Pohlepni proces koji ovisi o parametru („novac”) je monoton: veći iznos kupuje nadskup knjiga. Traženi ekstrem tada je „točka prije prve promjene”, ovdje $S + p - 1$.''',
         r'''Elemente koji se biraju bez obzira na parametar (cijena $0$) izdvoji odmah – oni određuju rubne slučajeve <code>Impossible</code>/<code>Richman</code>.''',
@@ -755,24 +593,6 @@ PROBLEMS = [
         r'''
 <p>Za lijevu stranu obrađuj stupce rastuće po $x$: skupina žive klase $k$ stiže u stupac $x$ točno kad ondje „slijeću” novi igrači klase $k$; klasa preživi točno ako je (živi + novi) $= 1$. Isto zdesna padajuće. Vrijednost ovisi o $x_0$ samo kroz to koji su stupci lijevo/desno – kandidati $x_i - 1, x_i, x_i + 1$.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako se točno giba jedan igrač?',
-         r'''
-<p>Dok je $y \ne y_0$, jedan od poteza $(x, y \mp 1)$ smanjuje Manhattan udaljenost, a oni imaju prioritet pred vodoravnima: igrač ide okomito do reda $y_0$, za $|y_i - y_0|$ koraka, i stiže u $(x_i, y_0)$ u trenutku $\delta_i = |y_i - y_0|$. Zatim ide vodoravno prema $x_0$ i stiže u trenutku $d_i = \delta_i + |x_i - x_0|$. Ako je $x_i = x_0$, igrač je već na cilju nakon okomitog dijela.</p>
-'''),
-        ('Koji se parovi igrača mogu sudariti?',
-         r'''
-<p>Sudar je ista točka u istom trenutku, izvan pošiljke. Igrač lijevo od $x_0$ u trenutku $t \ge \delta_i$ nalazi se u $(x_0 - (d_i - t), y_0)$, dakle strogo lijevo od $x_0$ do dolaska; igrač desno je strogo desno; igrač u stupcu $x_0$ je na okomici $x = x_0$ izvan reda $y_0$ ili na cilju. Zato se igrači s <em>različitih</em> strana ne mogu sresti izvan cilja, a igrači stupca $x_0$ ne ginu nikad (dva igrača u istom stupcu s iste strane reda $y_0$ zadržavaju razmak, s različitih strana sreću se samo u $(x_0, y_0)$, tj. na cilju). Dva igrača lijevo od $x_0$: u vodoravnoj fazi oba su u $x_0 - (d_i - t)$, pa se preklapaju točno ako $d_i = d_j$, tj. $\delta_i - x_i = \delta_j - x_j$. Ako je $d_i = d_j$, doista se sretnu: onaj s manjim $x$ ima manji $\delta$, stiže u red ranije i u trenutku $\delta_j$ nalazi se točno u $(x_j, y_0)$ – gdje igrač $j$ upravo silazi. (Sudar u okomitoj fazi, isti stupac i različite strane reda, isti je slučaj: $d_i = d_j$.)</p>
-'''),
-        ('Kako prebrojati preživjele s jedne strane za zadani $x_0$?',
-         r'''
-<p>Za lijevu stranu klasa igrača je $k_i = \delta_i - x_i$; svi u klasi imaju istu udaljenost $d = k + x_0$ i putuju kao jedna „skupina” po redu $y_0$. Skupina stiže u stupac $x$ točno u trenutku kad igrači klase $k$ iz stupca $x$ silaze u red. Ako je u tom trenutku u točki $(x, y_0)$ više od jednog igrača (živi u skupini + novi iz stupca), svi ginu; ako je točno jedan, on nastavlja. Dakle obrađujemo stupce lijevo od $x_0$ redom rastuće po $x$ i za svaku klasu držimo indikator „skupina živa”: $\text{živa}' = [\text{živa} + \text{novi} = 1]$. Broj živih klasa nakon svih stupaca $< x_0$ je broj preživjelih slijeva. Zdesna simetrično s $k_i = \delta_i + x_i$ i stupcima padajuće.</p>
-'''),
-        ('Kako obraditi sve $x_0$ odjednom i zašto su dovoljni kandidati $x_i \\pm 1$, $x_i$?',
-         r'''
-<p>Lijeva strana ovisi o $x_0$ samo kroz skup stupaca $x < x_0$; obrađujemo ih rastuće i broj živih klasa prati se inkrementalno („sweep” po $x_0$). Desna strana ovisi o stupcima $x > x_0$: obradimo ih unaprijed padajuće i spremimo broj živih klasa nakon svakog stupca (sufiksne vrijednosti). Igrači sa $x_i = x_0$ svi prežive. Odgovor za $x_0$ je zbroj tih triju veličina. Kao funkcija od $x_0$ vrijednost se može mijenjati samo kad $x_0$ prijeđe neki stupac, pa je konstantna na intervalima između susjednih stupaca; kandidati $x_i - 1$, $x_i$, $x_i + 1$ pokrivaju svaki takav interval i svaki stupac. Složenost $O(n \log n)$ zbog sortiranja (ili $O(n + 10^5)$ s brojanjem), s nizovima indeksiranima pomaknutim ključem $k + 10^5$.</p>
-'''),
     ],
     'tips': [
         r'''Prvo ručno izvedi trajektoriju jednog igrača iz pravila prioriteta; često se cijela simulacija svede na zatvorenu formulu (okomito pa vodoravno).''',
@@ -832,24 +652,6 @@ PROBLEMS = [
 <p>Rasporedi $i$ vrhova u niz ($i!$), reži ga na $j$ komada duljine $\ge 2$ (kompozicije: $\binom{i-j-1}{j-1}$), pa podijeli s $2^j j!$ zbog smjera i poretka puteva. Slučaj $m = n$ je Hamiltonov ciklus: $(n-1)!/2$.</p>
 ''',
     ],
-    'coach': [
-        ('Kako izgleda graf koji je podgraf ciklusa kroz sve vrhove?',
-         r'''
-<p>Ciklus kroz sve vrhove ima svaki stupanj $2$, pa podgraf ima stupnjeve $\le 2$. Ako podgraf sadrži ciklus, taj ciklus je dio Hamiltonova ciklusa, a jedini ciklus sadržan u ciklusu je on sam: podgraf je cijeli Hamiltonov ciklus i $m = n$. Ako je $m > n$, odgovor je $0$. Za $m < n$ graf je acikličan sa stupnjevima $\le 2$: disjunktna unija puteva, i to točno $n - m$ puteva (svako stablo sa $v$ vrhova ima $v - 1$ bridova, pa je broj komponenata $n - m$). Obrat: svaki takav skup puteva može se spojiti u ciklus (poveži krajeve puteva redom), pa su to točno podciklički grafovi.</p>
-'''),
-        ('Kako prebrojati particije na $k = n - m$ puteva?',
-         r'''
-<p>Razdvojimo puteve s jednim vrhom (izolirani) od onih s barem dva. Neka ih je $j$ „pravih”; izoliranih je $k - j$ i biramo ih na $\binom{n}{k-j}$ načina. Preostaje $i = n - (k - j)$ vrhova rasporediti u $j$ puteva s po $\ge 2$ vrha. Poredajmo tih $i$ vrhova u niz na $i!$ načina i režimo ga na $j$ uzastopnih komada duljine $\ge 2$: to je kompozicija broja $i$ na $j$ dijelova $\ge 2$, tj. kompozicija broja $i - j$ na $j$ pozitivnih dijelova, kojih je $\binom{i-j-1}{j-1}$. Svaki skup puteva tako je prebrojan $2^j j!$ puta (svaki put u dva smjera, putevi u $j!$ poredaka).</p>
-'''),
-        ('Kako sve zajedno izgleda kao formula i kolika je složenost?',
-         r'''
-<p>$$\text{odg} = \sum_{j=0}^{k} \binom{n}{k-j} \cdot \frac{(n-k+j)!}{2^j\, j!} \cdot \binom{n-k-1}{j-1},$$ uz $i = n - k + j \ge 2j$ i uz dogovor da je za $j = 0$ pribrojnik $1$ ako je $i = 0$ (svi vrhovi izolirani, $m = 0$), inače $0$. Za $m = n$ odgovor je $(n-1)!/2$ (Hamiltonovi ciklusi), za $m > n$ nula. Uz predračun faktorijela, inverza i potencija od $2^{-1}$ svaki test je $O(k) = O(n)$, a $\sum n \le 3 \cdot 10^7$.</p>
-'''),
-        ('Zašto je izraz $\x08inom{n-k-1}{j-1}$ neovisan o $j$ u gornjem indeksu i što s $j = 0$?',
-         r'''
-<p>Jer $i - j - 1 = (n - k + j) - j - 1 = n - k - 1 = m - 1$: broj kompozicija ovisi samo o broju bridova. Za $j = 0$ nema pravih puteva, pa moraju svi vrhovi biti izolirani ($m = 0$): tada je $\binom{n}{k}=1$ i pribrojnik je $1$; za $m > 0$ i $j = 0$ pribrojnik je $0$ (nemoguće). Modularno: koristi $\binom{a}{b} = 0$ za $b < 0$ ili $b > a$, pa formula sama daje ispravne nule za $m = 0$, $j \ge 1$.</p>
-'''),
-    ],
     'tips': [
         r'''„Podgraf ciklusa/puta/stabla” najprije opiši strukturno (stupnjevi, acikličnost, broj komponenata) – prebrojavanje tada postane standardna kombinatorika.''',
         r'''Za prebrojavanje skupova puteva koristi „poredaj pa reži”: $i!$ poredaka, kompozicije za rezove, pa podijeli simetrijama ($2$ po putu, $j!$ za poredak puteva).''',
@@ -907,20 +709,6 @@ PROBLEMS = [
         r'''
 <p>Simuliraj dok je $k > 0$ i $x > 1$; preostalih $k$ koraka odlučuje samo parnost.</p>
 ''',
-    ],
-    'coach': [
-        ('Koliko iteracija $f$ zapravo treba simulirati?',
-         r'''
-<p>Za $x \le 10^9$ imamo najviše $10$ znamenki, a svaka ima najviše $2$ rupe, pa je $f(x) \le 20$. Zatim $f(f(x)) \le 4$ (dvoznamenkasti broj do $20$), pa $f^3(x) \le 2$, a $f(2) = 0$. Dakle nakon najviše $4$ koraka vrijednost je $0$ ili $1$; petlja „dok je $x > 1$” završava odmah.</p>
-'''),
-        ('Što se događa kad vrijednost postane $0$ ili $1$?',
-         r'''
-<p>$f(0) = 1$ (znamenka $0$ ima jednu rupu) i $f(1) = 0$, pa se vrijednosti izmjenjuju. Ako preostaje još $k$ koraka, konačna je vrijednost $x$ za paran $k$ i $1 - x$ za neparan $k$. Zato $k \le 10^9$ ne stvara problem.</p>
-'''),
-        ('Zašto je važno posebno tretirati $k = 0$ i ulaz $x = 0$?',
-         r'''
-<p>Za $k = 0$ ne primjenjujemo ništa: odgovor je $x$ (primjer $10^9, 0 \mapsto 10^9$). Za $x = 0$ funkcija <em>ne</em> vraća $0$ nego $1$ – ako se broj rupa računa petljom „dok $x > 0$”, slučaj $x = 0$ mora se obraditi zasebno. Petlja „dok $k > 0$ i $x > 1$” prirodno staje i za $x = 0$, a parnost preostalog $k$ tada daje $0$ ili $1$.</p>
-'''),
     ],
     'tips': [
         r'''Funkcije na znamenkama (zbroj znamenki, broj rupa…) drastično smanjuju broj: nakon $O(1)$ koraka ulazi se u mali ciklus. Simuliraj do ciklusa, ostatak riješi modulom duljine ciklusa.''',

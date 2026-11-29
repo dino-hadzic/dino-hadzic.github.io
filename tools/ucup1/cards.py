@@ -5,9 +5,10 @@ Koriste ga gen.py (novogenerirani stageovi) i inject_stats.py (postojeći index.
 import json
 import os
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-STATS_PATH = os.path.join(HERE, 'content', 'stats.json')
-STAGE_STATS_PATH = os.path.join(HERE, 'content', 'stage_stats.json')
+import season
+
+STATS_PATH = os.path.join(season.CONTENT, 'stats.json')
+STAGE_STATS_PATH = os.path.join(season.CONTENT, 'stage_stats.json')
 
 _stats = None
 _stage_stats = None

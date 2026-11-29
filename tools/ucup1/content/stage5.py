@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 5: Osijek. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage5.py."""
+"""1st Universal Cup – Stage 5: Osijek. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage5.py."""
 
 STAGE = {
     'no': 5,
@@ -36,24 +36,6 @@ gdje svaka suma ide po svih $n^2$ (uređenih) puteva u stablu. Rezultate ispiši
 <p>AND: zadrži samo čvorove s oba bita — komponenta veličine $s$ daje $s^2$ puteva. OR: komplementarno (čvorovi s oba bita $0$), oduzmi od $n^2$. XOR: DP po stablu s $4$ stanja (parnost bita $i$, parnost bita $j$) po čvoru, spajaj djecu i broji puteve s LCA u čvoru.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: kvadrat kroz parove bitova',
-         r'''
-<p>$v^2 = \sum_{i,j} 2^{i+j} v_i v_j$. Zato je $\sum A_{uv}^2 = \sum_{i,j} 2^{i+j}\cdot\#\{(u,v) : A_{uv} \text{ ima bitove } i \text{ i } j\}$ — treba prebrojati puteve po svojstvu za $625$ parova bitova (ili $325$ zbog simetrije).</p>
-'''),
-        ('Opažanje 2: AND i OR su brojanje komponenata',
-         r'''
-<p>AND puta ima bit $i$ i $j$ $\iff$ svi čvorovi puta imaju oba bita; put leži u komponenti šume induciranoj tim čvorovima. Zbroj $s^2$ po komponentama — DSU ili DFS, $O(n)$ po paru. OR: put nema bit $i$ ni $j$ $\iff$ svi čvorovi imaju oba bita $0$; broj puteva s oba bita $= n^2 - (\text{bez } i) - (\text{bez } j) + (\text{bez oba})$ (uključivanje-isključivanje na komponentama).</p>
-'''),
-        ('Algoritam: XOR',
-         r'''
-<p>$dp[v][a][b]$ = broj puteva koji počinju u podstablu od $v$ i završavaju u $v$ s parnostima $(a, b)$ bitova. Pri spajanju djeteta $c$ u $v$: puteve s LCA $v$ dobiješ kombiniranjem $dp[v]$ (dosadašnje djece + sam $v$) s $dp[c]$ (pomaknuto za vrijednost $v$): traži $a = b = 1$. Zatim $dp[v] \mathrel{+}= dp[c] \oplus v$. $O(16 n)$ po paru bitova.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(25^2 \cdot n)$ s malom konstantom; koristi iterativni DFS (ili BFS-poredak) da izbjegneš duboku rekurziju.</p>
-'''),
-    ],
     'solution': r'''
 <p><b>Zbroj $A^2$.</b> Ako su u $A_{uv}$ postavljeni $i$-ti i $j$-ti bit, taj par bitova pridonosi kvadratu iznos $2^{i+j}$. Zato za svaki par bitova $(i, j)$ zadržimo samo čvorove kojima su oba bita postavljena — dobivamo šumu — i u svakoj komponenti prebrojimo puteve (komponenta veličine $s$ daje $s^2$ uređenih puteva, uključujući one duljine $0$). Ukupno $O(25^2 \cdot n)$, što je dovoljno brzo.</p>
 <p><b>Zbroj $O^2$.</b> Pretpostavimo da su početno svi bitovi postavljeni na svakom putu, pa oduzmimo doprinos puteva na kojima $i$-ti i $j$-ti bit <i>nisu</i> nikad postavljeni. To je simetrično slučaju AND-a: promatramo komponente sastavljene od čvorova kojima su oba bita $0$.</p>
@@ -82,24 +64,6 @@ gdje svaka suma ide po svih $n^2$ (uređenih) puteva u stablu. Rezultate ispiši
         r'''
 <p>Grubom silom nađi za svaki $n$ skup dopuštenih pozicija maksimuma (nije nužno samo sredina). Broj uravnoteženih permutacija eksplodira, pa je za $l, k \le 10^{18}$ nužno da je gotovo cijela lijeva strana leksikografski najmanja; svedi na $n \lesssim 40$ i radi „k-tu permutaciju” brojanjem prefiksa DP-om.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: rekurzija',
-         r'''
-<p>Podniz koji sadrži maksimum $n$ strogo unutra ima maksimum unutra — stabilan. Oni koji počinju ili završavaju na $n$: $n$ komada (uključujući duljinu $1$). Dakle $g(n) = \min_{\ell}\bigl(g(\ell) + g(n-1-\ell)\bigr) + n$, a uravnotežene su one čija podjela postiže minimum na obje strane rekurzivno.</p>
-'''),
-        ('Opažanje 2: brojanje',
-         r'''
-<p>Broj uravnoteženih permutacija duljine $n$: $\sum_{\ell \in \text{dopuštene}} \binom{n-1}{\ell}\, cnt(\ell)\, cnt(n-1-\ell)$ (odaberi vrijednosti za lijevu stranu). Raste superekspoencijalno — za $n \gtrsim 40$ već $\gg 10^{18}$.</p>
-'''),
-        ('Redukcija: veliki $n$',
-         r'''
-<p>Ako je $cnt(\text{lijeva strana}) \gt 10^{18}$, leksikografski $l$-ta permutacija ima lijevu stranu jednaku leksikografski najmanjoj uravnoteženoj (rekurzivno). Konstruiraj je izravno i preostali „slobodni” dio ima duljinu $\le 40$.</p>
-'''),
-        ('Algoritam: $k$-ta po prefiksu',
-         r'''
-<p>Klasično: gradi permutaciju znak po znak; za kandidatsku vrijednost prebroji uravnotežene permutacije s tim prefiksom (DP po intervalima i položaju maksimuma, $O(n^4)$–$O(n^5)$ na $n \le 40$), preskoči ako je broj $\lt l$. Najveću dobiješ zrcalno (ili istim algoritmom na komplementu).</p>
-'''),
     ],
     'solution': r'''
 <p><b>Kako izgledaju uravnotežene permutacije?</b> Najveći element dijeli permutaciju na lijevi podniz $A$ i desni podniz $B$. Svi podnizovi koji počinju ili završavaju u maksimumu nestabilni su (ima ih točno $n$), dok podnizovi koji sadrže maksimum strogo u unutrašnjosti sigurno nisu nestabilni. Stoga
@@ -132,24 +96,6 @@ Operacija s parametrom $k$ košta $\frac{1}{k}$ dolara (grader računa cijenu ka
 <p>Parno-neparno sortiranje (odd-even transposition sort) sortira u $n$ prolaza zamjenama disjunktnih susjednih parova: $n \cdot \frac{2}{n} = 2$ dolara, a $n$ rotacija za $1$ se poništi.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: što radi $k = n-1$',
-         r'''
-<p>Na <code>a b c d e f g h</code> uz izostavljen <code>e</code>: <code>h a b c e d f g</code> — izostavljeni element „preskoči” prethodnika, ostalo je rotacija. Više izostavljenih koji nisu susjedni: neovisne zamjene susjednih parova + globalna rotacija.</p>
-'''),
-        ('Opažanje 2: budžet',
-         r'''
-<p>Uz $\ge n/2$ uključenih indeksa jedna operacija košta $\le 2/n$; $n$ operacija $= 2$. Treba sortirati u $\le n$ rundi disjunktnih susjednih zamjena — točno što radi odd-even sort.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Vodi „virtualnu” rotaciju: nakon $t$ operacija fizički niz je rotiran za $t$, pa parove biraj u logičkim indeksima i preslikaj ih. U rundi $t$ usporedi parove $(2i + (t \bmod 2), 2i + 1 + (t \bmod 2))$ i izostavi drugi element svakog para koji treba zamijeniti; uključi sve ostalo. Nakon $n$ rundi (rotacija $n \equiv 0$) niz je sortiran.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n^2)$ vremena i ispisa, $n \le 5000$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Mali $k$ je skup, veliki $k$ je jeftin. Operacija s $k = n$ nije osobito korisna (samo rotira cijeli niz). Što je s $k = n - 1$? Ako izostavimo jedan element, npr. $e$ u nizu <code>a b c d e f g h</code>, dobivamo <code>(h) a b c e d f g h</code>: izostavljeni element zamijeni mjesto sa svojim prethodnikom, a cijeli se niz uz to rotira za jedno mjesto.</p>
 <p>Isto se događa kad god nikoja dva izostavljena elementa nisu susjedna: iz <code>a b c d e f g h</code> uz izostavljene $b$, $e$, $g$ dobivamo <code>(h) b a c e d g f h</code>. Dakle jednom operacijom možemo zamijeniti bilo koji skup međusobno disjunktnih susjednih parova (uz globalnu rotaciju za $1$), a trošak je najviše $\frac{1}{n/2} = \frac{2}{n}$.</p>
@@ -177,24 +123,6 @@ Operacija s parametrom $k$ košta $\frac{1}{k}$ dolara (grader računa cijenu ka
         r'''
 <p>Podijeli pa vladaj + FFT: za svaki dio drži $dp[\text{prvi znak}][\text{koji znak se ne može dodati unutar dijela}][\text{duljina}]$; spajanje lijevog i desnog dijela je konvolucija po duljini uz uvjet da lijevi dio ne može „progutati” prvi znak desnog.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: kanonska pojavljivanja',
-         r'''
-<p>Različitih podnizova $=$ broj kanonskih (pohlepnih) uparivanja. Uparivanje pozicija $p_1 \lt \dots \lt p_k$ je kanonsko $\iff$ za svaki $t$, znak $s_{p_{t+1}}$ ne pojavljuje se u $(p_t, p_{t+1})$. Klasični DP $f[i][k]$ je $O(nk)$ — presporo za $2\cdot10^5$.</p>
-'''),
-        ('Opažanje 2: što treba znati o dijelu pri spajanju',
-         r'''
-<p>Za kanonski podniz unutar segmenta bitni su: prvi znak (da desni dio zna je li lijevi „mogao progutati” njegov početak) i skup znakova koji se ne mogu dodati na kraj unutar segmenta (tj. koji se ne pojavljuju nakon zadnje uparene pozicije). Stanja: $2 \times 3$ po duljini.</p>
-'''),
-        ('Algoritam: podijeli pa vladaj s FFT-om',
-         r'''
-<p>Spoji $L$ i $R$: par (lijevi kanonski $x$, desni kanonski $y$) je kanonski u uniji $\iff$ prvi znak $y$ nije dodatljiv na kraj $x$ unutar $L$. Za svaku kombinaciju stanja (fiksna konstanta) konvoluiraj nizove po duljini (FFT/NTT mod $998\,244\,353$). Pripazi na prazan podniz ($k = 0$) i na to da se „nedodatljivost” u uniji određuje po $R$ (znakovi nakon zadnje pozicije).</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$T(n) = 2T(n/2) + O(n \log n) = O(n \log^2 n)$; odgovor je koeficijent uz duljinu $k$.</p>
-'''),
     ],
     'solution': r'''
 <p>Svakom podnizu pridružimo njegovo <i>kanonsko</i> pojavljivanje — najljevije (pohlepno) uparivanje znakova. Tako svaki različiti podniz brojimo točno jednom.</p>
@@ -229,24 +157,6 @@ i analogno za ostala stanja; svaka je takva suma konvolucija pa je računamo <b>
 <p>Pravci najbliži ishodištu tvore konveksni poligon (presjek poluravnina). Odgovor za $k$ je među stranicama prvih $k$ „slojeva” poligona (skidaj slojeve $5$ puta jer $k \le 5$) i njihovih nekoliko susjeda u smjeru zrake.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: simetrala',
-         r'''
-<p>Brod u trenutku $t$ je na udaljenosti $t$ od $O$; krug zaraze $i$ ima radijus $t$. Brod je unutra $\iff |B - P_i| \le t = |B|$ $\iff$ $B$ je s $P_i$-ne strane simetrale od $OP_i$. Zraka iz $O$ presijeca svaku simetralu najviše jednom, i nakon prijelaza ostaje unutra.</p>
-'''),
-        ('Opažanje 2: slojevi poluravnina',
-         r'''
-<p>Za $k = 1$ odgovor je prvi pravac koji zraka pogodi — stranica poligona $\bigcap$ poluravnina koje sadrže $O$. Za $k = 2$: ili pravac susjedan probijenoj stranici u istom poligonu, ili pravac koji nije u poligonu — a među tima prvi je stranica poligona 2. sloja. Indukcijom: $k$-ti presjek je u prvih $k$ slojeva, i to unutar $O(k)$ stranica oko smjera zrake.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Izgradi $5$ slojeva presjeka poluravnina (uklanjaj pravce koji su stranice, $O(n \log n)$ po sloju). Za upit: u svakom sloju binarno nađi stranicu u smjeru zrake, uzmi nju i po $4$ susjedne s obje strane; izračunaj sve presjeke zrake s tim pravcima, sortiraj i uzmi $k$-ti. Ako ih je manje od $k$ (ili je zraka paralelna/udaljava se), $-1$.</p>
-'''),
-        ('Složenost i numerika',
-         r'''
-<p>$O(n \log n + q \log n)$. Radi u <code>long double</code>; presjek zrake s pravcem $\{X : X \cdot P_i = |P_i|^2/2\}$ je $t = \frac{|P_i|^2}{2\, d \cdot P_i}$ za jedinični smjer $d$ (valjano ako je nazivnik $\gt 0$).</p>
-'''),
-    ],
     'solution': r'''
 <p>Kada nas zaraza iz točke $P_i$ prvi put dostigne? Točno onda kad je naša udaljenost od ishodišta jednaka udaljenosti do $P_i$, tj. kad prijeđemo <b>simetralu</b> dužine između ishodišta i $P_i$. Izračunamo sve te pravce; upit postaje: "kada zraka iz ishodišta presiječe $k$-ti po redu pravac?"</p>
 <p>Pravci najbliži ishodištu (u svakom smjeru) tvore konveksni poligon oko ishodišta — presjek poluravnina koje sadrže ishodište. Za $k = 1$ odgovor je stranica tog poligona kroz koju zraka izlazi. Za $k = 2$ odgovor je ili pravac koji je u poligonu susjedan probijenoj stranici, ili pravac koji uopće nije u poligonu.</p>
@@ -275,24 +185,6 @@ i analogno za ostala stanja; svaka je takva suma konvolucija pa je računamo <b>
         r'''
 <p>$dp_3$ se ne smije ažurirati za sve parove pri svakom znaku; ažuriraj lijeno kad se ponovno pojavi $b$: $dp_3[a][b] \mathrel{+}= dp_2[a][b] \cdot (i - \mathrm{last}_b)$ (koristi staru vrijednost $dp_2$). Redoslijed ažuriranja: od duljih stanja prema kraćima. $O(|s| \cdot |\Sigma|)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: pet stanja',
-         r'''
-<p>Podniz duljine $5$ palindrom $\iff$ oblik <code>a b c b a</code> (c proizvoljan). Standardni automat-DP broji prefikse uzorka; problem su $|\Sigma|^2 \approx 10^4$ parova $(a,b)$ po znaku — $10^{10}$.</p>
-'''),
-        ('Opažanje 2: zamjena „?” brojem pozicija',
-         r'''
-<p>Podniz <code>ab?</code> nastaje iz <code>ab</code> dodavanjem bilo koje kasnije pozicije. Umjesto da za svaki znak dodaš $dp_2[a][b]$ u $dp_3[a][b]$ za sve $a,b$, primijeti da se $dp_3[a][b]$ treba tek kad dođe sljedeći $b$: tada dodaj $dp_2[a][b] \times (\text{broj pozicija od prošlog } b)$. Tako se po znaku obrađuje $O(|\Sigma|)$ parova.</p>
-'''),
-        ('Algoritam: redoslijed',
-         r'''
-<p>Pri znaku $c$ na poziciji $i$, od duljih stanja prema kraćima: (1) <code>ab?ba</code> završava znakom $a = c$: $ans \mathrel{+}= \sum_b dp_4[c][b]$; (2) za sve $a$: lijeno dovrši $dp_3[a][c] \mathrel{+}= dp_2[a][c]\cdot(i - \mathrm{last}_c)$ (nove pozicije od prošlog $c$), zatim $dp_4[a][c] \mathrel{+}= dp_3[a][c]$; (3) $dp_2[a][c] \mathrel{+}= dp_1[a]$; (4) $dp_1[c] \mathrel{+}= 1$; $\mathrm{last}_c = i$. Sve modulo $M$ ($M$ ne mora biti prost — koristimo samo zbrajanje i množenje).</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(|s| \cdot |\Sigma|)$ vremena, $O(|\Sigma|^2)$ memorije.</p>
-'''),
     ],
     'solution': r'''
 <p>Tražimo podnizove oblika <code>ab?ba</code>. Duljina niza je do $10^6$, a alfabet ima oko $100$ znakova, pa moramo izbjeći i vrijeme $|s| \cdot 100^2$ i memoriju $|s| \cdot 100$.</p>
@@ -331,24 +223,6 @@ i analogno za ostala stanja; svaka je takva suma konvolucija pa je računamo <b>
 <p>Granica se postiže: u svakom drugom stupcu složi horizontalne zidove <code>U</code> jedan iznad drugog, a preostale kutove uz rub pokrij vertikalnim zidovima <code>L</code>/<code>R</code> i donjim <code>D</code>. Vlasništvo zidova rasporedi tako da svaka država gradi najviše jedan.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: gornja granica',
-         r'''
-<p>Vrhovi mreže $(n+1)^2$; zid = brid rešetke; „ne dodiruju se ni u krajnjim točkama” = uparivanje. Dakle $\le \lfloor (n+1)^2/2 \rfloor$. Uz dodatni uvjet: svaka država (polje) posjeduje $\le 1$ zid od svoje $4$ stranice.</p>
-'''),
-        ('Opažanje 2: gotovo savršeno uparivanje rešetke',
-         r'''
-<p>Rešetka $(n+1)\times(n+1)$ vrhova ima savršeno uparivanje kad je $(n+1)^2$ paran, inače ostaje jedan vrh. Horizontalni bridovi u svakom drugom stupcu polja pokrivaju parove stupaca vrhova; rubni stupac vrhova pokrij vertikalnim bridovima.</p>
-'''),
-        ('Algoritam: dodjela vlasnika',
-         r'''
-<p>Horizontalni zid između polja $(i, j)$ i $(i+1, j)$ može pripadati gornjem (<code>D</code>) ili donjem (<code>U</code>) polju; u stupcu s naslaganim zidovima svako polje dobije zid na svojoj gornjoj stranici (<code>U</code>), a zadnji redak zid ispod (<code>D</code>). Vertikalni rubni zidovi idu susjednim poljima kao <code>L</code>/<code>R</code> — ta polja su u stupcima bez zidova. Provjeri lokalno da svaki zid ima susjedno slobodno polje.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n^2)$ ispisa.</p>
-'''),
-    ],
     'solution': r'''
 <p>Svaki vrh mreže (kut) može pripadati najviše jednom zidu, a svaki zid zauzima dva kuta. Zato je broj zidova najviše
 $$\left\lfloor \frac{\#\text{kutova}}{2} \right\rfloor = \left\lfloor \frac{(n+1)^2}{2} \right\rfloor.$$
@@ -378,24 +252,6 @@ $$\left\lfloor \frac{\#\text{kutova}}{2} \right\rfloor = \left\lfloor \frac{(n+1
         r'''
 <p>$S = \sum_{j \to i+1} \frac{dp[i]\cdot\mathrm{gifts}[j]}{dp[j]\cdot c_j}$. Brojevi su ogromni — drži ih faktorizirane (mapa prost $\to$ eksponent) i tek na kraju izračunaj modulo.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: periodičnost',
-         r'''
-<p>Proces je deterministički i svako stanje (broj poklona po kući) vraća se u „sve prazno” periodično; osoba $1$ dobiva $1$ poklon dnevno pa se prazni svakih $c_1$ dana. Osoba $j$ prima poklone samo od mentoriranih s manjim indeksom — po topološkom redu period je dobro definiran.</p>
-'''),
-        ('Opažanje 2: lcm-struktura',
-         r'''
-<p>Ako se prvih $i$ kuća resetira svakih $dp[i]$ dana i u tom razdoblju $i+1$ primi $S$ poklona, ona se prazni kad je ukupni broj višekratnik $c_{i+1}$: nakon $\frac{c_{i+1}}{\gcd(c_{i+1}, S)}$ perioda. Odgovor je $dp[n]$ — nakon točno toliko dana sve su kuće istodobno prazne, a ranije to nije moguće jer je $dp[n]$ najmanji zajednički period.</p>
-'''),
-        ('Algoritam: računanje $S$',
-         r'''
-<p>$\mathrm{gifts}[j]$ = broj poklona koje $j$ primi tijekom svog perioda $dp[j]$. U $dp[i]$ dana ($dp[j] \mid dp[i]$) osoba $j$ primi $\mathrm{gifts}[j]\cdot dp[i]/dp[j]$ poklona i isprazni se svaki $c_j$-ti put, pa mentoru $i+1$ pošalje $\frac{dp[i]\,\mathrm{gifts}[j]}{dp[j]\,c_j}$ poklona. Svi članovi su cijeli brojevi, ali golemi: čuvaj $dp$ i $\mathrm{gifts}$ kao eksponente prostih faktora. Za $\gcd(c_{i+1}, S)$ bitni su samo prosti faktori $p$ od $c_{i+1}$ — izračunaj $S \bmod p^{e}$ (gdje $p^e \| c_{i+1}$) iz faktoriziranih članova i odredi eksponent $p$ u $S$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O((n + m)\cdot \omega)$ uz mali broj prostih faktora po $c_i$.</p>
-'''),
     ],
     'solution': r'''
 <p>Bridovi vode od manjeg prema većem indeksu, pa je graf usmjeren acikličan i osobe možemo obrađivati redom $1, 2, \dots, n$. Za prvih $i$ osoba neka je $dp[i]$ duljina <b>perioda</b> nakon kojeg su sve njihove kuće istodobno prazne (kuća osobe $j$ prazni se točno svaki $c_j$-ti primljeni poklon).</p>
@@ -428,20 +284,6 @@ jer se njezina kuća prazni tek kad ukupan broj primljenih poklona bude višekra
 <p>Za $n \ge 3$ dostižno je svih $2n$ čitanja (svaka početna točka, oba smjera); $n=1 \Rightarrow 1$, $n = 2 \Rightarrow 2$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: invarijanta',
-         r'''
-<p><code>abcd|ef</code> $\to$ <code>dcba|fe</code>. Ciklički niz <code>abcdef</code> čitan unatrag od <code>d</code>: <code>d c b a f e</code>. Dakle ciklički poredak (do smjera) je invarijanta — najviše $2n$ permutacija.</p>
-'''),
-        ('Opažanje 2: sve se postiže',
-         r'''
-<p>Operacija s parametrom $i$ daje čitanje unatrag počevši od pozicije $i$; dvije uzastopne operacije daju čitanje unaprijed s pomaknutom početnom točkom. Za $n \ge 3$ izborom $i$ dosegneš svaku početnu točku u oba smjera — točno $2n$ različitih permutacija. Rubni slučajevi $n = 1$ i $n = 2$ ($2n$ čitanja nisu sva različita) provjeri ručno: $1$ odnosno $2$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$n = 1 \to 1$; $n = 2 \to 2$; inače $2n \bmod 998\,244\,353$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Zapišimo permutaciju na kružnicu. Obrtanje prefiksa i pripadnog sufiksa, npr. <code>abcd|ef</code> $\to$ <code>dcba|fe</code>, na kružnici odgovara odabiru druge početne točke i obrtanju smjera čitanja: niz ostaje isti ciklički niz, čitan unatrag od drugog mjesta.</p>
 <p>Za $n &gt; 2$ na taj način možemo dobiti bilo koju početnu točku i bilo koji smjer, pa je odgovor $2n$. Rubni slučajevi: za $n = 1$ odgovor je $1$, a za $n = 2$ odgovor je $2$.</p>
@@ -469,20 +311,6 @@ jer se njezina kuća prazni tek kad ukupan broj primljenih poklona bude višekra
         r'''
 <p>Nađi eksplicitne parove nizova za $n = 5..12$ (ručno ili pretragom), pa ih nadovezuj: rješenja za $7, 9, 11$ lijepe se jedno na drugo, a $6, 8, 10$ dodaju na kraj. $n \in \{2,3,4\}$ nemoguće, $n = 1$ trivijalno.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: dekompozicija po koordinatama',
-         r'''
-<p>Uvjet ture: $|\Delta x| \in \{1,3\}$, $|\Delta y| = 4 - |\Delta x|$; svaki redak i stupac točno jednom $\Rightarrow$ $(x_t)$ i $(y_t)$ su permutacije. Traže se dva „1D skakačka puta” s komplementarnim uzorkom kratki/dugi.</p>
-'''),
-        ('Opažanje 2: mali slučajevi i lijepljenje',
-         r'''
-<p>Za $n \le 4$ nema koraka $3$ i $1$ s dovoljno prostora u oba smjera (pretraga potvrđuje). Ako blok duljine $m$ počinje uzorkom koji odgovara završetku prethodnog bloka (npr. završava dugim korakom u $x$, sljedeći počinje kratkim), blokove možeš konkatenirati uz pomak koordinata za $m$ — ali prijelaz između blokova mora i sam biti valjan potez: odaberi blokove čiji krajevi/počeci to omogućuju (npr. zadnja $x$ u bloku $= m$, prva u sljedećem $= 1 \Rightarrow \Delta x = 1$, uz $\Delta y = 3$).</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Pohrani rješenja za $5..12$; za $n \ge 5$ zapiši $n = 7a + 9b + 11c + r$ s $r \in \{0, 6, 8, 10\}$ (uvijek moguće za $n \ge 5$ osim baznih slučajeva $5..12$ koji su izravni), ispiši blokove s pomacima. $O(n)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Promotrimo samo $x$-koordinatu: u svakom potezu ona se mijenja za $-3$, $-1$, $+1$ ili $+3$, a mora posjetiti svaki stupac točno jednom. Isto vrijedi za $y$-koordinatu, uz dodatno ograničenje: kad $x$ napravi kratki skok ($\pm 1$), $y$ mora napraviti dugi ($\pm 3$), i obrnuto.</p>

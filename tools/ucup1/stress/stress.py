@@ -21,7 +21,10 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOLUTIONS = os.path.join(HERE, '..', 'solutions')
+sys.path.insert(0, os.path.join(HERE, '..'))
+import season  # noqa: E402
+
+SOLUTIONS = season.SOLUTIONS
 CXX = ['g++', '-O2', '-std=c++17', '-Wall', '-Wno-unused-result', '-Wno-sign-compare']
 
 

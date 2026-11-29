@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 8: Slovenia. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage8.py."""
+"""1st Universal Cup – Stage 8: Slovenia. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage8.py."""
 
 STAGE = {
     'no': 8,
@@ -32,24 +32,6 @@ PROBLEMS = [
         r'''
 <p>Za svaki centroid $A$ na putu od $X$ do korijena dekompozicije pohrani „preostali radijus” $R - d(X, A)$ u sortiranu strukturu (BIT nad komprimiranim vrijednostima). Za brid $(U, V)$ zbroji po njegovim centroidnim predcima broj radijusa $\ge$ udaljenost do daljeg kraja, uz oduzimanje doprinosa iz istog podstabla (da se ne broji dvaput).</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: uvjet pokrivanja',
-         r'''
-<p>Put duljine $\le R$ iz $X$ prolazi bridom $e = (U, V)$ ako i samo ako $\min(d(X,U), d(X,V)) + \ell(e) \le R$, tj. dalji kraj je unutar $R$. Dakle brid je pokriven $\iff$ udaljenost od $X$ do daljeg kraja $\le R$.</p>
-'''),
-        ('Opažanje 2: centroidna dekompozicija razbija „udaljenost”',
-         r'''
-<p>Za bilo koja dva vrha $X$, $Y$ postoji zajednički centroidni predak $A$ s $d(X,Y) = d(X,A) + d(A,Y)$ (najviši na kojem se putovi razdvajaju). Uvjet $d(X,A) + d(A,Y) \le R$ postaje $d(A,Y) \le R - d(X,A)$: u $A$ pohrani vrijednost $R - d(X,A)$; upit za $Y$ broji pohranjene vrijednosti $\ge d(A, Y)$.</p>
-'''),
-        ('Opažanje 3: bez dvostrukog brojanja',
-         r'''
-<p>Ako su $X$ i $Y$ u istom djetetu-podstablu centroida $A$, par je već obrađen na nižem centroidu — zato u svakom $A$ držimo i strukturu po djetetu-podstablu iz kojeg je $X$ došao, čiji doprinos oduzimamo (standardni trik s „isključi podstablo”).</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Offline: prikupi sve vrijednosti koje će ući u svaku strukturu, komprimiraj, BIT po centroidu. Dodavanje: $O(\log N)$ centroida $\times$ $O(\log N)$ BIT. Upit za brid: dalji kraj $Y$ (u odnosu na svaki centroidni predak treba paziti koji je kraj dalji — koristi $\min(d(U,A), d(V,A)) + \ell$). Ukupno $O((N+Q)\log^2 N)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Zaštititi čvorove stabla na udaljenosti najviše $r$ od $X$ i odgovarati na upite o razini zaštite ceste $Y$.</p>
@@ -93,20 +75,6 @@ PROBLEMS = [
 <p>Igra „gradi jednostavan put, tko ne može produljiti gubi” na grafu: prvi igrač pobjeđuje $\iff$ početni vrh je u svakom najvećem uparivanju. Izračunaj najveće uparivanje (graf je bipartitan po parnosti), pa provjeri postoji li najveće uparivanje koje ne sadrži start (ukloni start i usporedi veličine).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: sažmi stanje',
-         r'''
-<p>Znamenke same nisu bitne — Charlie vidi samo uzorak i pravilo zabranjuje ponavljanje uzorka. Svaki igrač uvijek može postaviti bilo koji bit (izabere znamenku jednaku ili različitu suparnikovoj), pa su potezi iz uzorka $u$ upravo susjedi u hiperkocki.</p>
-'''),
-        ('Opažanje 2: Undirected Vertex Geography',
-         r'''
-<p>Igra na grafu s pravilom „vrh se ne ponavlja” je klasična igra u kojoj je pozicija $v$ pobjednička za igrača na potezu $\iff$ $v$ leži u svakom najvećem uparivanju. Dokaz: ako postoji najveće uparivanje $M$ bez $v$, drugi igrač uvijek odgovara uparenim bridom (zapinjanje bi dalo uvećavajući put); ako je $v$ u svakom $M$, prvi igrač igra uparenim bridom iz $v$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Vrhovi: uzorci osim zabranjenih ($\le 1024$), bridovi po bitovima. Bipartitan po broju jedinica: Hopcroft–Karp ili Kuhn ($\le 1024 \cdot 10$ bridova). Izračunaj $|M|$ na cijelom grafu i $|M'|$ na grafu bez starta: Alice pobjeđuje $\iff |M'| \lt |M|$. $O(E\sqrt V)$ po testu.</p>
-'''),
-    ],
     'solution': r'''
 <p>Naći pobjednika igre za dva igrača u kojoj se stanja ne ponavljaju.</p>
 <ul>
@@ -146,24 +114,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
 <p>Red s prioritetom parova $(d, \text{starije}, \text{mlađe})$ s lijenim brisanjem zastarjelih unosa; $O(n)$ spajanja $\times$ $O(n)$ novih parova $\times$ $O(\log n)$. Usporedbe drži egzaktno u cijelim brojevima: $d = D/(|A||B|)$, uspoređuj $D_1 |A_2||B_2|$ s $D_2 |A_1||B_1|$ (do $\approx 10^{7}\cdot 4\cdot10^6\cdot 4\cdot 10^6$ — <code>__int128</code> ili pažljivo).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: udaljenost je aditivna po skupovima',
-         r'''
-<p>Prosjek kvadrata udaljenosti je $D(A,B)/(|A||B|)$; brojnik $D$ je zbroj po parovima, pa se razdvaja po uniji. Alternativno: $D(A,B) = |B|\sum_A \|a\|^2 + |A|\sum_B\|b\|^2 - 2\langle \sum_A a, \sum_B b\rangle$ — dovoljno je pamtiti $|A|$, $\sum a$, $\sum\|a\|^2$ po zviježđu i računati $D$ u $O(1)$.</p>
-'''),
-        ('Opažanje 2: hijerarhijsko grupiranje s redom prioriteta',
-         r'''
-<p>U svakom koraku treba globalno najbliži par. Naivno $O(n^2)$ po koraku ($O(n^3)$ ukupno, $8\cdot10^9$ — preblizu). Red prioriteta: nakon spajanja $A$, $B$ u $M$, dodaj $(D(M,C), \dots)$ za sve aktivne $C$; unose s mrtvim zviježđima preskoči pri vađenju.</p>
-'''),
-        ('Opažanje 3: pravilo prednosti',
-         r'''
-<p>Ključ usporedbe: $(d, \text{indeks starijeg}, \text{indeks mlađeg})$ — novom zviježđu daj novi indeks ($n, n+1, \dots$) jer je mlađe od svih dosadašnjih. Usporedba razlomaka bez pomičnog zareza da ne bude pogreške pri jednakostima.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n^2 \log n)$ vremena, $O(n^2)$ memorije u redu (oko $4\cdot 10^6$ unosa uz lijeno brisanje — lijeno brisanje ukupno unosa $\le n^2$).</p>
-'''),
-    ],
     'solution': r'''
 <p>Izračunati hijerarhijsko grupiranje točaka uz kvadrat euklidske udaljenosti.</p>
 <ul>
@@ -198,24 +148,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
         r'''
 <p>U čvoru s panjevima djece $x_1, \dots, x_k$ ($\lt W$): dok je $\sum x_i \gt W$, odreži najveći panj kao samostalan komad (jedan rez); ostatak $\le W$ spoji s roditeljskim segmentom. Sortiranje panjeva daje $O(n\log n)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: režemo odozdo',
-         r'''
-<p>Komad koji sadrži list može se odrezati na točno $W$ bez gubitka (zamjenski argument: bilo koje optimalno rješenje može se preurediti da svaki „donji” rez bude što viši). Dakle svaki segment težine $M$ s panjem $s$ ispod daje $\lfloor (M + s)/W \rfloor$ komada i ostatak.</p>
-'''),
-        ('Opažanje 2: grananje',
-         r'''
-<p>Panjevi djece $x_i \lt W$ svi su spojeni na isti čvor grananja. Ako $\sum x_i \le W$, ostaju zajedno i prenose se gore. Inače neki moraju postati vlastiti komadi: isplati se odvojiti najveće (svaki odvojen panj košta jedan komad, a najveći najviše smanjuje zbroj), dok zbroj ne padne na $\le W$; rez „neposredno prije grananja” to dopušta.</p>
-'''),
-        ('Opažanje 3: zašto je pohlepno optimalno',
-         r'''
-<p>Broj komada = broj rezova + 1. Odvajanje najvećeg panja dominira odvajanje bilo kojeg manjeg (isti trošak, manji ostatak koji putuje gore). Ostatak koji ide gore uvijek želimo najmanji uz isti broj rezova.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Rekurzija/eksplicitni stog po ulaznom opisu (dubina do $10^5$ — koristi iterativno ili povećaj stog). Sortiraj panjeve djece: $O(n\log n)$. Težine do $10^9$, zbrojevi u 64 bita.</p>
-'''),
     ],
     'solution': r'''
 <p>Izrezati stablo na dijelove veličine najviše $W$ s najmanjim brojem rezova.</p>
@@ -254,20 +186,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
         r'''
 <p>Za svaki $k$ izračunaj $r_i = k\,x_i/x_{\min}$ i provjeri jesu li svi blizu cijelih brojeva (tolerancija izvedena iz $10^{-6}$ relativno) — prvi $k$ koji prođe je odgovor; $\gcd$ se automatski slaže jer je rezultat unutar tolerancije. $O(10^4 \cdot N)$ s ranim prekidom.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: što je izgubljeno',
-         r'''
-<p>Normalizacija gubi samo skalar $d$; omjeri komponenti ostaju (do $10^{-12}$). Umjesto da pogađamo $d$ (kontinuum), pogađamo jednu cjelobrojnu komponentu — npr. najmanju, $k \le 10^4$.</p>
-'''),
-        ('Opažanje 2: provjera kandidata',
-         r'''
-<p>$r_i = k\cdot x_i/x_{\min}$ treba biti cijeli broj $\le 10^4$; zaokruži $R_i = \mathrm{round}(r_i)$ i provjeri $|R_i/\|R\| - x_i| \le 10^{-6}$ (ili jednostavnije $|r_i - R_i|$ malen). Prvi valjani $k$ je najmanji, pa je $\gcd(R) = 1$ (inače bi $k/\gcd$ prošao ranije).</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Petlja $k = 1..10^4$, unutarnja provjera prekida pri prvom lošem $i$ — u praksi brzo. Najgore $O(A\cdot N) = 10^8$ jednostavnih operacija, unutar 5 s. Koristi <code>double</code>/<code>long double</code>.</p>
-'''),
     ],
     'solution': r'''
 <p>Poništiti normalizaciju popisa malih cijelih brojeva.</p>
@@ -308,24 +226,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
 <p>Umjesto brojeva koristi polinomni hash po indeksu niza: $f(j,c) = \sum_{i:\,S_{i,j}=c} p^i$. Vektor udaljenosti od $S_x$ hashiran je kao $\sum_j (g(j) - f(j, S_{x,j}))$; usporedi s hashem ciljnog vektora $K\sum_i p^i - K p^x$. $O(NM)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: potreban je cijeli vektor, ne zbroj',
-         r'''
-<p>Poseban niz ima vektor udaljenosti $(K, \dots, K, 0, K, \dots)$. Zbroj $K(N-1)$ mogu imati i drugi nizovi (npr. $K-1$ i $K+1$), pa provjera zbrojem nije dovoljna, ali izračun zbroja vodi na ideju.</p>
-'''),
-        ('Opažanje 2: linearnost po pozicijama',
-         r'''
-<p>Vektor udaljenosti od $S_x$ je $\sum_j \mathbf 1[S_{\cdot, j} \ne S_{x,j}]$ — zbroj indikatorskih vektora po pozicijama. Indikatorski vektor „razlikuje se na $j$” = (svi) $-$ (oni sa znakom $S_{x,j}$ na $j$). Za sve $x$ odjednom treba samo $4M$ različitih vektora.</p>
-'''),
-        ('Redukcija: hash umjesto vektora',
-         r'''
-<p>Zamijeni vektor $v$ skalarom $H(v) = \sum_i v_i p^i \bmod q$ — linearno, pa je $H(\text{vektor od } S_x) = \sum_j \bigl(G_j - F_{j, S_{x,j}}\bigr)$ s $F_{j,c} = \sum_{i: S_{i,j} = c} p^i$, $G_j = \sum_c F_{j,c}$. Cilj: $H = K\cdot\sum_i p^i - K p^x$. Dva modula ili 64-bitni za sigurnost; poseban niz je jedinstven po uvjetu zadatka.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>Predizračun $F$: $O(NM)$; provjera po $x$: $O(M)$; ukupno $O(NM) \le 2\cdot10^7$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Naći niz s Hammingovom udaljenošću $K$ do svih ostalih nizova.</p>
 <ul>
@@ -360,20 +260,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
         r'''
 <p>Npr. 8 objekata po gadgetu: bilježnice i ladice sa simetričnim rasponima tako da postoji jedinstveno savršeno uparivanje, ali je prvi izbor dvosmislen. S $\ge 150/8 \approx 18$ neovisnih kopija, vjerojatnost da sve prođu je $2^{-18}$; ostale bilježnice/ladice popuni trivijalnim parovima koji ne smetaju (npr. jedinstvene dimenzije).</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: gdje pohlepnost griješi',
-         r'''
-<p>„Objekt s najmanje mogućnosti” je dobra heuristika, ali slučajni odabir među njegovim opcijama nije: ako bilježnica stane u dvije ladice, a jedna od tih ladica jedina je opcija za neku drugu bilježnicu koja će biti razmotrena kasnije (jer sada ima više opcija), greška je vjerojatnosti $1/2$.</p>
-'''),
-        ('Opažanje 2: neovisnost gadgeta',
-         r'''
-<p>Da kopije ne interferiraju, dimenzije gadgeta $t$ smjesti u vlastiti raspon (npr. pomak $4t$) tako da bilježnice jednog gadgeta ne stanu u ladice drugog. Rotacija: koristi dimenzije s $A \le B$ i $X \le Y$ pa je usporedba jednostavna. Granice $1..1000$ dopuštaju $\ge 200$ gadgeta.</p>
-'''),
-        ('Opažanje 3: potvrda vjerojatnosti',
-         r'''
-<p>Postupak s fiksnim sjemenom mora zakazati na svih 20 testova: $P(\text{uspjeh}) = \bigl(1 - 2^{-g}\bigr)^{20}$ s $g \approx 18$ kopija $\Rightarrow \approx 99.99\%$. Ako sumnjaš, simuliraj Jankov algoritam lokalno na svojoj konstrukciji.</p>
-'''),
     ],
     'solution': r'''
 <p>Konstruirati kontraprimjer za pohlepno pridruživanje bilježnica ladicama.</p>
@@ -412,24 +298,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
         r'''
 <p>Nova pojavljivanja s $|P| \le |T|$ prelaze točno jednu granicu ($S[:k]|T$ ili $T|S[k:]$): za granicu lijevo treba prefiks $P$ koji je sufiks $S[:k]$ (KMP stanje i njegov lanac neuspjeha) uparen s odgovarajućim sufiksom $P$ koji je prefiks $T$ (Z-funkcija $P$ vs $T$). Za $|P| \gt |T|$ pojavljivanje može obuhvatiti cijeli $T$: treba brojati parove (prefiks $P$ na kraju $S[:k]$, sufiks $P$ na početku $S[k:]$) čije duljine zbrojene s $|T|$ daju $|P|$ i $T$ sjeda na sredinu — rješava se na stablima funkcija neuspjeha uz sqrt-dekompoziciju, $O(|P|^{1.5})$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: rastavi doprinos',
-         r'''
-<p>Pojavljivanja u rezultatu: unutar $S[:k]$, unutar $T$, unutar $S[k:]$ (konstante uz prefiksne zbrojeve), ili preko granica. Razbijena pojavljivanja u $S$: ona s početkom $b$ takvim da $b \lt k \lt b + |P|$ — prefiksni zbroj indikatorskih početaka.</p>
-'''),
-        ('Opažanje 2: jedna granica ($|P| \\le |T|$)',
-         r'''
-<p>Pojavljivanje preko lijeve granice = prefiks $P$ duljine $\ell$ koji je sufiks $S[:k]$ i $P[\ell:]$ prefiks $T$. Skup takvih $\ell$ za $S[:k]$ je lanac funkcije neuspjeha iz KMP stanja $\pi_k$; skup $\ell$ za koje je $P[\ell:]$ prefiks $T$ je fiksan (iz Z-funkcije $P\#T$). Broj u presjeku: DP po lancu neuspjeha $\mathrm{cnt}[\ell] = \mathrm{cnt}[\mathrm{fail}(\ell)] + [\ell \text{ dobar}]$. Simetrično za desnu granicu s obrnutim nizovima.</p>
-'''),
-        ('Opažanje 3: preko cijelog $T$ ($|P| \\gt |T|$)',
-         r'''
-<p>Treba $\ell$ (prefiks $P$ na kraju $S[:k]$), $r$ (sufiks $P$ na početku $S[k:]$) s $\ell + |T| + r = |P|$ i $P[\ell : \ell + |T|] = T$ (pozicije gdje se $T$ pojavljuje u $P$, KMP). Par $(\ell, r)$ leži na lancima neuspjeha dvaju automata ($P$ i obrnuti $P$). Funkcija $x(i, j)$ = broj kompatibilnih parova na lancima iz $i$ i $j$; rekurzija $x(i,j) = x(i, g(j)) + \mathrm{match}$; sqrt-dekompozicija stabla neuspjeha: pretprocesiraj $x$ za $O(\sqrt{|P|})$ „posebnih” čvorova pa svaki upit skoči do najbližeg posebnog u $O(\sqrt{|P|})$ koraka.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(|S| + |T| + |P|^{1.5})$; napomena: mnogi timovi prolaze i s jednostavnijim $O(|S|\cdot\sqrt{|P|})$ ili hashiranjem uz pažljivu implementaciju.</p>
-'''),
     ],
     'solution': r'''
 <p>Umetnuti $T$ u $S$ tako da broj pojavljivanja uzorka $P$ bude najveći.</p>
@@ -489,20 +357,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
 <p>Sektor = jako povezana komponenta, veličine $\lt 10$: obradi SCC-ove u topološkom poretku, unutar svake riješi sustav $(I - A_S)y = x$ Gaussovom eliminacijom ($10^3$ operacija), pa raspodijeli osobama i tvrtkama nizvodno. $O(\sum S^3 + K\cdot p)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: beskonačna isplata kao geometrijski red',
-         r'''
-<p>Tvrtka $j$ isplaćuje dobit vlasnicima proporcionalno; dio ide osobama (izlazi iz sustava), dio drugim tvrtkama (ostaje). Jer svaka tvrtka ima krajnjeg vlasnika, $A^k \to 0$ i $\sum A^k = (I-A)^{-1}$ postoji. Krajnji udio osobe $u$ u tvrtki $j$ je $u$-ta komponenta od $P(I-A)^{-1}e_j$.</p>
-'''),
-        ('Opažanje 2: struktura — mali SCC-ovi',
-         r'''
-<p>Puna inverzija $1000\times1000$ za svaki od $1000$ stupaca je preskupa; ali vlasništvo među sektorima ide samo jednosmjerno, pa je graf tvrtki DAG sektora s komponentama $\le 9$ tvrtki. Riješi sektor po sektor u topološkom poretku: prihod koji uđe u sektor (iz izvorne tvrtke $j$ ili iz uzvodnih sektora) preraspodijeli unutar sektora malim sustavom, pa proslijedi osobama i nizvodnim tvrtkama.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Za svaku početnu tvrtku $j$ (ili vektorizirano: matrica $X$, $X_{i,j}$ = prihod $i$ koji potječe od $j$): Tarjan za SCC, topološki poredak, za komponentu $S$ riješi $(I - A_{SS})Y = X_S$ (Gauss, $S \le 9$, $C$ desnih strana), $X_{\text{nizvodno}} \mathrel{+}= A_{\cdot S} Y$, udjeli osoba $\mathrel{+}= P_{\cdot S} Y$. Složenost: eliminacija po komponenti $O(S^3)$ plus $O(S^2)$ po desnoj strani, ukupno $O(\frac{C}{S}S^3 + C^2 S + KC)$ — uz $C \le 10^3$, $S \lt 10$ daleko unutar limita.</p>
-'''),
-    ],
     'solution': r'''
 <p>Izračunati udjele osoba u mreži vlasništva tvrtki.</p>
 <ul>
@@ -541,24 +395,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
         r'''
 <p>Geometrija: najstrmiji pravac iz $(L-1, c_{L-1})$ ispod svih točaka $(i, c_i)$, $i\in[L,R]$, dodiruje donju konveksnu ovojnicu. Segmentno stablo s donjom ovojnicom po čvoru, upit = $O(\log n)$ čvorova $\times$ binarno pretraživanje tangente. $O(n\log n + m\log^2 n)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: prevedi uvjet u nagibe',
-         r'''
-<p>Stanje nakon $i$-tog mjeseca je $c_i - c_{L-1} - (i-L+1)x \ge 0$. Maksimalni cijeli $x$ je $\lfloor \min_i (c_i - c_{L-1})/(i-L+1) \rfloor$ — minimalni nagib pravca kroz $(L-1, c_{L-1})$ i točku raspona.</p>
-'''),
-        ('Opažanje 2: konveksna ovojnica daje minimum nagiba',
-         r'''
-<p>Točka raspona s najmanjim nagibom prema fiksnoj točki lijevo od svih leži na donjoj konveksnoj ovojnici skupa; tangenta se nalazi binarnim (ternarnim) pretraživanjem po ovojnici jer je nagib unimodalan duž nje.</p>
-'''),
-        ('Redukcija: struktura za raspon',
-         r'''
-<p>Segmentno stablo: čvor drži donju ovojnicu svojih točaka ($O(n\log n)$ memorije i vremena izgradnje spajanjem sortiranih po $x$). Upit rastavlja $[L,R]$ na $O(\log n)$ čvorova; u svakom binarno pretraživanje $O(\log n)$. Alternativa: binarno pretraživanje po $x$ s donjom ovojnicom linearnih funkcija $s_i(x) = c_i - ix$ (isti red složenosti).</p>
-'''),
-        ('Detalji',
-         r'''
-<p>Prekoračenje: $c_i$ do $2\cdot10^{14}$, umnošci u usporedbi nagiba do $\approx 4\cdot10^{19}$ — <code>__int128</code> ili usporedba razlomaka pažljivo. Negativan rezultat $\Rightarrow$ <code>stay with parents</code>; $x = 0$ je dopušten.</p>
-'''),
     ],
     'solution': r'''
 <p>Za zadane mjesečne prihode izračunati najveću mjesečnu ratu koju si možemo priuštiti u rasponu mjeseci $[L, R]$.</p>
@@ -601,24 +437,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
 <p>Pri sudaru jednu pilulu uzmi dan ranije — što pomiče cijeli njezin daljnji raspored. Stanje: „upravo smo uzeli A pa B (ili B pa A) u dva uzastopna dana”; $f(\text{preostali dani}, AB/BA)$ — izračunaj sljedeći sudar u $O(1)$ i probaj obje varijante. Sudara je $O(n/\mathrm{lcm})$, DP je $O(n)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: „što kasnije” je optimalno bez interakcije',
-         r'''
-<p>Za jednu pilulu s periodom $k$ minimalni broj u $n$ dana je $\lfloor n/k\rfloor$, postignut na danima $k, 2k, \dots$; svako ranije uzimanje samo pomiče raspored ulijevo (isto ili više pilula).</p>
-'''),
-        ('Opažanje 2: sudar i njegovo razrješenje',
-         r'''
-<p>Ako su A i B oba „dužna” na isti dan $d$, jedna se mora uzeti na $d-1$ (kasnije nije dopušteno). Nakon toga imamo A na $d-1$, B na $d$ (ili obrnuto) i rasporedi su fazno pomaknuti za $1$; sljedeći sudar ovisi samo o tom poretku, ne o povijesti — stanje je (dan, poredak).</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Simuliraj od zadnjeg sudara unatrag ili memoiziraj $f(d, \text{poredak})$: iz stanja izračunaj sljedeći dan $d'$ kad se rasporedi ponovno sudare (aritmetika po $k$, $j$: A dužna na $d-1 + k t$, B na $d + j s$) i broj pilula do tada, pa $\min$ od dvije mogućnosti. Stanja $O(n)$, prijelaz $O(1)$ ili $O(\log)$ s formulom.</p>
-'''),
-        ('Izazov',
-         r'''
-<p>Sublinearno: pohlepno pravilo (uvijek pomakni pilulu s većim periodom?) nije očito ispravno — primjer $k=2, j=3, n=8$ pokazuje da izbor mijenja rezultat (6 vs 7).</p>
-'''),
-    ],
     'solution': r'''
 <p>Naći raspored s najmanjim brojem pilula koji izbjegava uzimanje obiju pilula istog dana.</p>
 <ul>
@@ -652,20 +470,6 @@ Pri jednakim udaljenostima prednost ima par sa starijim zviježđem, zatim onaj 
         r'''
 <p>Redoslijed odluka po potezu: (1) postoji li trik unatrag — uzmi krajnje lijevu kartu koja ga ima, na najgornji red; (2) inače među svim valjanim (karta, red) parovima izaberi najmanju apsolutnu razliku, pa najmanju poziciju u ruci, pa najgornji red. Dvije karte po potezu, zatim vuci dvije (ili manje ako špil presuši); stani kad nema poteza.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: pravila u pseudokod',
-         r'''
-<p>Napiši funkcije <code>valid(card, row)</code> (rastući: <code>card &gt; top</code> ili <code>card == top-10</code>; padajući: <code>card &lt; top</code> ili <code>card == top+10</code>), <code>isBackwards(card, row)</code>, i <code>pickMove()</code> koji vraća par prema prioritetima. Igrač odigra točno dvije karte po potezu prije vučenja — provjeri uvjet završetka između njih.</p>
-'''),
-        ('Opažanje 2: uvjeti završetka i ispisa',
-         r'''
-<p>Ako igrač ne može odigrati potrebnu kartu (nema valjanog poteza), igra staje — ispiši redove, preostalu ruku (u trenutnom poretku) i preostali špil. Pazi na kraj špila: kad je špil prazan, i dalje igra dok ima poteza.</p>
-'''),
-        ('Provjera',
-         r'''
-<p>Testiraj na primjeru iz zadatka i na ručno konstruiranim rubnim slučajevima (trik unatrag na oba reda istodobno, razlike jednake na dva reda).</p>
-'''),
     ],
     'solution': r'''
 <p>Simuliraj opisanu kartašku igru.</p>

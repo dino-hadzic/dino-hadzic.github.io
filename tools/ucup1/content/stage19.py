@@ -36,24 +36,6 @@ PROBLEMS = [
 <p>Gornju granicu $(d+1)^k$ pokušaj i dostići: svakom spoju unaprijed dodijeli jednu povijest i nanesi ga na mjesto $j$ točno onog dana koji ta povijest predviđa.</p>
 ''',
     ],
-    'coach': [
-        ('Koliko je informacije uopće dostupno? Što je jedino što na kraju vidiš?',
-         r'''
-<p>Jedino što vidiš jesu reakcije mjesta. Mjesto koje je reagiralo više se ne koristi, pa se za svako mjesto na kraju zna točno jedna stvar: dan kad je reagiralo ($1,\dots,d$) ili da nije reagiralo. To je $d+1$ mogućnosti po mjestu, dakle najviše $(d+1)^k$ različitih ishoda s $k$ mjesta. Ako je $n > (d+1)^k$, dva spoja nužno dijele ishod i ne možeš ih razlikovati, bez obzira na strategiju (čak i adaptivnu!).</p>
-'''),
-        ('Je li granica dostižna, tj. možemo li stvarno „upisati” proizvoljnu povijest svakom spoju?',
-         r'''
-<p>Da. Spoju $c$ dodijelimo vektor $(s_1,\dots,s_k)$ gdje je $s_j \in \{1,\dots,d,\text{nikad}\}$, sve međusobno različite (ima ih $(d+1)^k \ge n$). Spoj $c$ nanosimo na mjesto $j$ samo onog dana $s_j$. Ako je $c$ alergen, mjesto $j$ reagira točno dana $s_j$ – prije ne može, jer reakciju uzrokuje samo alergen, a on na $j$ dolazi tek tada. Ostali spojevi ne reagiraju pa ne smetaju. Dakle, iz ishoda pročitamo vektor alergena, a on ga jednoznačno određuje. Strategija je čak neadaptivna.</p>
-'''),
-        ('Zašto se odgovor ne mijenja ako nam dopuste adaptivnu strategiju?',
-         r'''
-<p>Provjeri argument iz prvog koraka: brojanje ishoda ne ovisi o tome kako biramo podskupove, pa je $(d+1)^k$ gornja granica i za adaptivne strategije. Za sigurnost, u brute forceu se može izračunati $F(k,d)$ = najveći broj spojeva koji se sigurno razlikuje: alergen jednog dana reagira na nekom podskupu $S$ mjesta koja potom otpadaju, pa $F(k,d) = \sum_{j} \binom{k}{j} F(k-j,\,d-1)$, $F(k,0)=1$. Binomni teorem daje upravo $F(k,d) = (d+1)^k$.</p>
-'''),
-        (r'Kako sigurno izračunati najmanji $k$ kad su $n, d \le 10^{18}$?',
-         r'''
-<p>Tražimo najmanji $k$ s $(d+1)^k \ge n$. Množimo redom $1, (d+1), (d+1)^2, \dots$ dok ne dosegnemo $n$; koraka je najviše $\lceil \log_2 10^{18} \rceil = 60$. Jedina zamka: $(d+1)^2$ može premašiti $10^{36}$, a to ne stane u 64 bita. Ili množi u <code>__int128</code>, ili prije množenja provjeri <code>moc > n / (d+1)</code> (tada odmah znaš da je sljedeća potencija $\ge n$). Poseban slučaj $n=1$ daje $k=0$.</p>
-'''),
-    ],
     'tips': [
         r'''<strong>Broji ishode, ne strategije.</strong> U zadacima tipa „najmanje testova/pitanja/vaganja” gornja granica gotovo uvijek dolazi iz broja razlučivih ishoda ($\text{ishodi} \ge \text{kandidati}$), a donja iz eksplicitne konstrukcije koja svaki ishod iskoristi.''',
         r'''Kad je odgovor oblika „najmanji $k$ s $b^k \ge n$”, ne koristi <code>log</code>/<code>pow</code> u pomičnom zarezu – zaokruživanje pri $10^{18}$ lako pokvari odgovor za $\pm 1$. Množi cijele brojeve i pazi na prelijevanje.''',
@@ -102,24 +84,6 @@ PROBLEMS = [
         r'''
 <p>Dva puta u stablu se sijeku točno kad dublji od njihova dva LCA-a leži na drugom putu – jedan LCA i par provjera „je li predak” Eulerovim vremenima.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako iskoristiti to da graf ima samo dva brida više od stabla?',
-         r'''
-<p>Fiksirajmo razapinjuće stablo $T$ (npr. unijom-pronađi pri čitanju bridova); bridovi $e_1, e_2$ koji zatvaraju ciklus su „dodatni”. Jednostavan put ne ponavlja vrhove, pa svaki dodatni brid prolazi najviše jednom. Dio puta između dva uzastopna prolaska dodatnim bridovima (i prije prvog / poslije zadnjeg) koristi samo bridove stabla i ne ponavlja vrhove – a u stablu je takav put jedinstven. Dakle je put potpuno određen nizom dodatnih bridova koje koristi, s redoslijedom i smjerom.</p>
-'''),
-        ('Koliko kandidata ima i kako se razlikuju?',
-         r'''
-<p>Bez dodatnih bridova: $1$ (put u stablu). S jednim: $2$ brida $\times$ $2$ smjera $= 4$. S oba: $2$ redoslijeda $\times$ $2 \times 2$ smjera $= 8$. Ukupno najviše $13$. Različiti kandidati daju različite putove (put jednoznačno određuje koje dodatne bridove koristi, kojim redom i u kojem smjeru), pa nema dvostrukog brojanja. Kandidat $u \to p \xrightarrow{e} r \to v$ je jednostavan put točno kad su putovi u stablu $u\text{-}p$ i $r\text{-}v$ vršno disjunktni; za dva brida tri segmenta moraju biti disjunktni u parovima.</p>
-'''),
-        (r'Kako u $O(\log n)$ provjeriti sijeku li se dva puta u stablu?',
-         r'''
-<p>Neka su $\ell_1 = \mathrm{lca}(x_1, y_1)$ i $\ell_2 = \mathrm{lca}(x_2, y_2)$, i neka je $\ell_1$ dublji (ili jednako dubok). Tvrdnja: putovi se sijeku točno kad $\ell_1$ leži na putu $x_2\text{-}y_2$. Ako je $w$ zajednički vrh, i $\ell_1$ i $\ell_2$ su preci od $w$, dakle usporedivi, pa je $\ell_1$ potomak od $\ell_2$; $w$ je na jednoj od dviju uzlaznih grana puta 2, recimo između $x_2$ i $\ell_2$, a $\ell_1$ je predak od $w$ i potomak od $\ell_2$, dakle na istoj grani. Obrat je trivijalan. Provjera „je li $a$ predak od $b$” je $O(1)$ preko Eulerovih vremena $tin/tout$, pa cijela provjera košta dva LCA-a.</p>
-'''),
-        ('Zašto je ukupna složenost u redu i na što paziti?',
-         r'''
-<p>Po upitu najviše $4 + 8 \cdot 3 = 28$ provjera presjeka, svaka s dva LCA-a binarnim podizanjem ($O(\log n)$): ukupno $O((n + q)\log n)$. Segment može biti jedan vrh ($u = p$) – formula radi i tada. Stablo gradimo iterativnim DFS-om (lanac od $5 \cdot 10^4$ vrhova može srušiti rekurziju), a dodatne bridove ne stavljamo u stablo.</p>
-'''),
     ],
     'tips': [
         r'''„Stablo plus $c$ bridova” s malim $c$: fiksiraj stablo, nabroji podskupove/redoslijede dodatnih bridova ($O(c! \, 2^c)$ kandidata) i svaki provjeri pomoću upita nad stablom.''',
@@ -184,24 +148,6 @@ PROBLEMS = [
         r'''
 <p>Dodaj brid iz $T^* \setminus T$: na nastalom ciklusu sigurno postoji brid koji nije u $T^*$ – njega izbaci. Svaka zamjena povećava $|T \cap T^*|$ za $1$.</p>
 ''',
-    ],
-    'coach': [
-        ('Koja je očita donja granica za broj zamjena?',
-         r'''
-<p>Zamjena izbaci jedan brid stabla i doda jedan novi. Ako je konačno stablo $F$, svaki brid iz $T \setminus F$ mora u nekom trenutku biti izbačen, dakle zamjena je barem $|T \setminus F|$. Kako je $F$ nužno neko minimalno razapinjuće stablo, odgovor je barem $\min_{F \text{ MST}} |T \setminus F| = (n-1) - \max_F |T \cap F|$. Postavlja se pitanje koji MST ima najveći presjek s $T$ i može li se ta granica doista dostići.</p>
-'''),
-        ('Zašto Kruskal s preferencijom bridova stabla daje MST s najvećim presjekom?',
-         r'''
-<p>Svi MST-ovi imaju isti multiskup težina i, za svaku težinu $w$, isti skup komponenti grafa bridova težine $\lt w$ (standardno svojstvo Kruskala). Bridovi težine $w$ u bilo kojem MST-u tvore razapinjuću šumu multigrafa $G_w$ dobivenog sažimanjem tih komponenti, i obratno: svaki izbor takvih razapinjućih šuma po težinama daje MST. Broj bridova iz $T$ težine $w$ u MST-u je dakle veličina neovisnog skupa u grafičkom matroidu $G_w$ presječenog s $T$; pohlepni algoritam koji prvo uzima bridove iz $T$ (težina $1$) pa ostale (težina $0$) nalazi bazu maksimalne težine – to je točno Kruskal s tim redoslijedom. Zbroj po $w$ daje $\max_F |T \cap F|$.</p>
-'''),
-        (r'Kako dostići donju granicu $|T \setminus T^*|$?',
-         r'''
-<p>Uzmimo brid $f \in T^* \setminus T_{\text{tren}}$ i dodajmo ga: nastaje točno jedan ciklus, $f$ plus put u stablu između krajeva $f$. Da su svi bridovi tog puta u $T^*$, $T^*$ bi sadržavao ciklus – kontradikcija. Dakle na putu postoji brid $e \notin T^*$; izbacimo ga. Rezultat je opet razapinjuće stablo (uklonili smo brid s ciklusa), $|T_{\text{tren}} \cap T^*|$ je narastao za $1$. Nakon $|T \setminus T^*|$ zamjena stablo je $T^*$.</p>
-'''),
-        ('Kako to učinkovito implementirati i što provjeriti?',
-         r'''
-<p>Put u stablu nalazimo DFS-om/BFS-om od jednog kraja $f$ do drugog, pamteći roditeljski brid, pa hodamo natrag i tražimo prvi brid koji nije u $T^*$: $O(n)$ po zamjeni, ukupno $O(n^2)$ uz $O(m \log m)$ za Kruskal – trivijalno za $n \le 2000$. Zbog višestrukih bridova pamtimo <em>indekse</em> bridova, ne parove vrhova. Provjera: broj zamjena jednak je broju bridova stabla koje Kruskal nije uzeo.</p>
-'''),
     ],
     'tips': [
         r'''Kad se traži MST „najsličniji” zadanom skupu bridova, dovoljno je u Kruskalu razriješiti izjednačenja u korist tih bridova – svi MST-ovi dijele strukturu po klasama težina.''',
@@ -268,24 +214,6 @@ PROBLEMS = [
         r'''
 <p>Jedinica (roditelj $P$ pa dijete $T$) ima $c = c_P + p_P c_T$, $p = p_P p_T$ – i dalje se uspoređuje omjerom $c/(1-p)$. Prioritetni red + unija-pronađi + povezane liste daju $O(n \log n)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako pojednostavniti izraz za očekivani trošak?',
-         r'''
-<p>Za redoslijed $S$ neka su $C_i = \sum_{j \le i} c_j$ i $P_i = \prod_{j \le i} p_j$. Tada $E(S) = \sum_i C_i P_{i-1}(1-p_i) = \sum_i C_i (P_{i-1} - P_i)$. Abelovom sumacijom to je $\sum_i c_i P_{i-1} - C_n P_n$, a $C_n P_n$ ne ovisi o redoslijedu. Dakle minimiziramo $F(S) = \sum_i c_i P_{i-1}$ – očekivani zbroj troškova testova koji se <em>stvarno izvedu</em>. Ovaj oblik je ugodan jer se spoj dvaju blokova $A$ pa $B$ ponaša kao jedan test: $c_{AB} = c_A + p_A c_B$, $p_{AB} = p_A p_B$.</p>
-'''),
-        ('Koji je optimalan poredak bez ovisnosti?',
-         r'''
-<p>Zamjena susjednih $a, b$ mijenja $F$ samo u njihovom doprinosu: $c_a + p_a c_b$ nasuprot $c_b + p_b c_a$ (pomnoženo zajedničkim $P$ ispred). $a$ prije $b$ je bolje točno kad $c_a(1-p_b) \le c_b(1-p_a)$, tj. $\rho_a \le \rho_b$ za $\rho = c/(1-p)$. Kako svaki poredak koji nije sortiran po $\rho$ ima susjedni par u krivom poretku čijom zamjenom trošak ne raste, sortiranje po $\rho$ je optimalno. Ista formula vrijedi i za blokove jer blok ima svoje $(c, p)$.</p>
-'''),
-        ('Zašto omjer spoja leži između omjera dijelova i zašto je to ključno za ovisnosti?',
-         r'''
-<p>$1 - p_A p_B = (1 - p_A) + p_A(1 - p_B)$, pa je $\rho_{AB} = \dfrac{c_A + p_A c_B}{(1-p_A) + p_A(1-p_B)}$ medijanta razlomaka $\dfrac{c_A}{1-p_A}$ i $\dfrac{p_A c_B}{p_A(1-p_B)}$, dakle $\min(\rho_A,\rho_B) \le \rho_{AB} \le \max(\rho_A,\rho_B)$. Posljedica: neka je $T$ jedinica s najmanjim $\rho$ među preostalima. U bilo kojem rasporedu blok $B$ između roditelja od $T$ i samog $T$ sastoji se od jedinica s $\rho \ge \rho_T$, pa je $\rho_B \ge \rho_T$; premještanje $T$ ispred $B$ je dopušteno (u $B$ nema potomaka od $T$, roditelj je već prije) i ne povećava trošak. Dakle postoji optimalan raspored u kojem $T$ ide <em>odmah</em> nakon svog roditelja (ili odmah, ako roditelja nema ili je izveden).</p>
-'''),
-        (r'Kako iz te tvrdnje slijedi algoritam i kako ga izvesti u $O(n \log n)$?',
-         r'''
-<p>Uzmi jedinicu $T$ s najmanjim $\rho$. Ako je njezin roditelj izveden (ili ga nema), izvedi $T$ – ostatak je manji problem istog oblika. Inače spoji $T$ s roditeljskom jedinicom $P$ u jedinicu „$P$ pa $T$” s $c = c_P + p_P c_T$, $p = p_P p_T$; rasporedi nove instance točno odgovaraju rasporedima stare u kojima $T$ slijedi $P$, a među njima postoji optimalan. Implementacija: prioritetni red po $\rho$ s verzijama zapisa (lijeno brisanje), unija-pronađi koji za test vraća korijen jedinice (ovisnost testa $d_i$ prevodi se u jedinicu $\text{nadji}(d_i)$), povezane liste za redoslijed testova u jedinici (spajanje u $O(1)$). Svaki test se spoji najviše jednom, pa je ukupno $O(n \log n)$.</p>
-'''),
     ],
     'tips': [
         r'''Kod „izvodi dok prvi ne padne” problema pretvori cilj u očekivani zbroj troškova izvedenih koraka ($\sum c_i P_{i-1}$) – tada se blokovi spajaju kao jedan korak $(c_A + p_A c_B,\ p_A p_B)$.''',
@@ -360,24 +288,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
 <p>Nakon redukcije graf je 3-ciklus s najviše po jednom petljom ili acikličan; iz svakog stanja dostižno je samo $O(n)$ stanja pa memoizirani minimax prolazi.</p>
 ''',
     ],
-    'coach': [
-        ('Što je u riječi zaista bitno za igru?',
-         r'''
-<p>Samo prvo i zadnje slovo: riječ „prenosi” igru s prvog na zadnje slovo, a jedina veza među riječima je uvjet da se slova podudaraju. Zato riječ modeliramo kao usmjereni brid prvo $\to$ zadnje slovo u grafu s najviše $3$ vrha (ograničenje zadatka). Igrač koji je „u vrhu $x$” (prethodna riječ završava na $x$) bira neiskorišten brid iz $x$ i prelazi u njegov kraj; tko nema brida, gubi. Riječi iste klase $(u, v)$ su međusobno zamjenjive, pa je stanje igre: trenutni vrh i $9$ brojeva preostalih bridova.</p>
-'''),
-        ('Zašto je stanje s $9$ brojača prevelik prostor i kako ga smanjiti bez promjene ishoda?',
-         r'''
-<p>Brojači idu do $1000$, pa je stanja potencijalno previše. Tražimo redukcije koje čuvaju ishod. <em>Dvije petlje na istom vrhu $v$</em>: neka igrač $W$ pobjeđuje u igri $P'$ bez tih dviju petlji. U igri $P$ s njima $W$ igra po strategiji za $P'$; ako protivnik ikad iskoristi „višak” petlju (kad u simuliranoj igri $P'$ petlje na $v$ više nema), $W$ odgovori drugom višak-petljom: opet smo u $v$, u istom stanju igre $P'$, protivnik na potezu. Višak se troši samo u paru, pa $W$ pobjeđuje i u $P$. <em>Par $u \to v$, $v \to u$</em>: isto zrcaljenje – na protivnikov $u \to v$ odgovor $v \to u$ vraća igru u $u$ u isto stanje. Redukcije primjenjujemo do kraja: petlje ostaju najviše po jedna, a između svaka dva vrha bridovi idu samo u jednom smjeru.</p>
-'''),
-        ('Kako izgleda reducirani graf i zašto je prostor stanja sada malen?',
-         r'''
-<p>Na $3$ vrha bez dvosmjernih parova bridovi tvore ili 3-ciklus $0 \to 1 \to 2 \to 0$ ili acikličan graf, plus najviše tri petlje. U acikličnom slučaju partija ima najviše $3$ prijelaza i $3$ petlje – stanja je konstantno mnogo. U ciklusu igrači obilaze krug: nakon $t$ prijelaza brojači $(a, b, c)$ umanjeni su za $\lfloor t/3 \rfloor$ ili $\lceil t/3 \rceil$ ovisno o položaju u krugu, dakle potpuno određeni brojem $t$; jedina sloboda su petlje ($2^3$ stanja) i trenutni vrh. Dostižno je $O(3 \cdot 8 \cdot n)$ stanja, pa memoizirani minimax („pobjeđujem ako postoji potez u gubitničko stanje”) radi trenutno.</p>
-'''),
-        ('Kako iz vrijednosti stanja dobiti odgovor za Alice?',
-         r'''
-<p>Alice ne igra „iz vrha” – bira bilo koju riječ $u \to v$. Nakon nje Bob je u vrhu $v$ s tom riječju izbačenom; Alice pobjeđuje točno kad je to stanje gubitničko za igrača na potezu. Riječi iste klase daju isto stanje, pa za svaku klasu $(u,v)$ oduzmemo $1$, reduciramo, pozovemo minimax iz $v$ i, ako je gubitničko, dodamo broj riječi u klasi. Redukcija se primjenjuje <em>nakon</em> uklanjanja Aliceine riječi jer ona mijenja parnost petlje odnosno par $u\!\leftrightarrow\! v$.</p>
-'''),
-    ],
     'tips': [
         r'''Igre na grafu s malo vrhova i mnogo paralelnih bridova: traži „zrcalne” redukcije (par poteza koji vraća isto stanje) – one čuvaju ishod i drastično smanjuju stanja.''',
         r'''Prije procjene složenosti memoizacije pitaj se koja su stanja <em>dostižna</em>, ne koliko ih ima u kartezijevom produktu.''',
@@ -438,24 +348,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
         r'''
 <p>Dakle, postoji rez koji dijeli kvadrat na dva pravokutnika, svaki popločan podskupom stakala. Rekurzivno: za svaki podskup (bitmaska) i smjer reza dimenzija dijela slijedi iz njegove površine ($w_1 = P_A / H$ mora biti cijeli broj); jedno staklo odgovara pravokutniku ako se dimenzije poklapaju do rotacije.</p>
 ''',
-    ],
-    'coach': [
-        ('Što je najjednostavniji nužni uvjet i koliko nam on sužava prostor?',
-         r'''
-<p>Zbroj površina $P = \sum w_i h_i$ mora biti $S^2$ za cijeli $S$ – inače je odgovor $0$. Ako je kvadrat, stranica $S$ je jedinstveno određena, pa problem postaje: može li se <em>konkretan</em> kvadrat $S \times S$ popločati zadanim staklima. Cjelobrojni korijen računamo bez pogrešaka pomičnog zareza (npr. <code>sqrt</code> pa korekcija za $\pm 1$).</p>
-'''),
-        ('Zašto ne trebamo razmatrati sve moguće položaje stakala u kvadratu?',
-         r'''
-<p>Jer svako popločavanje pravokutnika s najviše četiri pravokutnika ima <em>giljotinski rez</em>: pravac koji siječe cijeli pravokutnik i ne presijeca nijednu pločicu. Dokaz za četiri pločice: ako neka pločica dodiruje i lijevu i desnu stranicu (odnosno gornju i donju), pravac uz njegov rub je rez. Inače su pločice u četiri kuta međusobno različite (pločica u dva susjedna kuta bi premostila stranicu, u dva nasuprotna kuta bila bi cijeli kvadrat), dakle sve četiri pločice su kutne. Neka donji lijevi ima dimenzije $a \times b$, donji desni $(S-a) \times b_2$ (na donjoj stranici se moraju sastati, jer treća pločica na donjoj stranici ne postoji), gornji lijevi $c \times (S-b)$ i gornji desni $(S-c) \times (S-b_2)$. Zbroj površina je $S^2 + (a-c)(b-b_2)$, pa iz $= S^2$ slijedi $a = c$ (okomiti rez na $x = a$) ili $b = b_2$ (vodoravni rez na $y = b$). Kontradikcija s pretpostavkom da reza nema. Za tri ili manje pločica argument je isti: ne mogu sva četiri kuta biti pokrivena različitim pločicama, pa neka premošćuje stranicu.</p>
-'''),
-        ('Kako giljotinski rez pretvoriti u rekurziju i kako znati gdje je rez?',
-         r'''
-<p>Rez dijeli skup stakala na dva neprazna podskupa $A$ i $B$ i pravokutnik $W \times H$ na dva pravokutnika. Ako je rez okomit, lijevi dio ima visinu $H$ i površinu $P_A$, pa mu je širina nužno $w_1 = P_A / H$ – mora biti cijeli broj u $[1, W-1]$; položaj reza nije slobodan parametar. Analogno za vodoravni rez. Zato je funkcija $\text{može}(W, H, \text{maska})$ jednostavna: za jednu pločicu usporedi dimenzije (do rotacije), inače probaj sve podskupove maske i oba smjera reza. Prije toga provjeri $P_{\text{maska}} = W \cdot H$ – to odmah odbacuje većinu grana.</p>
-'''),
-        ('Koliko je to posla i gdje su zamke?',
-         r'''
-<p>Na vrhu ima $7$ podjela skupa od $4$ elementa na dva neprazna podskupa (do zamjene), na sljedećoj razini najviše $3$, i svaki poziv radi $O(1)$: ukupno nekoliko stotina operacija. Zamke: površina do $4 \cdot 10^6$ i umnošci poput $S^2$ stanu u 32 bita, ali korištenje 64-bitnih brojeva ništa ne košta; rotaciju dopuštamo samo pri usporedbi jednog stakla s pravokutnikom; treba paziti da je širina dijela strogo manja od $W$ (obje strane reza neprazne).</p>
-'''),
     ],
     'tips': [
         r'''Kod „može li se složiti” zadataka s vrlo malo dijelova traži strukturni teorem koji ograničava oblik rješenja (ovdje: giljotinsko popločavanje), umjesto slijepog pretraživanja položaja.''',
@@ -518,24 +410,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
 <p>Najnoviji: on pripada svim budućim prozorima kojima pripada i bilo koji stariji let iz istog prozora. Neplaćene letove drži na stogu (mjesec, broj) – vrh stoga je uvijek najnoviji neplaćeni mjesec, a ukupno plaćenih letova u prozoru održavaj kliznim prozorom.</p>
 ''',
     ],
-    'coach': [
-        ('Koji su prozori zapravo relevantni i kako glasi uvjet?',
-         r'''
-<p>Za prozor $W = [l, r]$ označimo $F_W$ ukupan broj letova i $P_W$ broj plaćenih letova u njemu; uvjet je $P_W \ge \min(k, F_W)$. Mjeseci izvan $[1, n]$ imaju $0$ letova, ali prozori koji ih sadrže nisu prazni: zadatak izričito kaže da vrijede prozori koji počinju prije prvog leta, a jednako tako i oni koji završavaju nakon $n$-tog mjeseca (u primjeru prozor $[8, 10]$ sadrži samo $6$ letova 8. mjeseca i zahtijeva $2$ plaćena; bez toga bi odgovor bio $6$, a ne $8$). Dovoljno je promatrati prozore s desnim krajem $r = 1, \dots, n + m - 1$, tj. $[\max(1, r-m+1), \min(n, r)]$.</p>
-'''),
-        ('Zašto plaćati tek kad smo prisiljeni, i zašto baš najnoviji let?',
-         r'''
-<p>Plaćeni let je „točka” u vremenu koja pomaže svim prozorima koji je sadrže. Obrađujemo prozore po desnom kraju. Kad prozor $[l, r]$ ima manjak $d = \min(k, F_W) - P_W \gt 0$, moramo dodati $d$ plaćenih letova unutar $[l, r]$. Neplaćeni let u mjesecu $j' \gt j$ (oba u prozoru) pripada svakom <em>budućem</em> prozoru $[l', r']$, $r' \ge r$, kojem pripada let u $j$ (jer $l' \le j \lt j' \le r \le r'$), a prošli prozori su već zadovoljeni. Dakle plaćanje najnovijeg leta nikad nije lošije – to je klasična zamjena kod pokrivanja intervala točkama.</p>
-'''),
-        ('Kako argument zamjene pretvoriti u dokaz optimalnosti?',
-         r'''
-<p>Invarijanta: postoji optimalno rješenje $O$ koje sadrži sve letove koje je pohlepni algoritam do sada platio. Kad pohlepni na prozoru $W$ plati skup $A$ od $d$ najnovijih dostupnih letova, $O$ (koje je dopustivo i sadrži prethodne pohlepne odluke) ima u $W$ barem $d$ „svojih” dodatnih letova $B$. Svaki let iz $B \setminus A$ nije među $d$ najnovijih dostupnih, pa je stariji ili jednak svakom letu iz $A \setminus B$. Zamijenimo ih jedan za jedan: prošli prozori ostaju zadovoljeni (sadrže pohlepne letove), budući prozori koji sadrže stariji let sadrže i noviji, trošak je isti. Novo $O$ sadrži $A$, invarijanta vrijedi, a na kraju $|O| \ge |G|$. Pohlepni nikad ne zapne jer je $\min(k, F_W) \le F_W$.</p>
-'''),
-        ('Koja struktura podataka daje „najnoviji neplaćeni let u prozoru” u amortiziranom $O(1)$?',
-         r'''
-<p>Stog parova (mjesec, broj neplaćenih). Mjeseci dolaze rastućim redom, pa je vrh stoga uvijek najnoviji mjesec koji ima neplaćenih letova. Ne treba ni izbacivati mjesece koji su izašli iz prozora: ako je manjak $d \gt 0$, u prozoru postoji neplaćeni let, on je na stogu s mjesecom $\ge l$, a vrh je još noviji – dakle vrh je u prozoru. Svako skidanje s vrha ili isprazni mjesec (najviše $n$ puta ukupno) ili je zadnje u tom prozoru (najviše jedno po prozoru), pa je ukupno $O(n + m)$. Broj plaćenih i ukupnih letova u prozoru održavamo kliznim prozorom (dodaj mjesec $r$, oduzmi mjesec $r - m$).</p>
-'''),
-    ],
     'tips': [
         r'''Uvjete oblika „u svakom intervalu barem $c$ odabranih” rješavaj pohlepno po desnom kraju i biraj najdesnije (najkasnije) elemente – to je isti obrazac kao „najmanje točaka koje probijaju sve intervale”.''',
         r'''Kad zadatak spominje intervale koji „vire” izvan raspona podataka, ručno provjeri na uzorku uključuješ li ih; ovdje bez prozora iza $n$-tog mjeseca odgovor na uzorku ispada $6$ umjesto $8$.''',
@@ -597,28 +471,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
         r'''
 <p>Za prijelaze treba razdioba drugoplasiranog za skup od najviše $2k$ ljudi: fiksiraj cijeli dio rezultata svakoga (uniformno među $k$ „kanti”); unutar iste kante svi su poredci jednako vjerojatni. Razdioba ovisi samo o relativnom rasporedu pa je računaj lijeno i pamti.</p>
 ''',
-    ],
-    'coach': [
-        ('Što se sigurno zna o ishodu usporedbe dvaju natjecatelja koji su daleko po broju?',
-         r'''
-<p>Rezultat natjecatelja $i$ je u $[i, i+k]$, a natjecatelja $i' \le i - k$ u $[i', i'+k] \subseteq (-\infty, i]$. Dakle $i$ pobjeđuje $i'$ s vjerojatnošću $1$ (izjednačenje ima vjerojatnost $0$). Samo parovi na udaljenosti $\lt k$ mogu se „zamijeniti”, što daje nadu da stanje ne treba pamtiti cijeli podskup preostalih, nego samo lokalnu sliku oko vrha.</p>
-'''),
-        ('Tko može biti drugoplasiran i što to govori o strukturi skupa preostalih?',
-         r'''
-<p>Neka su $M \gt j$ dva najviša preostala. Natjecatelj $p \le j - k$ sigurno gubi i od $M$ i od $j$, pa je najbolje treći – nikad ne ispada. Dakle ispada netko iz $(j-k, j] \cup \{M\}$. Kako $j$ (drugi najviši) tijekom igre samo pada, svatko tko je ikad ispao bio je $\gt j' - k \ge j - k$ za tadašnji $j'$. Zaključak: u svakom trenutku su <em>svi</em> natjecatelji $\le j-k$ prisutni, a stanje lanca je trojka $(j, \text{mask}, \text{above})$: maska prisutnosti $k-1$ ljudi $j-k+1..j-1$ i $\text{above} = M - j$.</p>
-'''),
-        (r'Zašto se razmak $M - j \ge k$ ne mora pamtiti točno?',
-         r'''
-<p>Ako je $M \ge j + k$, $M$ sigurno pobjeđuje svaki tjedan, nikad ne ispada i na kraju dobiva rang $1$. Tko ispada određuje se isključivo među ostalima (pobjednik među njima), neovisno o točnom $M$. Zato u trenutku kad $\text{above}$ prvi put postane $\ge k$ pripišemo $M$-u rang $1$ s vjerojatnošću tog stanja i dalje pamtimo samo $\text{above} = k$. Broj stanja pada s $O(n^2 2^k)$ na $O(n k 2^{k-1})$, oko $5 \cdot 10^6$ za $n = 1000$, $k = 10$.</p>
-'''),
-        ('Kako za dano stanje izračunati vjerojatnost da je baš osoba $p$ drugoplasirana?',
-         r'''
-<p>Na drugoplasiranog utječu samo ljudi koji nekoga iz $(j-k, j]$ mogu pobijediti, dakle oni $\gt j - 2k$: maska, $j$, $M$ i do $k-1$ sigurno prisutnih ispod maske. Razdioba ovisi samo o njihovom relativnom rasporedu, pa je ključ $(\text{mask}, \text{above}, \text{brojDolje})$ – najviše $k^2 2^{k-1}$ različitih, računamo ih lijeno. Za skup pozicija: cijeli dio rezultata osobe $i$ je uniforman na $\{i, \dots, i+k-1\}$ („kante”), a unutar iste kante rezultati su i.i.d. uniformni, pa su svi poredci jednako vjerojatni. Osoba $p$ je druga točno kad je (a) u najvišoj nepraznoj kanti s još $x \ge 1$ ljudi (vjerojatnost $1/(x+1)$ da je druga) ili (b) točno je jedna osoba iznad njezine kante, a u njezinoj kanti je još $x$ ljudi (vjerojatnost $1/(x+1)$ da je prva u kanti). Za fiksnu kantu $b$ osobe $p$, DP po ostalima sa stanjem (koliko ih je iznad $b$: $0$ ili $1$; koliko ih je točno u $b$) daje obje vjerojatnosti u $O(t^2)$, $t \le 2k$.</p>
-'''),
-        ('Kako iz vjerojatnosti stanja dobiti očekivane rangove?',
-         r'''
-<p>Ako u stanju s $|S|$ preostalih ispada osoba $p$, ona dobiva rang $|S|$ (posljednji koji ostaje ima rang $1$). Zato $E[\text{rang}_p] = \sum_{s} \Pr[s] \cdot \Pr[p \text{ ispada u } s] \cdot |S(s)| + \Pr[p \text{ pobjeđuje}]$. Stanja obrađujemo po padajućem $j$ i padajućoj maski (prijelazi idu samo u takva stanja), propagiramo vjerojatnosti i usput zbrajamo doprinose. Provjera: $\sum_i E[\text{rang}_i] = n(n+1)/2$.</p>
-'''),
     ],
     'tips': [
         r'''Kod slučajnih procesa na „skoro sortiranim” ulazima traži tvrdnju oblika „$i$ sigurno pobjeđuje $i-k$” – ona obično sažima stanje na prozor širine $O(k)$ i bitmasku.''',
@@ -692,24 +544,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
 <p>Za svaki $\tau \in \{2,\dots,60\}$ izračunaj cjelobrojni $\tau$-ti korijen $n$ od $x$ (binarno pretraživanje s množenjem koje ne prelijeva), provjeri $n^\tau = x$ i $f(n) = \tau$ probnim dijeljenjem, te uzmi najmanji takav $n$.</p>
 ''',
     ],
-    'coach': [
-        ('Koja je nepoznanica „manja”: $n$ ili eksponent $f(n)$?',
-         r'''
-<p>Eksponent. $n$ može biti do $10^9$, ali eksponent $\tau = f(n)$ je za $n \ge 2$ barem $2$, a $n^\tau \le 10^{18}$ daje $2^\tau \le 10^{18}$, dakle $\tau \le 59$. Zato fiksiramo $\tau$ (najviše $60$ kandidata) i iz njega izvedemo $n$.</p>
-'''),
-        (r'Kad je $\tau$ fiksiran, koliko je kandidata za $n$?',
-         r'''
-<p>Točno jedan: $n$ mora biti cjelobrojni $\tau$-ti korijen od $x$, tj. $n = \sqrt[\tau]{x}$, a to postoji samo ako je $x$ točna $\tau$-ta potencija. Korijen nađemo binarnim pretraživanjem po $n \in [1, 2\cdot 10^9]$ uz „zasićeno” množenje (ako međurezultat premaši $2\cdot 10^{18}$, prekinemo) – tako izbjegavamo prelijevanje i ne oslanjamo se na <code>pow</code> u pomičnom zarezu.</p>
-'''),
-        (r'Je li dovoljno da je $x = n^\tau$?',
-         r'''
-<p>Nije – još treba $f(n) = \tau$, jer inače $n^{f(n)} \ne x$. Broj djelitelja računamo probnim dijeljenjem do $\sqrt{n}$; najgori slučaj je $\tau = 2$ s $n \approx 10^9$, dakle oko $3\cdot 10^4$ dijeljenja – trivijalno.</p>
-'''),
-        (r'Kako među više valjanih $\tau$ odabrati najmanji $n$ i koji su rubni slučajevi?',
-         r'''
-<p>Različiti $\tau$ daju različite $n$ (veći $\tau$ daje manji korijen), pa jednostavno pamtimo minimum svih $n$ koji prolaze obje provjere. Rubni slučaj $x = 1$: $n = 1$ jer $f(1) = 1$ i $1^1 = 1$; za $x \ge 2$ kandidat $n = 1$ nikad ne prolazi, a $\tau = 1$ bi zahtijevao $n = x$ s $f(x) = 1$, što vrijedi samo za $x = 1$.</p>
-'''),
-    ],
     'tips': [
         r'''Kad je u jednadžbi nepoznanica i u bazi i u eksponentu, fiksiraj onu s <em>malim</em> rasponom (eksponent je ograničen logaritmom) i drugu izvedi.''',
         r'''Cjelobrojne korijene velikih brojeva računaj binarnim pretraživanjem sa „zasićenim” množenjem ili u <code>__int128</code>; <code>pow</code>/<code>cbrt</code> u pomičnom zarezu treba barem provjeriti za $\pm 1$.''',
@@ -763,24 +597,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
         r'''
 <p>Tablica $\mathrm{lcp}[i][j]$ (najdulji zajednički prefiks sufiksa) u $O(n^2)$ omogućuje $O(1)$ usporedbu podstringova. Fiksiraj $B = s[a..b]$ unutar dužeg podstringa, prefiksnim sumama prebroji početke kopija $B$, pa prođi po početku dužeg podstringa – $O(n^3)$ s vrlo malom konstantom.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako iz $XY = WW$ izgleda struktura podstringova kad su duljine jednake, a kako kad nisu?',
-         r'''
-<p>Neka je $|X| = L_1$, $|Y| = L_2$, $L_1 + L_2 = 2h$. Ako je $L_1 = L_2 = h$, polovice su točno $X$ i $Y$, pa je uvjet $X = Y$. Ako je $L_1 \gt L_2$, prva polovica je $X[0..h-1]$, a druga je $X[h..L_1-1]$ spojeno s $Y$. Jednakost polovica daje $X[0..L_1-h-1] = X[h..L_1-1] =: A$ i $X[L_1-h..h-1] = Y$. Dakle $X = A\,Y\,A$ s $|A| = L_1 - h = (L_1-L_2)/2 \ge 1$. Ako je $L_1 \lt L_2$, potpuno simetrično dobivamo $Y = A\,X\,A$. Zaključak: kraći podstring je $B$, a duži $ABA$ – to je cijela kombinatorika zadatka.</p>
-'''),
-        ('Kako prebrojati parove jednake duljine bez ponavljanja?',
-         r'''
-<p>Par je određen početcima $a \lt c$ i duljinom $h$; uvjeti su $s[a..a+h-1] = s[c..c+h-1]$ i nepreklapanje $a + h \le c$. Prvi uvjet je $h \le \mathrm{lcp}[a][c]$, drugi $h \le c - a$, pa je za fiksni par početaka broj valjanih duljina $\min(\mathrm{lcp}[a][c],\, c-a)$. Zbrajanjem po svim parovima dobivamo $O(n^2)$ rješenje ovog dijela, a tablica $\mathrm{lcp}$ računa se rekurzijom $\mathrm{lcp}[i][j] = [s_i = s_j]\,(1 + \mathrm{lcp}[i+1][j+1])$ unatrag.</p>
-'''),
-        ('Što fiksirati u slučaju $ABA$ + $B$ da svaki par pozicija prebrojimo točno jednom?',
-         r'''
-<p>Par pozicija (duži podstring $[d, e]$, kraći $[c, c+|B|-1]$) jednoznačno određuje $|A| = (|\text{duži}| - |\text{kraći}|)/2$, a time i položaj $B$ unutar dužeg: $[a, b] = [d + |A|, e - |A|]$. Obrnuto, trojka $(a, b, d)$ određuje $|A| = a - d$, $e = b + |A|$ i traži $c$ – dakle bijekcija, nema dvostrukog brojanja. Fiksiramo $B = s[a..b]$ i početak $d \lt a$ dužeg podstringa; uvjet $s[d..a-1] = s[b+1..e]$ je $\mathrm{lcp}[d][b+1] \ge a - d$, a $e \le n - 1$ ograničava $d$.</p>
-'''),
-        ('Kako za fiksne $(a, b, d)$ u $O(1)$ prebrojati moguće položaje kraćeg podstringa?',
-         r'''
-<p>Kraći podstring je kopija $B$ na početku $c$: $\mathrm{lcp}[a][c] \ge |B|$. Za fiksni $(a, b)$ napravimo prefiksne sume $\mathrm{pre}[c] = \#\{c' \lt c : \mathrm{lcp}[a][c'] \ge |B|\}$ u $O(n)$. Kad je duži prvi, kraći mora početi iza $e$: $\mathrm{pre}[n] - \mathrm{pre}[e+1]$. Kad je kraći prvi, mora završiti prije $d$: $c \le d - |B|$, tj. $\mathrm{pre}[d - |B| + 1]$. Prolaz po svim $(a, b)$ i $d$ daje $O(n^3)$ s oko $n^3/6$ koraka unutarnje petlje plus $n^3/2$ za prefiksne sume – za $n = 800$ ispod $0.2$ s.</p>
-'''),
     ],
     'tips': [
         r'''Kad se spoj dvaju stringova mora podudarati sa samim sobom pomaknuto, zapiši jednakost po dijelovima (crtež s dvije trake) – iz toga gotovo uvijek ispadne struktura tipa $ABA$, $AB=BA$ ili periodičnost.''',
@@ -844,24 +660,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
         r'''
 <p>Ako dva retka „ne biraju” isti $k$, iz njihovih jednadžbi slijedi $k = \dfrac{p_1 s_2 - p_2 s_1}{p_2 t_1 - p_1 t_2}$, a brojnik je po apsolutnoj vrijednosti najviše $49 \cdot 999$. Dakle je dovoljno provjeriti $k \le 50\,000$.</p>
 ''',
-    ],
-    'coach': [
-        ('Koje podatke o retku uopće trebamo, a što je nebitno?',
-         r'''
-<p>Redoslijed znakova <code>s</code> i <code>t</code> u retku je nebitan – nakon zamjene svaki redak ima $t k + s$ razmaka, gdje je $t$ broj tabulatora, $s$ broj razmaka i $k$ tražena širina tabulatora. Osim toga trebamo dubinu $p$ retka: redak koji otvara blok (<code>{</code>) je na trenutnoj dubini i nakon njega dubina raste, a redak koji zatvara (<code>}</code>) najprije spusti dubinu i onda je na toj (novoj) dubini – zatvarajuća zagrada se poravnava s otvarajućom.</p>
-'''),
-        ('Zašto ne možemo jednostavno riješiti sustav jednadžbi po $k$ i $i$?',
-         r'''
-<p>Možemo, ali je nezgodno: uvjet je $t_j k + s_j = p_j i$ za sve retke s $p_j \gt 0$ (a redci na dubini $0$ moraju imati $t_j = s_j = 0$), s dvije cjelobrojne nepoznanice, pozitivnošću, mnogim zavisnim jednadžbama i traženjem <em>najmanjeg</em> $k$. Puno je lakše primijetiti da je za <em>fiksni</em> $k$ provjera trivijalna: prvi uvučeni redak određuje $i = (t_1 k + s_1)/p_1$ (mora biti pozitivan cijeli broj), a svaki drugi redak mora dati isti $i$. To je $O(n)$ po kandidatu.</p>
-'''),
-        ('Do koje granice moramo isprobavati $k$?',
-         r'''
-<p>Uzmimo dva uvučena retka. Množenjem jednadžbi s $p_2$ odnosno $p_1$ i oduzimanjem nestaje $i$: $k\,(p_2 t_1 - p_1 t_2) = p_1 s_2 - p_2 s_1$. Ako je zagrada različita od nule, $k$ je jednoznačno određen i $|k| \le |p_1 s_2 - p_2 s_1| \le 49 \cdot 999 \lt 50\,000$ (dubina je najviše $49$ jer ima najviše $100$ redaka, a $s \le 999$). Ako je zagrada nula za <em>sve</em> parove, svi su retci „proporcionalni” ($t_j/p_j$ i $s_j/p_j$ su konstante $c$ i $e$), pa je $i = ck + e$ i jedini uvjet je da $i$ bude pozitivan cijeli broj – nazivnici od $c$ i $e$ dijele sve $p_j \le 49$, pa neki $k \le 49$ radi. Zaključak: ako rješenje postoji, najmanje je $\lt 50\,000$; inače ispisujemo $-1$.</p>
-'''),
-        ('Je li granica $1000$ iz službenih slajdova dovoljna?',
-         r'''
-<p>Nije općenito. Službeno rješenje isprobava $k \le 1000$, što vrijedi kad dva retka <em>iste</em> dubine određuju $k$. No za retke <code>{</code>, <code>s</code>$^{999}$<code>{</code> (dubina $1$), <code>t{</code> (dubina $2$) i <code>ts</code>$^{999}$<code>{</code> (dubina $3$) dobivamo $i = 999$, $k = 2i = 1998$ i $k + 999 = 3i$ – jedinstveno rješenje $k = 1998 \gt 1000$. Zato koristimo dokazanu granicu $50\,000$; ukupno $5\cdot 10^4 \cdot 100 = 5 \cdot 10^6$ jednostavnih operacija, daleko unutar limita.</p>
-'''),
     ],
     'tips': [
         r'''Kad su nepoznanice cjelobrojne i jedna od njih ima mali raspon, „isprobaj sve vrijednosti i provjeri u $O(n)$” često pobjeđuje elegantno rješavanje sustava – ali dokaži granicu raspona, ne pogađaj je.''',
@@ -958,24 +756,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
 <p>Za neparan $n$ pravu invarijantu vidiš tek nakon dijeljenja s najvećom potencijom dvojke koja dijeli sve hrpe: gubitničko je stanje točno kad sve hrpe imaju <em>isti</em> broj dvojki u rastavu, $v_2(s_1) = \dots = v_2(s_n)$.</p>
 ''',
     ],
-    'coach': [
-        ('Koje je jedino završno stanje i kako iz njega „unatrag” naslutiti invarijantu?',
-         r'''
-<p>Potez ne postoji točno kad nijedna hrpa nema barem dva kamena, tj. sve su hrpe jedinice. To je gubitničko stanje i ono ima svojstvo „sve hrpe neparne” (i, još jače, sve hrpe imaju isti broj dvojki u rastavu, nula). Igra je konačna jer uklanjanje $k \ge 1$ hrpi smanjuje ukupan broj kamenja, a dijeljenje ga čuva. Kod ovakvih igara tražimo svojstvo $P$ za koje vrijedi: (1) iz stanja s $P$ nijedan potez ne vodi u stanje s $P$, (2) iz stanja bez $P$ postoji potez u stanje s $P$, (3) završno stanje ima $P$. Tada su stanja s $P$ točno gubitnička.</p>
-'''),
-        ('Zašto je za paran $n$ svojstvo „sve hrpe neparne” upravo to $P$?',
-         r'''
-<p>(1) Ako su sve hrpe neparne, dijeljenje neparne hrpe $x = a + b$ daje jedan paran i jedan neparan dio, pa nakon poteza sigurno postoji parna hrpa. (2) Neka je $e \ge 1$ broj parnih hrpi. Ako je $e \le n/2$: uklonimo $e$ neparnih hrpi (ima ih $n - e \ge n/2 \ge e$) i svaku parnu hrpu $x$ podijelimo na $1$ i $x - 1$, oba neparna – sve postaje neparno. Ako je $e \gt n/2$: uzmemo $k = n/2$, podijelimo $n/2$ parnih hrpi na neparno + neparno, a uklonimo preostalih $e - n/2$ parnih hrpi i sve $n - e$ neparnih hrpi (zajedno točno $n/2$ hrpi). (3) Sve jedinice su neparne. Dakle za paran $n$ Alice pobjeđuje točno kad postoji parna hrpa.</p>
-'''),
-        ('Zašto za neparan $n$ isto svojstvo ne radi i što ga zamjenjuje?',
-         r'''
-<p>Uzorak $(2,2,2) \to 0$ pokazuje da stanje sa svim parnim hrpama može biti gubitničko kad je $n$ neparan: uklonimo li jednu hrpu i podijelimo drugu na $1 + 1$, ostaje $(1,1,2)$ koje je pobjedničko za protivnika – a to je jedini mogući potez (iz $(1,1,2)$ protivnik ukloni jedinicu i podijeli dvojku u $(1,1,1)$). Ključ je da za neparan $n$ nakon poteza uvijek ostaje barem $n - 2k \ge 1$ netaknuta hrpa. Označimo $v(x)$ broj dvojki u rastavu od $x$. Tvrdnja: gubitnička su točno stanja u kojima sve hrpe imaju istu vrijednost $v$, tj. nakon dijeljenja s najvećom zajedničkom potencijom dvojke sve su hrpe neparne.</p>
-'''),
-        ('Kako dokazati tvrdnju za neparan $n$?',
-         r'''
-<p>(1) Neka sve hrpe imaju $v = p$. Dijelimo $x = 2^p u$ ($u$ neparan) na $a + b$. Ako je $v(a) \lt p$, onda je i $v(b) = v(a) \lt p$; ako je $v(a) \ge p$, pišemo $a = 2^p u_1$, $b = 2^p u_2$ s $u_1 + u_2 = u$ neparnim, pa je točno jedan od $u_1, u_2$ paran – jedan dio ima $v = p$, drugi $v \gt p$. U oba slučaja novo stanje sadrži dvije različite vrijednosti $v$ (u prvom zato što netaknuta hrpa ima $v = p$, a dijelovi $v \lt p$). (2) Ako nisu sve $v$ jednake, neka je $p$ najmanja i $e$ broj hrpi s $v \gt p$, $1 \le e \le n - 1$. Hrpu $x$ s $v(x) \gt p$ dijelimo na $2^p$ i $x - 2^p$: oba dijela imaju $v = p$ jer je $x/2^p$ paran, pa je $x/2^p - 1$ neparan. Zatim točno kao u parnom slučaju: ako je $e \le (n-1)/2$, podijelimo sve takve hrpe i uklonimo $e$ hrpi s $v = p$; inače podijelimo $(n-1)/2$ njih, a uklonimo ostale „visoke” i sve „niske” hrpe (ukupno $(n-1)/2$). Rezultat: sve hrpe imaju $v = p$. (3) Završno stanje ima sve $v = 0$. Za paran $n$ ista tvrdnja s $p = 0$ daje ranije pravilo – ali za paran $n$ stanje sa svim $v = p \gt 0$ je pobjedničko (npr. $(2,2)$: ukloni jednu, podijeli drugu na $1+1$), jer tada može nestati svaka netaknuta hrpa.</p>
-'''),
-    ],
     'tips': [
         r'''Za igre s neobičnim potezima ne traži odmah Sprague-Grundyjeve vrijednosti; prvo brute forceom ispiši gubitnička stanja za male ulaze i traži invarijantu tipa parnost, valuacija dvojkom ili suma modulo nečega.''',
         r'''Standardni dokazni obrazac za karakterizaciju gubitničkih stanja: (1) iz $P$ se ne može u $P$, (2) iz ne-$P$ se može u $P$, (3) završna stanja su u $P$. Napiši sva tri koraka eksplicitno – ovdje se točno na koraku (2) vidi razlika između parnog i neparnog $n$.''',
@@ -1039,24 +819,6 @@ $$\rho_{AB} = \frac{c_A + p_A c_B}{(1 - p_A) + p_A(1 - p_B)},$$
         r'''
 <p>Bipartitno uparivanje minimalne cijene ($0/1/\infty$, mađarski algoritam). Poseban slučaj: $n$ neparan i svi kolinearni – pomakni točno jednog izvan pravca; on je u ciklusu sa susjednim komadom pravca, ostatak se uparuje; okrete za njega i njegova „gledača” određuje presjek dviju zraka u 3D.</p>
 ''',
-    ],
-    'coach': [
-        ('Kako izgleda tražena konfiguracija kao graf?',
-         r'''
-<p>Svaki dron gleda točno jednog (prvog na svojoj zraci), svakoga gleda točno jedan: to je funkcija $\sigma$ na dronovima bez fiksne točke koja je bijekcija – permutacija čiji su ciklusi duljine $\ge 2$ (dvociklus = dva drona koja gledaju jedno drugo). Brid $i \to \sigma(i)$ moguć je točno kad na otvorenom segmentu $(P_i, P_{\sigma(i)})$ nema drugog drona (tada se $i$ može okrenuti prema $\sigma(i)$ i vidjet će baš njega). Cijena brida: $0$ ako $\sigma(i)$ već jest prvi dron na zraci $i$, inače $1$.</p>
-'''),
-        ('Zašto premještanje gotovo nikad nije isplativo?',
-         r'''
-<p>Okretanje <em>svih</em> dronova stoji $n \le 500 \lt 1000$. Ako bez premještanja postoji ikakvo rješenje, njegova je cijena $\le n$, pa je premještanje suvišno. Zato je zadatak: minimalno uparivanje u bipartitnom grafu (lijeva kopija „tko gleda”, desna „koga gleda”) s cijenama $0/1/\infty$ – mađarski algoritam u $O(n^3)$; a premještamo samo ako savršeno uparivanje ne postoji, i tada točno jednog (dva premještanja stoje $2000 \gt 1000 + n$).</p>
-'''),
-        ('Kad pokrivanje ciklusima ne postoji?',
-         r'''
-<p>Sortiraj točke po projekciji na generički smjer $d$ (sve projekcije različite). Ako je $R$ strogo unutar segmenta $AB$, njegova je projekcija strogo između, pa su <em>susjedne</em> točke u tom poretku uvijek vidljive: graf sadrži Hamiltonov put $P_1 \dots P_n$. Za paran $n$ upari $(P_1P_2)(P_3P_4)\dots$. Za neparan $n$ trebamo neparan ciklus: ako je neka trojka $P_i, P_{i+1}, P_{i+2}$ s neparnim $i$ nekolinearna, ona je trokut ($P_i$–$P_{i+2}$ blokira samo $P_{i+1}$, a on nije na segmentu), ostatak se uparuje. Inače su sve trojke $(P_{2k-1}, P_{2k}, P_{2k+1})$ kolinearne; ako točke nisu sve na jednom pravcu, dvije susjedne takve trojke leže na različitim pravcima $L_1 \ne L_2$ kroz zajedničku točku $c = P_{2k+1}$: za $a,b,c \in L_1$ i $c,d,e \in L_2$ (u poretku projekcija) vrijedi da $a$ vidi $d$ i $e$ te $d$ vidi $e$ (svaki blokator bi značio $L_1 = L_2$), pa trokut $(a, d, e)$ + par $(b, c)$ + upareni ostatak. Dakle rješenje bez premještanja ne postoji točno kad je $n = 1$ ili kad je $n$ neparan i svi su dronovi kolinearni (graf vidljivosti je put, a put nema ciklusa).</p>
-'''),
-        ('Kako riješiti kolinearan neparan slučaj?',
-         r'''
-<p>Pomaknemo točno jedan dron $M$ izvan pravca $L$ (na $L$ bi ostalo kolinearno i neparno). Preostalih $n - 1$ točaka na $L$ čini put $Q_0, \dots, Q_{n-2}$, a $M$ vidi sve njih i sve one vide $M$. $M$ leži u ciklusu $M \to Q_i \to \dots \to Q_j \to M$ (ili obrnuto) sa <em>susjednim</em> komadom puta; lijevo i desno od komada moraju ostati parni blokovi, pa je $i$ paran i $j$ neparan (0-indeksirano). Cijene na pravcu su jednostavne: $Q_a$ gleda $Q_{a+1}$ besplatno točno kad je $v_{Q_a}$ paralelan s $L$ u pozitivnom smjeru (nakon uklanjanja $M$ između njih više nema nikoga). Za $M$ i njegova gledača $W$: $M$ ne treba okret ako ga stavimo na $P_T - t v_M$ ($t \gt 0$; mora biti $v_M \nparallel L$), $W$ ne treba okret ako je $M = P_W + s v_W$ ($s \gt 0$, $v_W \nparallel L$); oboje besplatno ako se te dvije zrake sijeku (egzaktno u cijelim brojevima: komplanarnost i predznaci $t, s$ preko vektorskih produkata). Za svaki $M$ i svaki $(i, j)$ ukupno $1000 + $ (upareni prefiks) $+$ (upareni sufiks) $+ \min$(dvije orijentacije) – prefiksne sume daju $O(n^3/4)$.</p>
-'''),
     ],
     'tips': [
         r'''„Svaki pokazuje na točno jednog, na svakoga pokazuje točno jedan” = permutacija; ograničenja na bridove čine to bipartitnim uparivanjem (lijevo izvor, desno cilj), a cijene $0/1$ rješava mađarski algoritam.''',

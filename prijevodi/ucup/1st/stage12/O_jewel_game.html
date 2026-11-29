@@ -13,8 +13,7 @@
     <link rel="stylesheet" href="../../../../assets/css/zadatak.css">
     <link rel="stylesheet" href="../../../../assets/css/pozadina.css">
     <script defer src="../../../../assets/js/pozadina.js"></script>
-    <link rel="stylesheet" href="../../../../assets/css/trener.css">
-    <script src="../../../../assets/js/coach-mode.js"></script>
+    <link rel="stylesheet" href="../../../../assets/css/spoiler.css">
     <script src="../../../../assets/js/detailed-mode.js"></script>
 </head>
 
@@ -56,67 +55,10 @@
         </details>
     </section>
 
-    <section class="trener">
-        <h2>TRENERSKI NAČIN: logički put do rješenja</h2>
-        <p>Logički put do rješenja: svaki je korak pitanje koje bi si iskusan natjecatelj postavio. Pokušaj na njega odgovoriti sam, pa tek onda otvori odgovor i usporedi – cilj je uvježbati način razmišljanja, a ne zapamtiti rješenje.</p>
-        <ol class="koraci">
-            <li>
-                <details class="spoiler korak">
-                    <summary>Što čini stanje igre i koliko ih ima?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Stanje je (skup preostalih dragulja, tko je na potezu, položaj Alice, položaj Boba) – najviše $2^{10} \cdot 2 \cdot 30^2 \approx 1.8 \cdot 10^6$ stanja, a iz svakog izlazi najviše $\deg$ poteza; graf stanja ima $O(2^K N M)$ bridova, što je sasvim obradivo. Vrijednost stanja definiramo kao <em>buduću</em> razliku (Alice $-$ Bob) pri optimalnoj igri; Alice traži maksimum, Bob minimum po potezima. Odgovor je vrijednost početnog stanja.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Zašto obična rekurzija (memoizirani minimax) ne radi?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Potezi bez uzimanja dragulja ostavljaju skup dragulja istim, pa graf stanja ima cikluse: rekurzija bi se vrtjela, a Bellmanova jednadžba $V(s) = \max/\min V(\text{sljedbenik})$ nema jedinstveno rješenje (na ciklusu je svaka konstanta rješenje). Jedini potezi koji „napreduju” su oni koji uzimaju dragulj – oni vode u strogo manji skup. Zato skupove obrađujemo po rastućem broju dragulja: unutar jednog sloja (fiksni skup) sve su vrijednosti izlaza u manje slojeve već poznate, a ostaje ciklički graf s $2N^2$ stanja.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Koliko „vrijedi” ostati u ciklusu?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Pravilo ponavljanja: kad se stanje ponovi, igra završava s dosad skupljenim rezultatom. Unutar sloja potezi ne mijenjaju rezultat, pa igra koja ostane u sloju zauvijek ima buduću vrijednost točno $0$. Zato Alice ima interes izaći iz sloja samo potezom pozitivne vrijednosti, Bob samo potezom negativne vrijednosti; ako nitko nema takav izlaz, obojica radije „kruže” i vrijednost je $0$.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Kako riješiti jedan ciklički sloj kad su vrijednosti u pitanju, a ne samo pobjeda/poraz?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Retrogradna analiza s tri pravila. (a) Stanje čiji su svi sljedbenici određeni dobiva max (Alice) ili min (Bob) njihovih vrijednosti. (b) Ako pravilo (a) više nije primjenjivo, među neodređenim stanjima uzmemo ono s <em>najvećom apsolutnom</em> vrijednošću već određene opcije, pod uvjetom da je predznak „pravi” (pozitivna za Alice, negativna za Boba), i tu mu vrijednost dodijelimo: taj igrač ne može dobiti ništa bolje – protivnik u svakom neodređenom stanju ima neodređenog sljedbenika (inače bi (a) vrijedilo) i može ostati unutra dok igrač ne izađe nekim izlazom koji po izboru nije bolji, ili do ponavljanja ($0$). (c) Kad nema kandidata, sva preostala stanja imaju vrijednost $0$: svaki igrač može ostati unutra, a protivnikovi izlazi mu ne štete.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Kako to efikasno implementirati i zašto je (b) sigurno s obzirom na pravilo ponavljanja?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Za svako stanje čuvamo broj neodređenih unutarnjih sljedbenika i najbolju određenu opciju; red za pravilo (a) i max-heap po apsolutnoj vrijednosti za pravilo (b) (zastarjele unose preskačemo). Kad stanje odredimo, ažuriramo prethodnike preko obrnutih bridova. Dokaz korektnosti ide preko strategije „slijedi izbor iz trenutka određivanja”: pokazuje se da svaki Bobov potez iz stanja $u$ vodi u stanje vrijednosti $\ge V(u)$ (i simetrično za Alice), a pozitivan ciklus konstantne vrijednosti ne može nastati jer se u njemu indeks određivanja strogo smanjuje – pa ponavljanje može zatvoriti igru samo kad je $V \le 0$, što Alice ne šteti. Ukupno $O(2^K \cdot N M \log(NM))$.</p>
-                    </div>
-                </details>
-            </li>
-        </ol>
-        <div class="savjeti">
-            <h3>Opći savjeti i prečaci</h3>
-            <ul>
-                <li>Igre s ciklusima rješavaj <strong>retrogradnom analizom</strong> (unatrag od stanja čiji su svi sljedbenici poznati); kad umjesto pobjede/poraza imaš vrijednosti, redoslijed određivanja ide po najvećoj apsolutnoj vrijednosti, jer igrač s takvom opcijom nikad ne može dobiti bolje od nje.</li>
-                <li>Nađi <strong>monotonu komponentu stanja</strong> (ovdje skup preostalih dragulja) i obradi ju po slojevima – ciklusi ostaju samo unutar sloja, gdje je graf malen.</li>
-                <li>Pravilo „ponavljanje završava igru” znači da beskonačno kruženje vrijedi $0$ dodatno; stanje bez korisnog izlaza za igrača na potezu ima vrijednost $0$, ne $-\infty$.</li>
-                <li>Vrijednosti čuvaj u <em>apsolutnoj</em> perspektivi (Alice $-$ Bob) s eksplicitnim tko-je-na-potezu umjesto negamaxa – lakše je pratiti predznake u pravilu (b) i u heapu.</li>
-            </ul>
-        </div>
-    </section>
-
     <details class="spoiler rjesenje-spoiler">
         <summary>RJEŠENJE<span class="spoiler-napomena">klikni za prikaz cijelog rješenja</span></summary>
         <div class="spoiler-sadrzaj">
             <div class="rjesenje">
-                <p class="trener-napomena">Savjet: prije čitanja rješenja prođi kroz korake trenerskog načina iznad.</p>
                 <div class="rjesenje-sazeto ima-detaljno">
                     <p>Budući da je $K \le 10$, htjeli bismo DP oblika $dp[\text{skup preostalih dragulja}][\text{položaj igrača na potezu}][\text{položaj drugog igrača}] = \text{rezultat igre}$. Međutim, u računanju postoje ciklusi, pa vrijednosti ne možemo odrediti izravno.</p>
                     <p>Jedan način analize igara s ciklusima je retrogradna analiza (backward induction), koja se obično koristi za određivanje pobjede, poraza ili neriješenog ishoda, ali njome možemo odrediti i rezultat igre.</p>
@@ -284,6 +226,15 @@ int main() {
 </code></pre>
                         </div>
                     </details>
+                    <div class="savjeti">
+                        <h3>Opći savjeti i prečaci</h3>
+                        <ul>
+                            <li>Igre s ciklusima rješavaj <strong>retrogradnom analizom</strong> (unatrag od stanja čiji su svi sljedbenici poznati); kad umjesto pobjede/poraza imaš vrijednosti, redoslijed određivanja ide po najvećoj apsolutnoj vrijednosti, jer igrač s takvom opcijom nikad ne može dobiti bolje od nje.</li>
+                            <li>Nađi <strong>monotonu komponentu stanja</strong> (ovdje skup preostalih dragulja) i obradi ju po slojevima – ciklusi ostaju samo unutar sloja, gdje je graf malen.</li>
+                            <li>Pravilo „ponavljanje završava igru” znači da beskonačno kruženje vrijedi $0$ dodatno; stanje bez korisnog izlaza za igrača na potezu ima vrijednost $0$, ne $-\infty$.</li>
+                            <li>Vrijednosti čuvaj u <em>apsolutnoj</em> perspektivi (Alice $-$ Bob) s eksplicitnim tko-je-na-potezu umjesto negamaxa – lakše je pratiti predznake u pravilu (b) i u heapu.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

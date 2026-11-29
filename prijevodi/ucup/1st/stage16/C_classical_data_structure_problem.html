@@ -13,8 +13,7 @@
     <link rel="stylesheet" href="../../../../assets/css/zadatak.css">
     <link rel="stylesheet" href="../../../../assets/css/pozadina.css">
     <script defer src="../../../../assets/js/pozadina.js"></script>
-    <link rel="stylesheet" href="../../../../assets/css/trener.css">
-    <script src="../../../../assets/js/coach-mode.js"></script>
+    <link rel="stylesheet" href="../../../../assets/css/spoiler.css">
     <script src="../../../../assets/js/detailed-mode.js"></script>
 </head>
 
@@ -50,67 +49,10 @@
         </details>
     </section>
 
-    <section class="trener">
-        <h2>TRENERSKI NAČIN: logički put do rješenja</h2>
-        <p>Logički put do rješenja: svaki je korak pitanje koje bi si iskusan natjecatelj postavio. Pokušaj na njega odgovoriti sam, pa tek onda otvori odgovor i usporedi – cilj je uvježbati način razmišljanja, a ne zapamtiti rješenje.</p>
-        <ol class="koraci">
-            <li>
-                <details class="spoiler korak">
-                    <summary>Koja je to operacija zapravo – što se traži od strukture podataka?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Petlja „za svaki $j \in [l, r]$: $a_j \mathrel{+}= i$, $x \mathrel{+}= a_j$” je isto što i: dodaj $i$ svim elementima intervala, zatim pribroji $x$-u zbroj <em>novih</em> vrijednosti na intervalu. To su dvije klasične operacije (dodavanje na intervalu, zbroj intervala) koje lijeno segmentno stablo radi u $O(\log N)$. Sve se računa modulo $2^{30}$, pa je dovoljno računati u 32-bitnom tipu bez predznaka i na kraju maskirati – prirodno prelijevanje radi umjesto nas jer $2^{30} \mid 2^{32}$.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Zašto obično dinamičko segmentno stablo ne prolazi kad je $N = 2^{30}$ i memorija $128$ MiB?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Nemamo $2^{30}$ elemenata, pa čvorove stvaramo po potrebi. No klasično dinamičko stablo dijeli segment na polovice: put od korijena do lista ima $m = 30$ razina, i svaki upit može stvoriti $O(m)$ novih čvorova na oba svoja kraja. Uz $n = 5 \cdot 10^5$ to je do $3 \cdot 10^7$ čvorova – s bar $16$–$24$ bajta po čvoru daleko iznad $128$ MiB.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Što ako segment cijepamo točno na granici upita, a ne na polovici?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Tada je stablo skup „elementarnih segmenata” na kojima su svi elementi jednaki (počinjemo s jednim segmentom $[0, 2^m)$). Upit $[l, r]$ treba granice na $l$ i na $r + 1$; svaka od njih ili već postoji ili prepolovi točno jedan segment. Dakle najviše $2$ nova segmenta po upitu i $O(n)$ segmenata ukupno – memorija je riješena. Cijena: oblik stabla više ne prati binarnu strukturu indeksa, pa ugniježđeni upiti ($[i, N - 1 - i]$) daju visinu $\Theta(n)$.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Kako vratiti logaritamsku visinu ako stablo više nije određeno indeksima?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p>Čvorovi su poredani po poziciji, a interval čvora je unija intervala njegova podstabla – to je točno struktura <em>implicitnog</em> balansiranog stabla pretraživanja (ključ = pozicija). Rotacije čuvaju uređaj i time semantiku; samo treba održavati agregate (ukupna duljina i zbroj podstabla) i lijenu oznaku. Najjednostavnije: implicitni treap sa slučajnim prioritetima, operacije <code>split</code> po duljini i <code>merge</code>; očekivana dubina je $O(\log n)$. AVL ili splay daju istu ocjenu deterministički odn. amortizirano.</p>
-                    </div>
-                </details>
-            </li>
-            <li>
-                <details class="spoiler korak">
-                    <summary>Kako izgleda jedan upit u tom modelu i koliko košta?</summary>
-                    <div class="spoiler-sadrzaj">
-                        <p><code>split(root, l)</code> daje $[0, l)$ i ostatak; <code>split(ostatak, r - l + 1)</code> odvaja $[l, r]$. Srednjem dijelu lijeno dodamo $i$ (njegov zbroj raste za $i \cdot (r - l + 1)$), pročitamo njegov zbroj u $x$, pa sve spojimo natrag. Tri <code>split</code>/<code>merge</code> operacije po upitu, svaka $O(\log n)$ očekivano: ukupno $O(n \log n)$ vremena i $O(n)$ memorije – s $n = 5 \cdot 10^5$ manje od sekunde.</p>
-                    </div>
-                </details>
-            </li>
-        </ol>
-        <div class="savjeti">
-            <h3>Opći savjeti i prečaci</h3>
-            <ul>
-                <li>Kad je domena indeksa ogromna, a broj upita malen, razmisli o <strong>strukturi nad segmentima jednake vrijednosti</strong>: stanje je uvijek opisivo s $O(\text{broj upita})$ segmenata, bez obzira na $N$.</li>
-                <li>Implicitni treap sa <code>split</code>/<code>merge</code> po duljini univerzalna je zamjena za balansirano segmentno stablo: lijene oznake i agregati održavaju se u <code>push</code>/<code>update</code> na isti način kao u segmentnom stablu.</li>
-                <li>Modul oblika $2^k$ znači da smiješ računati u <code>unsigned</code> tipu i maskirati samo na kraju – nikakvog <code>%</code> u vrućoj petlji.</li>
-                <li>Prije nego što prihvatiš „$O(n)$ čvorova”, konstruiraj najgori slučaj za visinu (ugniježđeni ili monotoni intervali) i uvjeri se da balansiranje zaista postoji u tvojoj implementaciji – za treap to znači da svaki <em>novi</em> čvor dobiva svjež slučajan prioritet.</li>
-            </ul>
-        </div>
-    </section>
-
     <details class="spoiler rjesenje-spoiler">
         <summary>RJEŠENJE<span class="spoiler-napomena">klikni za prikaz cijelog rješenja</span></summary>
         <div class="spoiler-sadrzaj">
             <div class="rjesenje">
-                <p class="trener-napomena">Savjet: prije čitanja rješenja prođi kroz korake trenerskog načina iznad.</p>
                 <div class="rjesenje-sazeto ima-detaljno">
                     <p>Zadatak izgleda kao standardni zadatak s dinamičkim segmentnim stablom. Početno stvorimo jedan čvor za segment $[0, 2^m)$. Kad dođe upit $[l, r]$, spuštamo se od vrha i dođemo do čvora bez djece koji odgovara segmentu $[x, y)$ s $x < l < y$; tada stvorimo dva nova čvora za $[x, \frac{x+y}{2})$ i $[\frac{x+y}{2}, y)$ i nastavimo. Slično za segment koji sadrži $r$.</p>
                     <p>Tako nastaje $O(m)$ novih čvorova po upitu, tj. $O(nm)$ memorije, što je možda previše jer je memorijsko ograničenje strogo.</p>
@@ -283,6 +225,15 @@ int main() {
 </code></pre>
                         </div>
                     </details>
+                    <div class="savjeti">
+                        <h3>Opći savjeti i prečaci</h3>
+                        <ul>
+                            <li>Kad je domena indeksa ogromna, a broj upita malen, razmisli o <strong>strukturi nad segmentima jednake vrijednosti</strong>: stanje je uvijek opisivo s $O(\text{broj upita})$ segmenata, bez obzira na $N$.</li>
+                            <li>Implicitni treap sa <code>split</code>/<code>merge</code> po duljini univerzalna je zamjena za balansirano segmentno stablo: lijene oznake i agregati održavaju se u <code>push</code>/<code>update</code> na isti način kao u segmentnom stablu.</li>
+                            <li>Modul oblika $2^k$ znači da smiješ računati u <code>unsigned</code> tipu i maskirati samo na kraju – nikakvog <code>%</code> u vrućoj petlji.</li>
+                            <li>Prije nego što prihvatiš „$O(n)$ čvorova”, konstruiraj najgori slučaj za visinu (ugniježđeni ili monotoni intervali) i uvjeri se da balansiranje zaista postoji u tvojoj implementaciji – za treap to znači da svaki <em>novi</em> čvor dobiva svjež slučajan prioritet.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

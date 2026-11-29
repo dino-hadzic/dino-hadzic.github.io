@@ -1,20 +1,19 @@
-"""Generator statičkih HTML stranica za prijevode 1st Universal Cup-a.
+"""Generator statičkih HTML stranica za prijevode Universal Cup-a (sezona: vidi season.py).
 
-Podaci o zadacima žive u content/stageNN.py (STAGE, PROBLEMS); ovaj modul ih
+Podaci o zadacima žive u tools/ucup<sezona>/content/stageNN.py (STAGE, PROBLEMS); ovaj modul ih
 pretvara u HTML u repozitoriju. Pokretanje:  python3 gen.py 11 12 ...
 
 Polja zadatka (uz obvezna letter/title/title_hr/slug/tl/ml/statement):
   solution  – sažeto rješenje (HTML) ili None ako rješenje ne postoji
   hints     – popis naputaka (HTML), svaki u vlastitom spoileru
-  coach     – trenerski način: popis (pitanje, odgovor) – retorička pitanja koja vode do ideje
-  tips      – opći savjeti/prečaci (HTML <li> sadržaj) prikazani na kraju trenerskog načina
+  tips      – opći savjeti/prečaci (HTML <li> sadržaj) prikazani na kraju detaljnog rješenja
   detailed  – detaljno rješenje (HTML), vidljivo samo uz uključen prekidač "Detaljno rješenje"
   verified  – kratak opis lokalne provjere koda (uzorci, stress test protiv brute forcea)
   code      – (neobvezno) put do C++ rješenja; zadano solutions/stageN/<slovo>/sol.cpp
   alternatives – (neobvezno) popis drugih pristupa, svaki dict s poljima:
                  title (naslov pristupa), detailed (HTML), code (put unutar solutions/, npr.
                  stageN/<slovo>/sol_alt.cpp), verified (opis lokalne provjere tog koda).
-               Glavno 'detailed' uvijek razrađuje SLUŽBENI pristup iz 'solution' (isti kao hints/coach);
+               Glavno 'detailed' uvijek razrađuje SLUŽBENI pristup iz 'solution' (isti kao hints);
                drugačiji pristupi idu u 'alternatives' i prikazuju se iza njega.
 Polja stagea: no_editorial (nema službenog editoriala), community (rješenja izvedena iz AC predaja).
 """
@@ -24,11 +23,12 @@ import os
 import re
 import sys
 
+import season
 from cards import render_no_editorial_badge, render_stats
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-SOLUTIONS = os.path.join(HERE, 'solutions')
+HERE = season.BASE
+REPO = season.REPO
+SOLUTIONS = season.SOLUTIONS
 ROOT = '../../../../'
 
 MATHJAX = (
@@ -44,20 +44,8 @@ HEAD_TAIL = (
     f'    <link rel="stylesheet" href="{ROOT}assets/css/zadatak.css">\n'
     f'    <link rel="stylesheet" href="{ROOT}assets/css/pozadina.css">\n'
     f'    <script defer src="{ROOT}assets/js/pozadina.js"></script>\n'
-    f'    <link rel="stylesheet" href="{ROOT}assets/css/trener.css">\n'
-    f'    <script src="{ROOT}assets/js/coach-mode.js"></script>\n'
+    f'    <link rel="stylesheet" href="{ROOT}assets/css/spoiler.css">\n'
     f'    <script src="{ROOT}assets/js/detailed-mode.js"></script>\n'
-)
-
-COACH_INTRO = (
-    'Vođeni tok razmišljanja: otvaraj korake redom i nakon svakog pokušaj sam nastaviti '
-    'prije nego pogledaš sljedeći.'
-)
-
-LOGIC_INTRO = (
-    'Logički put do rješenja: svaki je korak pitanje koje bi si iskusan natjecatelj postavio. '
-    'Pokušaj na njega odgovoriti sam, pa tek onda otvori odgovor i usporedi – cilj je uvježbati '
-    'način razmišljanja, a ne zapamtiti rješenje.'
 )
 
 COMMUNITY_NOTE = (
@@ -95,42 +83,11 @@ def render_hints(hints):
     return '\n'.join(out) + '\n'
 
 
-def render_coach(coach, tips=()):
-    if not coach:
-        return ''
-    if tips:
-        out = ['    <section class="trener">', '        <h2>TRENERSKI NAČIN: logički put do rješenja</h2>',
-               f'        <p>{LOGIC_INTRO}</p>', '        <ol class="koraci">']
-    else:
-        out = ['    <section class="trener">', '        <h2>TRENERSKI NAČIN: korak po korak</h2>',
-               f'        <p>{COACH_INTRO}</p>', '        <ol class="koraci">']
-    for title, body in coach:
-        out.append('            <li>')
-        out.append('                <details class="spoiler korak">')
-        out.append(f'                    <summary>{title}</summary>')
-        out.append('                    <div class="spoiler-sadrzaj">')
-        out.append(indent(body, 24))
-        out.append('                    </div>')
-        out.append('                </details>')
-        out.append('            </li>')
-    out.append('        </ol>')
-    if tips:
-        out.append('        <div class="savjeti">')
-        out.append('            <h3>Opći savjeti i prečaci</h3>')
-        out.append('            <ul>')
-        for t in tips:
-            out.append(f'                <li>{t.strip()}</li>')
-        out.append('            </ul>')
-        out.append('        </div>')
-    out.append('    </section>')
-    return '\n'.join(out) + '\n'
-
-
 NO_EDITORIAL = ('    <div class="nema-rjesenja">\n'
                 '        <h2>RJEŠENJE</h2>\n'
                 '        <p>Za ovaj zadatak službeno rješenje nije objavljeno (u službenom je materijalu označeno kao '
-                '<em>TBD</em>), pa prijevod rješenja nije dostupan. Naputci i koraci trenerskog načina, ako postoje, '
-                'temelje se samo na tekstu zadatka.</p>\n'
+                '<em>TBD</em>), pa prijevod rješenja nije dostupan. Naputci, ako postoje, temelje se samo '
+                'na tekstu zadatka.</p>\n'
                 '    </div>\n')
 
 
@@ -166,8 +123,7 @@ def render_solution(stage, p):
     out = ['    <details class="spoiler rjesenje-spoiler">',
            '        <summary>RJEŠENJE<span class="spoiler-napomena">klikni za prikaz cijelog rješenja</span></summary>',
            '        <div class="spoiler-sadrzaj">',
-           '            <div class="rjesenje">',
-           '                <p class="trener-napomena">Savjet: prije čitanja rješenja prođi kroz korake trenerskog načina iznad.</p>']
+           '            <div class="rjesenje">']
     if stage.get('community'):
         out.append(f'                <p class="zajednica-napomena"><em>{COMMUNITY_NOTE}</em></p>')
     if detailed:
@@ -180,6 +136,13 @@ def render_solution(stage, p):
         if p.get('verified'):
             out.append(f'                    <p class="provjera"><strong>Provjera koda:</strong> {p["verified"].strip()}</p>')
         out += [line if line.startswith('<pre>') else '    ' + line for line in render_code(code_path(stage, p))]
+        if p.get('tips'):
+            out += ['                    <div class="savjeti">',
+                    '                        <h3>Opći savjeti i prečaci</h3>',
+                    '                        <ul>']
+            out += [f'                            <li>{t.strip()}</li>' for t in p['tips']]
+            out += ['                        </ul>',
+                    '                    </div>']
         for i, alt in enumerate(p.get('alternatives', []), 2):
             out += ['                    <div class="rjesenje-alternativa">',
                     f'                    <h2>{i}. RJEŠENJE: {alt["title"]}</h2>',
@@ -207,7 +170,7 @@ def render_body(stage, nav_html, statement_html, p, source_html):
     if statement_html:
         parts += ['', statement_html]
     parts += ['', '    <hr>', '']
-    for block in (render_hints(p.get('hints', [])), render_coach(p.get('coach', []), p.get('tips', [])),
+    for block in (render_hints(p.get('hints', [])),
                   render_solution(stage, p),
                   '    <div class="izvor">\n        <h3>Izvor</h3>\n' + indent(source_html, 8) + '\n    </div>\n'):
         if block:
@@ -225,7 +188,7 @@ def render_problem(stage, p):
     )
     nav = (f'    <!-- NAVIGACIJA -->\n    <p><a href="index.html">← Natrag na popis zadataka</a> · '
            f'<a href="{ROOT}index.html">Početna</a></p>')
-    intro = (f"<p><i>{p['title_hr']}</i> — The 1st Universal Cup, {stage['name']} ({stage['source_name']}). "
+    intro = (f"<p><i>{p['title_hr']}</i> — The {season.ORDINAL} Universal Cup, {stage['name']} ({stage['source_name']}). "
              f"Vremensko ograničenje: {p['tl']}, memorijsko ograničenje: {p['ml']}.</p>")
     statement = ('    <div class="zadatak">\n'
                  f"        <h1>ZADATAK {p['letter']}: {p['title']}</h1>\n"
@@ -249,12 +212,11 @@ def render_index(stage, problems):
         '<!DOCTYPE html>\n<html lang="hr">\n<head>\n'
         '    <meta charset="UTF-8">\n'
         '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-        f'    <title>1st Universal Cup — {stage["name"]}</title>\n'
+        f'    <title>{season.ORDINAL} Universal Cup — {stage["name"]}</title>\n'
         f'    <link rel="stylesheet" href="{ROOT}assets/css/mapa.css">\n'
         f'    <link rel="stylesheet" href="{ROOT}assets/css/pozadina.css">\n'
         f'    <script defer src="{ROOT}assets/js/pozadina.js"></script>\n'
-        f'    <link rel="stylesheet" href="{ROOT}assets/css/trener.css">\n'
-        f'    <script src="{ROOT}assets/js/coach-mode.js"></script>\n'
+        f'    <link rel="stylesheet" href="{ROOT}assets/css/spoiler.css">\n'
         f'    <script src="{ROOT}assets/js/detailed-mode.js"></script>\n'
         '</head>\n<body>\n\n'
         f'    <h1>{stage["name"]}</h1>\n\n'
@@ -273,8 +235,6 @@ def check_problem(stage, p):
     has_solution = p.get('solution') is not None
     if has_solution and len(p.get('hints', [])) < 2:
         problems.append('fewer than 2 hints')
-    if has_solution and len(p.get('coach', [])) < 3:
-        problems.append('fewer than 3 coach steps')
     if p.get('detailed'):
         if not p.get('solution'):
             problems.append('detailed without solution')
@@ -297,18 +257,11 @@ def check_problem(stage, p):
                 problems.append(f'alternative {i}: missing code file solutions/{alt["code"]}')
             if not alt.get('verified'):
                 problems.append(f'alternative {i}: missing verified')
-    if p.get('tips'):
-        for t, b in p.get('coach', []):
-            if not t.rstrip().endswith('?'):
-                problems.append(f'coach step is not a question: {t[:40]}')
-        if len(p.get('coach', [])) < 3:
-            problems.append('fewer than 3 coach steps')
     for name, html in [('statement', p.get('statement', '')), ('solution', p.get('solution') or ''),
                        ('detailed', p.get('detailed') or '')] + \
             [(f'alt{i}', alt.get('detailed', '')) for i, alt in enumerate(p.get('alternatives', []))] + \
             [(f'hint{i}', h) for i, h in enumerate(p.get('hints', []))] + \
-            [(f'tip{i}', h) for i, h in enumerate(p.get('tips', []))] + \
-            [(f'coach{i}', b) for i, (t, b) in enumerate(p.get('coach', []))]:
+            [(f'tip{i}', h) for i, h in enumerate(p.get('tips', []))]:
         for tag in ('p', 'ul', 'ol', 'li', 'pre', 'div'):
             if html.count(f'<{tag}>') + html.count(f'<{tag} ') != html.count(f'</{tag}>'):
                 problems.append(f'{name}: unbalanced <{tag}>')
@@ -320,7 +273,7 @@ def check_problem(stage, p):
 def build(stage_no):
     mod = importlib.import_module(f'content.stage{stage_no}')
     stage, problems = mod.STAGE, mod.PROBLEMS
-    outdir = os.path.join(REPO, 'prijevodi', 'ucup', '1st', f'stage{stage_no}')
+    outdir = os.path.join(season.OUT, f'stage{stage_no}')
     os.makedirs(outdir, exist_ok=True)
     ok = True
     for p in problems:
@@ -337,6 +290,6 @@ def build(stage_no):
 
 
 if __name__ == '__main__':
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, season.BASE)
     for arg in sys.argv[1:]:
         build(arg)

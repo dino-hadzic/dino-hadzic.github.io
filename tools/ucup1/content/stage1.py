@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 1: Shenyang. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage1.py."""
+"""1st Universal Cup – Stage 1: Shenyang. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage1.py."""
 
 STAGE = {
     'no': 1,
@@ -36,24 +36,6 @@ PROBLEMS = [
 <p>Parova koji se sijeku ima samo $O(n + m)$ (intervali unutar skupa su disjunktni): svaki rastavi na presjek (par jednakih intervala, integral $\frac{L^3}{3}$) i najviše $3$ disjunktna para. Degenerirane skupove (sve točke) tretiraj težinom $1$ po točki.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: linearnost očekivanja',
-         r'''
-<p>$E|x - y| = \frac{1}{|A||B|}\sum_{S_1 \subseteq A}\sum_{S_2 \subseteq B}\int_{S_1}\int_{S_2}|x-y|$. Problem je broj parova, $O(nm)$.</p>
-'''),
-        ('Opažanje 2: disjunktni parovi imaju zatvorenu formulu',
-         r'''
-<p>Ako je $S_1$ lijevo od $S_2$, $|x - y| = y - x$ i integral je $|S_1||S_2|\bigl(\mathrm{sred}(S_2) - \mathrm{sred}(S_1)\bigr)$. Sortiraj intervale; za fiksni $S_2$ zbroj po svim $S_1$ lijevo od njega treba samo $\sum |S_1|$ i $\sum |S_1|\,\mathrm{sred}(S_1)$ — prefiksni zbrojevi.</p>
-'''),
-        ('Redukcija: parovi koji se sijeku',
-         r'''
-<p>Zbog disjunktnosti unutar skupa, svaki interval iz $A$ siječe se s intervalima iz $B$ čiji ukupan broj je $O(n + m)$ (dva pokazivača). Za takav par rastavi $S_1, S_2$ oko presjeka $I$: par $(I, I)$ daje $\frac{|I|^3}{3}$, a ostali dijelovi su disjunktni parovi.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Degenerirani skup (svi intervali točke): uniformni izbor točke — svakom intervalu daj težinu $1$ umjesto duljine i koristi istu formulu s težinama. Sortiranje + prefiksni zbrojevi + dva pokazivača: $O((n + m)\log(n + m))$. Pazi na preciznost (koristi <code>long double</code> ili razlomke gdje treba).</p>
-'''),
-    ],
     'solution': r'''
 <p>Najprije zanemarimo slučaj u kojem su svi intervali nekog od skupova degenerirani. Zadatak se tada svodi na sljedeće: iz skupa $A$ odaberemo interval $S_1 = [l_1, r_1]$, iz skupa $B$ interval $S_2 = [l_2, r_2]$, izračunamo
 $$\int_{l_1}^{r_1} \int_{l_2}^{r_2} |x - y| \,dx\,dy$$
@@ -85,24 +67,6 @@ i to pribrojimo odgovoru. Na kraju odgovor podijelimo umnoškom ukupnih duljina 
         r'''
 <p>Za $n = 2^k + k - 1$ to je točno de Bruijnov niz — Eulerov ciklus u de Bruijnovu grafu s $2^{k-1}$ vrhova. Za veće $n$ produlji ga Eulerovim putom u grafu s $2^k$ vrhova (nakon uklanjanja već iskorištenih bridova), ili kreni od Eulerova ciklusa u većem grafu i uzmi prefiks; slučajnost + višestruki pokušaji pokrivaju sve $n$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje: gornja granica',
-         r'''
-<p>Broj različitih podnizova $\le \sum_{i=1}^n \min(2^i, n-i+1)$. Granica se postiže ako su za male duljine prisutni <em>svi</em> nizovi, a za velike duljine svi podnizovi međusobno različiti. Prijelomna duljina je $k$ s $2^k + k - 1 \le n \lt 2^{k+1} + k$.</p>
-'''),
-        ('Redukcija: de Bruijnov graf',
-         r'''
-<p>Vrhovi = nizovi duljine $k-1$, brid = niz duljine $k$ (dodavanje $0$/$1$ i odbacivanje prvog znaka). Graf je Eulerov; Eulerov ciklus daje niz duljine $2^k + k - 1$ koji sadrži svaki niz duljine $k$ točno jednom — de Bruijnov niz. Isti ciklus je Hamiltonov ciklus u grafu s $2^k$ vrhova.</p>
-'''),
-        ('Algoritam za veće $n$',
-         r'''
-<p>Pristup 1 (mali $n$ u rasponu): iz Hamiltonova puta u grafu $2^k$ vrhova ukloni iskorištene bridove i iz zadnjeg vrha traži Eulerov put — dobiveni niz ima do $2^{k+1} + k - 1$ znakova, uzmi prefiks. Pristup 2 (veliki $n$): Eulerov ciklus u grafu s $2^k$ vrhova, uzmi prefiks duljine $n$ i provjeri da sadrži sve nizove duljine $k$. Slučajan poredak bridova i više pokušaja; provjeri lokalno da su za svaki od $O(\log n)$ vrijednosti $k$ pokrivene sve duljine.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>Hierholzer u $O(2^k) = O(n)$ po pokušaju, konstantan broj pokušaja. Provjera valjanosti: hashiranje podnizova duljine $k$ i $k+1$.</p>
-'''),
     ],
     'solution': r'''
 <p>Najprije analizirajmo broj različitih podnizova. Budući da 01-nizova duljine $i$ ima najviše $\min(2^i, n - i + 1)$, broj različitih podnizova ne prelazi
@@ -141,20 +105,6 @@ Brojevi $l$ i $r$ su proizvoljni realni brojevi koje biraš ti, uz zadano ograni
 <p>Svaki $|a_i - a_{i+1}|$ nakon stezanja je po dijelovima linearna funkcija od $l$ s lomovima u $a_i$ i $a_i - d$. Maksimum po dijelovima linearne funkcije postiže se u lomu: isprobaj $O(n)$ kandidata za $l$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: $r = l + d$',
-         r'''
-<p>Za fiksni $l$, povećanje $r$ može samo smanjiti stezanje elemenata iznad $r$, a $|\cdot|$ između stegnutih vrijednosti se time ne smanjuje. Dakle $r = l + d$.</p>
-'''),
-        ('Opažanje 2: po dijelovima linearna funkcija',
-         r'''
-<p>$\mathrm{clamp}(a_i)$ kao funkcija od $l$ mijenja nagib samo u $l = a_i$ i $l = a_i - d$; razlika dvaju takvih izraza ima lomove u uniji tih točaka. Zbroj po dijelovima linearnih funkcija maksimum postiže u nekom lomu — $2n$ kandidata.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Za svaki kandidat $l$ izračunaj zbroj u $O(n)$: ukupno $O(n^2)$ uz $n \le 5000$. Brže: sortiraj kandidate i sweepom održavaj doprinos svakog člana inkrementalno, $O(n \log n)$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Očito je optimalno uzeti $r = l + d$. Doprinos svakog člana $|a_i - a_{i+1}|$ ukupnoj sumi je po dijelovima linearna funkcija od $l$. Stoga možemo isprobati $O(n)$ ključnih vrijednosti $l$ (točke u kojima se neka od tih funkcija "lomi", tj. vrijednosti $a_i$ i $a_i - d$) i za svaku izračunati odgovor, što daje složenost $O(n^2)$. Alternativno, metodom pomične linije (<i>sweep line</i>) doprinose možemo održavati inkrementalno i postići složenost $O(n \log n)$.</p>
 ''',
@@ -182,20 +132,6 @@ Brojevi $l$ i $r$ su proizvoljni realni brojevi koje biraš ti, uz zadano ograni
         r'''
 <p>Prebroji znakove <code>D</code>; ako ih je $3$, odgovor je <code>DRX</code>, inače <code>T1</code>.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje',
-         r'''
-<p>Ulaz je zajamčeno valjan BO5 rezultat: točno jedan tim ima točno tri pobjede.</p>
-'''),
-        ('Redukcija',
-         r'''
-<p>Nije bitan redoslijed ni pozicije upitnika — samo broj pojavljivanja svakog slova.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Jedan prolaz po $5$ znakova, $O(1)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Dovoljno je simulirati postupak opisan u tekstu zadatka: prebrojimo pobjede svakog tima (znakove <code>D</code> i <code>T</code>) i ispišemo tim koji ih ima tri.</p>
@@ -229,24 +165,6 @@ Brojevi $l$ i $r$ su proizvoljni realni brojevi koje biraš ti, uz zadano ograni
         r'''
 <p>Uključivanje-isključivanje po skupu <em>nepokrivenih</em> bridova stabla: uklanjanje tih bridova dijeli stablo na komponente, a bridovi se smiju dodavati samo unutar komponente ($2^{\text{broj mogućih bridova}}$). To se računa DP-om na stablu $dp_{u,i}$ = komponenta vrha $u$ ima veličinu $i$ (zbroj izvornih vrhova).</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: kontrakcija',
-         r'''
-<p>Bridovi koji nisu mostovi već su u „ciklusu”. Nakon kontrakcije 2-bridno-povezanih komponenata graf je stablo; graf postaje 2-bridno-povezan ako i samo ako svaki brid stabla leži na ciklusu, tj. pokriven je nekim dodanim bridom.</p>
-'''),
-        ('Opažanje 2: uključivanje-isključivanje',
-         r'''
-<p>Brojanje skupova dodanih bridova koji pokrivaju <em>sve</em> bridove stabla: $\sum_{F \subseteq E_T} (-1)^{|F|}\cdot(\text{broj skupova koji ne pokrivaju nijedan brid iz } F)$. Ako bridovi iz $F$ nisu pokriveni, dodani bridovi idu samo unutar komponenata stabla $\setminus F$; broj je $\prod_{\text{komp}} 2^{\binom{s}{2} - m_{\text{unutar}}}$, gdje je $s$ broj izvornih vrhova komponente.</p>
-'''),
-        ('Algoritam: DP po stablu',
-         r'''
-<p>$dp_{u,i}$ = zbroj s predznakom po podstablu od $u$ ako komponenta koja sadrži $u$ trenutno ima $i$ izvornih vrhova. Za dijete $v$: ili brid $(u,v)$ nije u $F$ — stopi komponente ($i + j$, množi brojem bridova koji se sada smiju dodati između njih), ili je u $F$ — komponenta od $v$ se zatvara, pomnoži s $-1$ i s $2^{\binom{j}{2} - m_v}$. Klasična analiza „ruksaka po veličinama podstabala” daje $O(n^2)$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n + m)$ za mostove i kontrakciju, $O(n^2)$ za DP; $n \le 5000$.</p>
-'''),
     ],
     'solution': r'''
 <p>Najprije kontrahiramo bridno dvostruko povezane komponente (2-edge-connected components) početnog grafa. Budući da je graf povezan, nakon kontrakcije dobivamo stablo. Svaki dodani nestablasti brid $(u, v)$ "pokriva" put u stablu od $u$ do $v$; graf postaje bridno dvostruko povezan točno onda kada su svi bridovi stabla pokriveni.</p>
@@ -284,24 +202,6 @@ Brojevi $l$ i $r$ su proizvoljni realni brojevi koje biraš ti, uz zadano ograni
 <p>U retku s jednobojnim segmentima duljina $l_1, \dots, l_k$ čistih podintervala je $\sum \frac{l_i(l_i+1)}{2}$; treba točno $\frac{m(m+1)}{4}$. Gradi pohlepno: uvijek uzmi najveći $l$ koji ne prekoračuje preostali cilj.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: nužan uvjet i redukcija na $1 \times m$',
-         r'''
-<p>Miješanih = čistih $\Rightarrow$ ukupan broj podpravokutnika paran. Ako je $\frac{m(m+1)}{2}$ paran, matrica s jednakim redcima ima čistih podpravokutnika $\frac{n(n+1)}{2}\cdot(\text{čisti podintervali retka})$, pa je dovoljno da redak ima točno pola čistih podintervala.</p>
-'''),
-        ('Opažanje 2: struktura retka',
-         r'''
-<p>Podinterval je čist ako i samo ako je unutar jednog jednobojnog segmenta: $\sum_i \frac{l_i(l_i+1)}{2}$. Boje segmenata alterniraju, pa je bitna samo particija $m = \sum l_i$.</p>
-'''),
-        ('Algoritam: pohlepna particija',
-         r'''
-<p>Preostali cilj $T = \frac{m(m+1)}{4}$, preostala duljina $m$. Uzmi najveći $l$ s $\frac{l(l+1)}{2} \le T - (\text{preostala duljina} - l)$ (svaki preostali znak mora dati barem $1$), smanji $T$ i duljinu, ponovi. Pohlepa uvijek uspijeva jer su trokutasti brojevi „gusti” u odnosu na ostatak.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(nm)$ po testu za ispis; $\sum nm \le 5 \cdot 10^6$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Ukupan broj podpravokutnika je $\frac{n(n+1)}{2} \times \frac{m(m+1)}{2}$. Ako je taj broj neparan, rješenje očito ne postoji. Inače je barem jedan od brojeva $\frac{n(n+1)}{2}$ i $\frac{m(m+1)}{2}$ paran; bez smanjenja općenitosti neka je $\frac{m(m+1)}{2}$ paran. Tada je dovoljno riješiti problem dimenzija $1 \times m$ i dobiveni redak ponoviti $n$ puta (složiti $n$ jednakih redaka).</p>
 <p>U problemu $1 \times m$ broj podintervala je $\frac{m(m+1)}{2}$. Označimo duljine jednobojnih segmenata retka s $l_1, l_2, \dots, l_k$; broj čistih podintervala tada je $\sum_{i=1}^{k} \frac{l_i(l_i+1)}{2}$. Dovoljno je pronaći rješenje koje zadovoljava sljedeća dva uvjeta:
@@ -331,24 +231,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
         r'''
 <p>Offline po $a$: DFS-om po prvom stablu, prijelaz $a \to$ dijete mijenja $dis_1(a, \cdot)$ za $+w$ izvan podstabla i $-w$ unutra. Dijametar skupa vrhova (krajevi) spaja se iz dva dijela u $O(1)$ LCA-upita, pa ga drži u segmentnom stablu nad DFS poretkom prvog stabla.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: dijametar rješava „najdalji od $b$”',
-         r'''
-<p>U stablu s težinama, vrh najudaljeniji od bilo kojeg $b$ je jedan od dvaju krajeva dijametra. Nakon što objesimo listove $j'$ s težinom $dis_1(a, j)$, odgovor za $(a, b)$ je $\max$ po dva kraja dijametra od $dis_2(b, j) + dis_1(a, j)$.</p>
-'''),
-        ('Opažanje 2: spajanje dijametara',
-         r'''
-<p>Dijametar unije dvaju skupova vrhova ima krajeve među $4$ kraja dijametara dijelova — $6$ kandidatskih parova, svaki u $O(1)$ s LCA preko Eulerova obilaska + sparse table. Zato dijametar možemo držati u segmentnom stablu.</p>
-'''),
-        ('Redukcija: offline po $a$',
-         r'''
-<p>Grupiraj upite po $a$ i obiđi prvo stablo DFS-om. Prelazak $a \to v$ (dijete, brid $w$): $dis_1$ za sve $j$ u podstablu od $v$ pada za $w$, a za ostale raste za $w$. Pomak cijelog skupa za konstantu ne mijenja krajeve dijametra; mijenjaju se samo čvorovi segmentnog stabla koji „razdvajaju” DFS interval podstabla — $O(\log n)$ čvorova, svaki se ponovno spaja iz djece.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n \log n)$ za sva ažuriranja i $O(1)$ po upitu (čitanje korijena): $O(n \log n + q)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Udaljenost vrhova $u$ i $v$ u prvom stablu označimo s $dis_1(u, v)$, a u drugom stablu s $dis_2(u, v)$. Za upit $(a, b)$ tražimo $\max_j \left( dis_1(a, j) + dis_2(b, j) \right)$.</p>
@@ -382,24 +264,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
 <p>Izdvoji sve različite palindromske podnizove (eertree ili Manacher), svakom odredi najmanji period (najmanji palindromski border čija duljina dijeli duljinu) i grupiraj: grupa veličine $c$ daje $c^2$ parova.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: borderi palindroma',
-         r'''
-<p>Border palindroma (istodobno prefiks i sufiks) također je palindrom. Ako je $PQ$ palindrom s $|P| \le |Q|$, $P$ je border od $Q$ pa $Q$ ima period $|P|$; nastavljanjem argumenta $P$ i $Q$ imaju isti najmanji period $R$, koji je i sam palindrom.</p>
-'''),
-        ('Opažanje 2: obrat',
-         r'''
-<p>Ako su $P = R^a$ i $Q = R^b$ s palindromom $R$, tada je $PQ = R^{a+b}$ palindrom. Dakle broj P-P-palindroma je $\sum_R c_R^2$, gdje je $c_R$ broj različitih palindromskih podnizova čiji je najmanji period $R$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Palindromsko stablo (eertree) nad svim nizovima (razdvojenima) daje sve različite palindromske podnizove, ukupno $O(\sum |S_i|)$. Za svaki palindrom čvora obradi po duljini rastuće: najmanji period je najmanji palindromski border $B$ s $|B| \mid L$ (prati lanac sufiks-linkova ili koristi hashiranje), inače cijeli palindrom. Grupiraj po hashu perioda.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(\sum |S_i| \cdot \log)$ ili linearno s pažljivim hashiranjem; ukupna duljina $\le 10^6$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Koristimo činjenicu da je svaki <i>border</i> (istodobno prefiks i sufiks) palindroma također palindrom. Iz toga se može izvesti da dva palindromska podniza $P$ i $Q$ koja se mogu spojiti u P-P-palindrom nužno imaju isti <b>najmanji period</b> (najkraći niz $R$ takav da je palindrom oblika $R^k$). Budući da je period palindroma ujedno njegov border, i sam period je palindrom.</p>
 <p>Ako palindrom ima najmanji period $R$ koji se ponavlja $k$ puta, tada su svi nizovi $R, R^2, R^3, \dots, R^k$ valjani palindromski podnizovi. Dakle, za svaki najmanji period $R$ potrebno je prebrojati koliko različitih palindromskih podnizova ima $R$ za najmanji period — ako ih je $c$, oni doprinose $c^2$ uređenih parova.</p>
@@ -429,24 +293,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
         r'''
 <p>Sortiraj po $b_i - a_i$ silazno. Pozitivne vrijednosti oba igrača žele što prije; negativne što kasnije. Uz redoslijed poteza $1, 2, 2, 2, \dots$ raspored pozicija Alice/Bob je periodičan (period $4$) i ovisi samo o broju pozitivnih vrijednosti; drži zbrojeve po klasama pozicija u segmentnom stablu nad domenom vrijednosti.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: preformulacija na dobiti',
-         r'''
-<p>Alice plaća $\sum(\text{ono što uzme})$; ukupno se plati $\sum(a_i + b_i)$. Za vrstu $i$ prvi kupac plati $a_i$, drugi $b_i$. Neka $d_i = b_i - a_i$: prvi kupac vrste $i$ „dobije” $d_i$ nad protivnikom. Alicein trošak $= \frac{1}{2}\bigl(\sum(a_i+b_i) - \sum_{i \in \text{Alice prva}} d_i + \sum_{i \in \text{Bob prvi}} d_i\bigr)$.</p>
-'''),
-        ('Opažanje 2: pohlepni poredak',
-         r'''
-<p>Optimalno: dok postoje $d_i \gt 0$, oba igrača uzimaju najveće preostale $d_i$; nakon toga oba igrača uzimaju „druge komade” (dobit $0$) kad god mogu, a negativne vrste ostavljaju protivniku — što prisiljava suprotnog igrača da prvi uzme najveći gubitak. Uz potez-uzorak $1, 2, 2, \dots$ dobiva se fiksni periodični raspored: u sortiranom poretku pozitivnih vrijednosti Alice uzima pozicije $\equiv 1, 0 \pmod 4$ (1., 4., 5., 8., …), a negativne se dijele od najmanje prema većoj po analognom uzorku koji ovisi o parnosti broja pozitivnih.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Segmentno stablo nad domenom vrijednosti $d \in [-10^5, 10^5]$ (ili offline nad svim vrijednostima); svaki čvor čuva broj elemenata i zbrojeve elemenata po pozicijama modulo $4$ unutar čvora — spajanje djece pomiče ostatke lijevog djeteta. Ažuriranje cijene je brisanje + umetanje, upit čita korijen: $O(\log)$ po danu.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O((n + m)\log V)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Zbroj svih cijena je fiksan, pa možemo gledati da za svaku vrstu kvarca igrač koji je kupi <i>prvi</i> ostvaruje "dobit" $b_i - a_i$ (u odnosu na drugog), a igrač koji je kupi drugi ima dobit $0$; svaki igrač želi maksimizirati zbroj svojih dobiti.</p>
@@ -481,28 +327,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
         r'''
 <p>Ploče visine ili širine $1$: ciklički pomak u jednom smjeru, broj rasporeda = najmanji period (KMP), a zajedno LCM perioda. Za veće ploče: pomaci u sva $4$ smjera daju „L-rotaciju” tri elementa, pa ploča s ponovljenim brojevima postiže sve rasporede, a ploča s različitim brojevima sve rasporede iste parnosti — parnost se mijenja pomakom parnog broja elemenata, sinkrono za cijelu grupu.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: grupe i ploče',
-         r'''
-<p>Bijela karta na retku $k$ primjenjuje permutaciju $\pi$ na $m$ pozicija; crna na stupcu permutaciju $\sigma$ na $n$ pozicija. Elementi se kreću unutar orbita (ciklusa) — preimenuj tako da ciklusi budu uzastopni. Sada operacija = ciklički pomak jedne grupe stupaca unutar jednog retka (odn. grupe redaka unutar stupca). Presjek grupe redaka i grupe stupaca je ploča; brojevi nikad ne napuštaju ploču.</p>
-'''),
-        ('Opažanje 2: „tanke” ploče',
-         r'''
-<p>Ploča visine $1$ (grupa redaka veličine $1$) može se samo ciklički pomicati po stupcima, i to sinkrono sa svim ostalim pločama istog retka koje pripadaju istoj grupi stupaca. Broj različitih stanja jedne takve ploče je njezin najmanji period (KMP); više ploča koje se pomiču zajedno daje LCM perioda.</p>
-'''),
-        ('Opažanje 3: parnost kod „debelih” ploča',
-         r'''
-<p>Inverz pomaka dobiva se ponavljanjem, pa su dostupni pomaci u sva $4$ smjera. Kombinacijom se dobije rotacija tri ćelije u obliku slova L, čime se svaki element može dovesti na mjesto — do zadnja dva. Ploča s ponovljenim vrijednostima zato postiže sve rasporede (permutacije s ponavljanjem); ploča s različitim vrijednostima sve rasporede iste parnosti (polovica $s!$). Parnost ploče mijenja pomak koji pomiče paran broj elemenata — grupa parne veličine — i to sinkrono za sve ploče te grupe.</p>
-'''),
-        ('Algoritam: prebrojavanje parnosti',
-         r'''
-<p>Ploča „neparna × parna” grupa: parnost joj se može mijenjati, ali zajedno sa svim raznolikim pločama iste parne grupe — $2$ mogućnosti po takvoj grupi. Ploče „parna × parna”: graf s virtualnim vrhom po parnoj grupi i bridom po raznolikoj ploči; parnosti se mogu birati neovisno na razapinjućoj šumi: $2^{\#\text{bridova šume}}$. Pomnoži sve: LCM tankih ploča $\times$ $2^{\cdots}$ $\times$ $\prod$ (permutacije s ponavljanjem / pola permutacija).</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(nm)$ po testu uz KMP i DSU.</p>
-'''),
     ],
     'solution': r'''
 <p>Permutacija koju bijela karta primjenjuje na redak rastavlja se na nekoliko ciklusa. Zato možemo prerasporediti (preimenovati) stupce tako da stupci iz istog ciklusa budu uzastopni i čine jednu <b>grupu</b>; tada je primjena permutacije ekvivalentna istodobnom cikličkom pomaku unutar svake grupe. Analogno vrijedi za permutaciju koju crna karta primjenjuje na stupce. Neka redci imaju $n'$ grupa, a stupci $m'$ grupa; nova matrica se time dijeli na $n' \times m'$ pravokutnih <b>ploča</b>.</p>
@@ -547,28 +371,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
 <p>Fiksiraj najniži (leksikografski najmanji) odabrani vrh $s$ i prebroji konveksne poligone (lance po rastućem polarnom kutu) sastavljene od vidljivih dužina među vrhovima $\ge s$: DP $dp_{i,j}$ = stigli smo u $j$ koristeći bridove $i \le 3$ različitih kutova (da razlikuješ degenerirane „kolinearne” skupove).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: vidljivost para',
-         r'''
-<p>Dužina $uv$ leži u poligonu ako i samo ako ne siječe strogo nijedan brid i sve njezine „komadiće” između vrhova koji leže na njoj imaju polovište unutar poligona (ili na rubu). Rekurzivna podjela s memoizacijom: $O(n^3)$ ukupno.</p>
-'''),
-        ('Opažanje 2: struktura valjanog skupa',
-         r'''
-<p>Konveksna ljuska odabranih vrhova ne smije u unutrašnjosti sadržavati druge vrhove poligona (inače bi neka dijagonala izlazila iz poligona). Zato valjane skupove možemo prebrojavati kao konveksne poligone/lance čiji su svi bridovi vidljive dužine.</p>
-'''),
-        ('Redukcija: obilazak po polarnom kutu',
-         r'''
-<p>Fiksiraj $s$ = leksikografski najmanji vrh skupa; ostali vrhovi su $\ge s$. Sortiraj sve vidljive usmjerene dužine po polarnom kutu i nadovezuj ih u neopadajućem kutu počevši i završavajući u $s$ — svaki konveksni skup se tako dobije točno jednom, uz oprez kod kolinearnih točaka: dopusti ili samo jedan kut (skup na pravcu) ili barem tri različita kuta (pravi poligon), ne dva (odlazak i povratak).</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$dp_{i,j}$ = broj načina od $s$ do $j$ s $i \in \{1,2,3\}$ (3 znači $\ge 3$) različitih kutova. Obradi kutove grupirano (grupni ruksak); unutar grupe redoslijed po bridovima mora dopustiti nadovezivanje više bridova istog kuta. Ukupno $O(n^3)$ za sve $s$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n^3)$, $n \le 200$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Zadatak traži da odaberemo barem dva vrha jednostavnog poligona tako da dužina između svaka dva odabrana vrha u cijelosti leži unutar poligona (uključujući rub). Budući da je jednostavan poligon jednostavno povezano područje, može se pokazati da unutrašnjost konveksne ljuske odabranih vrhova (bez ruba) ne smije sadržavati nijedan drugi vrh poligona.</p>
 <p>Najprije za svaki par vrhova u predobradi odredimo leži li spojnica unutar poligona. Ako se spojnica strogo siječe s nekim bridom poligona, sigurno nije unutar poligona. Inače, ako se u unutrašnjosti spojnice nalazi neki vrh poligona, njime rekurzivno podijelimo spojnicu na dva dijela i nastavimo, sve dok u unutrašnjosti dijela više nema vrhova; tada je dovoljno provjeriti nalazi li se polovište tog dijela unutar poligona. Uz memoizaciju, složenost ovog dijela je $O(n^3)$.</p>
@@ -601,20 +403,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
 <p>Stanje: živi sluge s HP-om, koliko je puta svaki napadao, tko je na potezu. Grananje po slučajnom cilju s jednakim vjerojatnostima, rekurzivno; broj stanja je malen ($\le (7!)^2$ po ocjeni službenog rješenja).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje: kratka borba',
-         r'''
-<p>Napadač $(h_1, a_1)$ vs. napadnuti $(h_2, a_2)$ s $h_i \le a_i$ (HP nikad ne raste, ATK je konstantan): onaj s manjim HP-om dobije barem toliko štete. Dakle svaki napad ubija barem jednoga.</p>
-'''),
-        ('Redukcija: potpuno pretraživanje',
-         r'''
-<p>Igra je stablo odluka samo slučajnosti (nema izbora igrača): tko napada je određen pravilima, cilj je uniforman među živim protivnicima. Vjerojatnost ishoda = zbroj po listovima umnožaka $\frac{1}{\#\text{živih}}$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Rekurzija sa stanjem (HP-ovi, brojači napada, tko je na potezu); prvi napadač: tim s više slugu, ili $\frac12/\frac12$. Dubina $\le 13$, grananje $\le 7$, ali svakim korakom nestaje sluga pa je ukupno stanja malo. Bez memoizacije prolazi.</p>
-'''),
-    ],
     'solution': r'''
 <p>Pravila su preuzeta iz igre <i>Hearthstone Battlegrounds</i>. Svi sluge imaju početni HP jednak ATK-u, pa se lako vidi da pri svakom sudaru dvaju slugu barem jedan od njih pada: onaj s manjim (ili jednakim) HP-om prima štetu barem jednaku svom HP-u. Zato se ukupan broj slugu smanjuje pri svakom napadu i borba je kratka.</p>
 <p>Rekurzivno obiđemo sva moguća stanja igre (koji su sluge živi, njihov preostali HP, koliko je puta svaki napadao i tko je na potezu), pri čemu se svaki slučajni izbor cilja grana s jednakim vjerojatnostima. Broj obiđenih stanja ne prelazi $(7!)^2$, što je dovoljno brzo.</p>
@@ -643,28 +431,6 @@ $$\sum_{i=1}^{k} l_i = m, \qquad \sum_{i=1}^{k} \frac{l_i(l_i+1)}{2} = \frac{m(m
         r'''
 <p>Presjek prostora = ortogonalni komplement unije komplemenata: $(A \cap B)^\perp = A^\perp + B^\perp$. Uniju baza po okolini je lako računati DP-om na stablu (svakom vektoru pridruži najmanji $d$ pri kojem ulazi). Maksimum prostora čitaj izravno iz ortogonalne baze pohlepno po bitovima, jer $x \in A, y \in A^\perp \Rightarrow |x \& y|$ paran.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: preformulacija',
-         r'''
-<p>Vrijednost $a_i$ može biti bilo koji element XOR-prostora $V_i$ filtera vrha $i$. Zajednička vrijednost za sve vrhove u $d$-okolini: element $\bigcap V_j$; treba maksimum. Padajući lanac potprostora ima $\le 64$ promjene, pa je $\sum_d f(d)$ zbroj nekoliko članova pomnoženih duljinama „platoa”.</p>
-'''),
-        ('Opažanje 2: unija je lakša od presjeka',
-         r'''
-<p>Za uniju (zbroj) prostora po rastućoj okolini: DP na stablu koji za svaki vrh daje $\le 64$ vektora s „vremenom ulaska” $t$ (najmanji $d$ pri kojem vektor uđe u zbroj). Spajanje dviju takvih „vremenskih baza” zadržava po svakom vodećem bitu vektor s manjim vremenom (kao MST na vektorima) — $O(\log^2 W)$ po spajanju, ukupno $O(n \log^2 W)$ uz rerooting.</p>
-'''),
-        ('Redukcija: dualnost',
-         r'''
-<p>Opiši prostor indikatorom nad $\{0,1\}^{64}$; Walsh–Hadamard transformacija indikatora prostora $A$ je (do konstante) indikator komplementa $A^\perp$. XOR-konvolucija (zbroj prostora) prelazi u množenje po točkama (presjek komplemenata). Dakle $\bigcap V_j = \bigl(\sum V_j^\perp\bigr)^\perp$: presjek vrati na uniju komplemenata.</p>
-'''),
-        ('Algoritam: maksimum bez povratka u primarni prostor',
-         r'''
-<p>Računanje $A^\perp$ košta $O(\log^2 W)$; ne smijemo ga raditi za svaki $(v, d)$. Umjesto toga vektore komplementa drži u reduciranom obliku s vodećim bitom na <em>najnižoj</em> poziciji. Maksimum od $A$ gradi bit po bit od najvišeg: bit smije biti $1$ ako to ne krši uvjet „paran broj zajedničkih jedinica” sa svakim vektorom komplementa (eliminacijom odozdo uvjeti su neovisni). Zbroji po platoima modulo $2^{64}$ (prirodno prelijevanje <code>unsigned long long</code>).</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O\!\left(\sum m_i \cdot \log W + n \log^2 W\right)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Za svaki vrh izgradimo <b>linearnu (XOR) bazu</b> koja opisuje skup vrijednosti koje se mogu dobiti XOR-anjem njegovih filtera. Tada za svaki vrh i svako $d$ treba odrediti <b>presjek</b> linearnih baza svih vrhova u $d$-okolini tog vrha u stablu i u njemu naći najveći element. Nije teško uočiti da se za fiksni vrh, kako $d$ raste, prostor razapet presjekom samo smanjuje (prelazi u potprostor) i mijenja se najviše $\log W$ puta, gdje je $W$ raspon vrijednosti. Problem je, međutim, kako održavati vektore baze koji se pri svakom smanjenju "odljepljuju" iz presjeka.</p>

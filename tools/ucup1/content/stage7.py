@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 7: Zaporizhzhia. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage7.py."""
+"""1st Universal Cup – Stage 7: Zaporizhzhia. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage7.py."""
 
 STAGE = {
     'no': 7,
@@ -33,24 +33,6 @@ $$x^2 + y^2 \equiv z_i \pmod m.$$</p>
         r'''
 <p>Modulo $p^k$: podijeli rješenja na ona s $p \nmid \gcd(x,y)$ (broj $f$; Henselovo podizanje daje $f(z,k+1) = p\,f(z,k)$ za $p$ neparan) i ona s $p \mid x, y$ (svode se na $z/p^2$ modulo $p^{k-2}$, s faktorom $p^2$). Baza $k=1$: $p \equiv 1 \pmod 4$: $f = p-1$ ($2(p-1)$ za $z \equiv 0$); $p \equiv 3$: $f = p+1$ ($0$ za $z\equiv0$). Za $p = 2$ gruba sila do $2^3$ pa udvostručavanje.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: CRT rastav',
-         r'''
-<p>$x^2 + y^2 \equiv z \pmod m$ rastavlja se po prostim potencijama; parovi $(x,y)$ modulo $m$ odgovaraju bijektivno vektorima parova modulo $p_i^{k_i}$. Odgovor za $z$ je $\prod_i N_{p_i^{k_i}}(z \bmod p_i^{k_i})$.</p>
-'''),
-        ('Opažanje 2: podizanje s $p^k$ na $p^{k+1}$',
-         r'''
-<p>$x = x_0 + p^k x_1$: uvjet postaje $2(x_0 x_1 + y_0 y_1) \equiv u \pmod p$ — linearna jednadžba u $(x_1, y_1)$. Ako je $p \nmid x_0$ ili $p \nmid y_0$ (i $p \ne 2$), ima točno $p$ rješenja: svako „primitivno” rješenje mod $p^k$ podiže se na $p$ rješenja. Ako $p \mid x_0, y_0$: onda $p^2 \mid z$ i svodi se na $(x/p)^2 + (y/p)^2 \equiv z/p^2 \pmod{p^{k-2}}$ s $p^2$ kopija po rješenju.</p>
-'''),
-        ('Opažanje 3: baza i $p = 2$',
-         r'''
-<p>Broj rješenja $x^2 + y^2 \equiv z \pmod p$ je klasičan (Gaussove/Jacobijeve sume): $p - \left(\frac{-1}{p}\right)$ za $z \ne 0$, i $1 + (p-1)\left(1 + \left(\frac{-1}{p}\right)\right)$ za $z = 0$; oduzmi rješenje $(0,0)$ za $f$. Za $p = 2$ linearizacija ne radi (faktor $2$), pa izračunaj $2^1..2^3$ grubom silom i koristi $f(z,k+1) = 2 f(z,k)$ za $k \ge 3$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Faktoriziraj $m$ ($O(\sqrt m)$), za svaki upit izračunaj $g(z \bmod p^k, k)$ rekurzivno (dubina $\le k/2$) za svaki prosti faktor i pomnoži — $O(\log m)$ po upitu. 64-bitna aritmetika (odgovor do $10^{18}$).</p>
-'''),
     ],
     'solution': r'''
 <p>Neka je $m = p_1^{k_1} \cdots p_n^{k_n}$, gdje su $p_i$ prosti i $k_i &gt; 0$. Prema Kineskom teoremu o ostatcima zadatak možemo riješiti neovisno modulo svaki $p_i^{k_i}$ i pomnožiti rezultate. Neka je $z = z_0 + p^k z_1$ i promotrimo jednadžbu
@@ -106,24 +88,6 @@ Identitet vrijedi dok je $2(k-1) \ge k+1$, tj. $k + 1 \ge 4$, i ima $8$ rješenj
         r'''
 <p>$c$ i $d$ zadovoljavaju linearne rekurzije stupnja $n$ s korijenima $\lambda_i$, $\mu_j$; tada $f$ zadovoljava linearnu rekurziju stupnja $n^2$ s korijenima $\lambda_i + \mu_j$. Njezin karakteristični polinom izračunaj preko zbrojeva potencija (Newtonovi identiteti: $r_k = \sum_i \binom{k}{i} s_i t_{k-i}$) i polinomnog exp/log, pa $x^m \bmod f(x)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: model s funkcijama izvodnicama',
-         r'''
-<p>Prva priča: nizovi lukova, $C(x) = \sum_k A(x)^k = 1/(1-A(x))$. Isto $D$. Spajanje dvaju nizova duljina $i$, $j$ uz čuvanje poretka: $\binom{i+j}{i}$ načina. Dakle $f_m/m! = \sum (c_i/i!)(d_j/j!)$ — eksponencijalna funkcija izvodnica $F = \hat C \cdot \hat D$.</p>
-'''),
-        ('Opažanje 2: umnožak EGF-ova linearno rekurzivnih nizova',
-         r'''
-<p>$c_i = \sum_a \alpha_a \lambda_a^i$, $d_j = \sum_b \beta_b \mu_b^j$ (korijeni karakterističnih polinoma). Tada $f_m = \sum_{a,b} \alpha_a\beta_b (\lambda_a + \mu_b)^m$ — linearna rekurzija čiji su korijeni $\lambda_a + \mu_b$ ($n^2$ komada). Karakteristični polinom: $f(x) = \prod_{a,b}(x - \lambda_a - \mu_b)$, koji leži u idealu $\langle a(c), b(d)\rangle$ (umbralni argument iz rješenja).</p>
-'''),
-        ('Redukcija: računanje $f(x)$ bez korijena',
-         r'''
-<p>Zbrojevi potencija korijena: $s_k = \sum \lambda_a^k$ iz $a(x)$ preko $\log$ obrnutog polinoma ($-\sum s_k x^k/k$), isto $t_k$. Zbrojevi potencija $\lambda_a + \mu_b$: $r_k = \sum_{i}\binom{k}{i} s_i t_{k-i}$ (binomna konvolucija). Onda $x^{n^2} f(1/x) = \exp(-\sum r_k x^k / k)$ — polinomni exp do stupnja $n^2 = 9\cdot10^4$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>(1) $f_0..f_{n^2-1}$: $c$, $d$ rekurzijom, binomna konvolucija. (2) $f(x)$ kao gore; modul $10^9+9$ nije NTT-prijateljski, pa treba FFT s rastavom koeficijenata ili tri NTT modula + CRT. (3) $x^m \bmod f(x)$ brzim potenciranjem polinoma. Ukupno $O(n^2 \log n^2 \log m)$ uz brzo množenje.</p>
-'''),
     ],
     'solution': r'''
 <p><b>Formalna formulacija.</b> Održavamo dva niza. Postoji $a_k$ načina da se $k$ objekata doda prvom nizu i $b_k$ načina za drugi niz. Zadani su $a_1, \dots, a_n$ i $b_1, \dots, b_n$. Novi niz nastaje ovako:</p>
@@ -204,24 +168,6 @@ Niz $r_0, r_1, \dots$ računamo kao binomnu konvoluciju nizova $s_0, s_1, \dots$
 <p>Lagrangeovi multiplikatori daju $c + (1-c)q_i \propto \sqrt{p_i}$; negativni $q_i$ postavi na $0$ — sortiraj $p$ silazno i probaj svaki prefiks $k$ nenul $q$-ova, $O(n \log n)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: stanje nakon promašaja',
-         r'''
-<p>Pamćenje se briše, pa je strategija stacionarna distribucija $q$. Očekivanje $E$ zadovoljava sustav: iz „skriveni broj je $i$” očekivano $d_i$ pokušaja, $d_i = 1 + (1-q_i)\bigl(cE + (1-c)d_i\bigr)$; $E = \sum p_i d_i$ uz normalizaciju $p$.</p>
-'''),
-        ('Opažanje 2: zatvoreni oblik',
-         r'''
-<p>Riješi $d_i$ pa uvrsti: $E = f(q)/g(q)$ kao u naputku. Za $c = 0$ nema resetiranja i $E = \sum p_i/q_i$, minimum pri $q_i \propto \sqrt{p_i}$ (Cauchy–Schwarz). Za $c = 1$ svaki je pokušaj neovisan: $E = 1/\sum p_i q_i$, minimum je staviti sve na najveći $p_i$.</p>
-'''),
-        ('Opažanje 3: stacionarna točka',
-         r'''
-<p>$\nabla(f/g) = \lambda\vec 1$ daje $p_i/(c + (1-c)q_i)^2 = $ konst., dakle $q_i = (C\sqrt{p_i} - c)/(1-c)$ s $C$ iz $\sum q_i = 1$. Nula-ograničenja: ako neki $q_i \lt 0$, u optimumu su najmanji $p_i$ na nuli (monotonost), pa probaj sve prefikse po sortiranom $p$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Sortiraj $p$ silazno, prefiksni zbroj $\sqrt{p_i}$; za svaki $k$ izračunaj $C_k$, provjeri $q_k \ge 0$, izračunaj $E$ — uz $c + (1-c)q_i = C_k\sqrt{p_i}$ brojnik i nazivnik postaju zbrojevi $\sqrt{p_i}$ i $p_i$ po prefiksu (plus članovi s $q_i = 0$ preko sufiksnih zbrojeva), dakle $O(1)$ po $k$. Uzmi minimum. Radi u <code>long double</code>.</p>
-'''),
-    ],
     'solution': r'''
 <p><b>Formalna formulacija.</b> Zadani su $p_1, \dots, p_n$ i $c$. Početno se broj $p$ bira tako da je jednak $k$ s vjerojatnošću $p_k$. Ti biraš distribuciju $q_1, \dots, q_n$; zatim se bira broj $q$ koji je jednak $k$ s vjerojatnošću $q_k$. Ako je $p = q$, igra završava. Inače se $p$ s vjerojatnošću $c$ bira iznova, a s vjerojatnošću $1 - c$ ostaje isti, pa se $q$ bira ponovno. Koliki je najmanji mogući očekivani broj pokušaja $E$ do $p = q$?</p>
 <h3>Rješenje</h3>
@@ -277,24 +223,6 @@ Ovo rješenje ne uzima u obzir uvjet $q_i \ge 0$, pa vrijedi samo kada je $q_i \
         r'''
 <p>Sve se jednadžbe svode na $b_{2k+1} = -b_{2k}$ i $b_{2^t(2k-1)} = -b_{2^t(2k+1)}$ — graf „različite boje” koji je šuma. U svakoj komponenti izaberi jeftinije od dva bipartitna bojanja u odnosu na zadani $c$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: tablica koeficijenata',
-         r'''
-<p>Normaliziraj znak ($b \to -b$) da rekurzija bude $A_k = xA_{k-1} + b_k A_{k-2}$. U trokutastoj tablici $a_{ij}$ svaka ćelija je $0$ ili $\pm\prod$ podskupa $b$-ova; uvjet $|a_{ij}| \le 1$ znači: gdje god su oba roditelja nenul, moraju se poništiti.</p>
-'''),
-        ('Opažanje 2: jednadžbe ne ovise o $j$',
-         r'''
-<p>Ćelija s $t$ nenul roditelja sa svake strane daje $\prod(\text{lijevi put}) + \prod(\text{desni put}) = 0$ s $t$ faktora svaki; $t$ je potencija dvojke, prva pojava za $i = 2^n + 2^{n-1}$, period $2^n$. Pomoću već izvedenih jednadžbi nižeg reda faktori se krate parovima do $b_{2^{n-1}(2k-1)} + b_{2^{n-1}(2k+1)} = 0$.</p>
-'''),
-        ('Redukcija: graf ograničenja',
-         r'''
-<p>Vrhovi $1..n$, bridovi $(2k, 2k+1)$ i $(2^t(2k-1), 2^t(2k+1))$ — za svaki $t$ oko $n/2^t$ bridova, ukupno $O(n)$. Graf je šuma (svaki brid povezuje po „razinama” bez ciklusa), pa je 2-bojanje uvijek moguće.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>DFS/DSU s parnošću po komponentama; za svaku komponentu broj neslaganja s $c$ pri bojanju $\chi$ i pri $1-\chi$, dodaj manji. Odgovor nikad nije $-1$. $O(n \log n)$ ili $O(n)$.</p>
-'''),
     ],
     'solution': r'''
 <p><b>Formalna formulacija.</b> Neka je $A_{-1}, A_0, A_1, \dots, A_n$ niz polinoma takav da
@@ -376,20 +304,6 @@ koji je nužan i dovoljan za traženi uvjet. Za zadane $c_1, \dots, c_n$ to zna�
 <p>Nemoguće: $L = R \ne 1$, ili $L$ i $R$ oba parna (tada parnih ima više nego neparnih, a parni se smiju sparivati samo s neparnima). Inače za neparnu duljinu s neparnim $L$ koristi ciklus $L \to L+1 \to L+2 \to L$ ($\gcd(L, L+2) = 1$ jer je $L$ neparan).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: parnost kao bipartitnost',
-         r'''
-<p>Parni tip otpada ide samo u neparnu kantu. Ako je $R - L + 1$ neparan i $L$, $R$ parni, parnih je $\frac{R-L}{2}+1 \gt$ neparnih — Hallov uvjet pada. Za $L = R$: $\gcd(L, L) = L$ pa treba $L = 1$.</p>
-'''),
-        ('Opažanje 2: konstrukcija',
-         r'''
-<p>Parna duljina: parovi $(L, L+1), (L+2, L+3), \dots$ zamijenjeni križno. Neparna duljina s neparnim $L$: trojka $L, L+1, L+2$ kao ciklički pomak ($y_L = L+1$, $y_{L+1} = L+2$, $y_{L+2} = L$; $\gcd(L+2, L) = \gcd(L, 2) = 1$), ostatak parovima. Neparna duljina znači da su $L$ i $R$ iste parnosti; slučaj oba parna već je isključen.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(R - L + 1)$ po testu.</p>
-'''),
-    ],
     'solution': r'''
 <p>Komad otpada $i$ uvijek možemo spariti s kantom tipa $i + 1$ i obrnuto.</p>
 <p>Ako je $R = L \ne 1$, ili ako je $L \equiv R \equiv 0 \pmod 2$, odlaganje je nemoguće.</p>
@@ -417,28 +331,6 @@ koji je nužan i dovoljan za traženi uvjet. Za zadane $c_1, \dots, c_n$ to zna�
         r'''
 <p>Točke $x = 0, \pm 1$ i parovi $x, x^{-1}$ u ulazu daju ograničenja na $d$ oblika $x^d = r$; odredi skup dopuštenih $d \le 10^4$ u $O(n \cdot d_{max})$. Ako postoji dopušten $d \gt m = |X'|$, rješenje uvijek postoji (interpoliraj sredinu i dodaj $a_0$ na oba kraja); inače je dopušten najviše jedan $d$ i provjeri ga izravno.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: simetrija kao funkcijska jednadžba',
-         r'''
-<p>$A$ je $k$-palindroman ($a_i = a_{k-i}$, $\deg A \le k$) $\iff A(x) = x^k A(x^{-1})$ za $x \ne 0$. Skup $k$-palindromnih polinoma je vektorski prostor — zbroj i skalar čuvaju svojstvo.</p>
-'''),
-        ('Opažanje 2: interpolacija čuva palindromnost',
-         r'''
-<p>Ako je skup $X$ veličine $m$ zatvoren na $x \mapsto x^{-1}$ s $y$ usklađenim ($y_i = x_i^{k} y_j$), i $A = \mathrm{Interpolate}(X)$ ($\deg \lt m$), onda $A' = x^k A(1/x)$ također prolazi kroz $X$; za $k = m-1$ imaju isti stupanj i podudaraju se u $m$ točaka $\Rightarrow$ jednaki. Za $k = m$ treba još jednu točku: $x = 1$ (ako nije u $X$), jer $A(1) = A'(1)$ uvijek.</p>
-'''),
-        ('Redukcija: priprema skupa',
-         r'''
-<p>Za svaku točku: $x = 0$ daje $a_0$ (mora biti $\ne 0$), $x = 1$ ništa, $x = -1$ uvjet na parnost $d$, par $(x, x^{-1})$ oba prisutna daje uvjet $y_1 = x^d y_2$, inače dodaj zrcalnu točku s vrijednošću ovisnom o $d$. Rezultat: $d$-palindroman skup $X'$ ($m \le 2n$), možda $a_0$, i uvjeti $x^d = r$.</p>
-'''),
-        ('Algoritam po slučajevima',
-         r'''
-<p>Dopušteni $d$ provjeri izravno za sve $d \le 10^4$ ($O(n\,d_{max})$). Ako ima $d \gt m$: $A = a_0 x^d + x^k R(x) + a_0$ gdje $R$ interpolira pomaknute vrijednosti (Lema 2/3; slučaj s $x = 1$ i parnim razmakom dodaje $b\cdot S(x)x^k$ za korekciju). Ako je jedini dopušten $d \le m$: interpoliraj (uz $a_0$ ili izvedi $a_0$ iz $a_0 = a_d$ preko Lagrangeove baze $L_0$) i provjeri stupanj i palindromnost. Newtonova interpolacija $O(m^2)$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n \cdot d_{max} \cdot \log \mathrm{MOD} + n^2)$ po testu; $\sum n \le 10^3$.</p>
-'''),
     ],
     'solution': r'''
 <h3>Natuknice</h3>
@@ -548,24 +440,6 @@ Konačno, $b = \frac{y_1 - R(1)}{S(1)}$.</p>
 <p>Ako vrijedi, dobre permutacije nastaju iz $k = \lfloor n/2\rfloor$ zrcalnih parova: rasporedi parove ($k!$) i zamijeni unutar para ($2^k$). Duplikati: $k!$ postaje multinomni koeficijent po frekvencijama u $a[1..k]$, a $2^k$ postaje $2^{k - l}$ gdje je $l$ broj parova s jednakim elementima.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: karakterizacija',
-         r'''
-<p>$d_i = d_{n-i}$ za sve $i$ znači $a_{i+1} - a_i = a_{n+1-i} - a_{n-i}$; zbrajanjem $a_i + a_{n+1-i} = a_{i+1} + a_{n-i}$ — sve zrcalne sume jednake. Obrat je očit.</p>
-'''),
-        ('Opažanje 2: struktura dobrih permutacija',
-         r'''
-<p>Multiskup vrijednosti fiksira zrcalne parove: sortirani niz mora biti dobar (najmanji ide s najvećim itd.), a svaka dobra permutacija je raspored tih parova na zrcalne pozicije + orijentacija svakog para; središnji element (neparan $n$) je fiksan $= mid$.</p>
-'''),
-        ('Opažanje 3: duplikati',
-         r'''
-<p>Parovi kao objekti: par $(a_i, a_{n+1-i})$ za $i \le k$ određen je s $a_i$ (jer je $a_{n+1-i} = 2mid - a_i$). Permutacije parova koje daju isti niz: multinomni koeficijent $k!/\prod c_v!$ po frekvencijama vrijednosti $a_1..a_k$. Orijentacija para s $a_i = a_{n+1-i}$ ne mijenja ništa: faktor $2^{k-l}$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Sortiraj ($O(n \log n)$), provjeri zrcalne sume, izračunaj faktorijele i inverzne faktorijele do $n$, pomnoži. Modul $10^9+9$ je prost.</p>
-'''),
-    ],
     'solution': r'''
 <h3>Natuknice</h3>
 <ol>
@@ -618,20 +492,6 @@ gdje je $k = \lfloor \frac{n}{2} \rfloor$, $d$ broj različitih elemenata u $a[1
 <p>Podgrupe $S_n$ reda $\ge (n-1)!$ za $n \gt 4$ su $S_n$, $A_n$ i stabilizatori točke $S_{n-1}$; $A_n$ fiksira samo prazan i potpun graf. Grafovi: prazan, potpun, zvijezda, komplement zvijezde. Za $n \le 4$ provjeri sve grafove.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: orbit–stabilizator',
-         r'''
-<p>$S_n$ djeluje na označenim grafovima; orbita $G$ (izomorfni grafovi) ima $n!/|\mathrm{Aut}(G)|$ elemenata. Traži se $|\mathrm{Aut}(G)| \ge (n-1)!$.</p>
-'''),
-        ('Opažanje 2: velike podgrupe $S_n$',
-         r'''
-<p>Za $n \ge 5$ podgrupa indeksa $\le n$ u $S_n$ je $S_n$, $A_n$ ili konjugat $S_{n-1}$ (klasičan rezultat). $A_n$ je 2-tranzitivna na parovima za $n \ge 5$ pa fiksira samo prazan ili potpun graf. $S_{n-1}$ koja fiksira vrh $v$: bridovi među ostalima svi ili nijedan, i bridovi iz $v$ svi ili nijedan — zvijezda, komplement zvijezde, prazan, potpun.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$n \le 4$: brute-force automorfizmi ($4! = 24$ permutacija). $n \ge 5$: provjeri $m = 0$; $m = \binom n2$; $m = n-1$ sa svim bridovima iz jednog vrha (stupanj $n-1$, ostali $1$); $m = \binom n2 - (n-1)$ s jednim vrhom stupnja $0$ i ostalima $n-2$. Provjera po stupnjevima, $O(n + m)$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Graf ima najviše $n$ izomorfnih grafova $\iff$ ima barem $(n-1)!$ automorfizama. To je vrlo specifično ograničenje i za $n &gt; 4$ u biti znači da je ili svaka permutacija automorfizam, ili su automorfizmi sve permutacije s određenom fiksnom točkom.</p>
 <p>Za $n &gt; 4$ jedini grafovi za koje to vrijedi su:</p>
@@ -665,24 +525,6 @@ gdje je $k = \lfloor \frac{n}{2} \rfloor$, $d$ broj različitih elemenata u $a[1
         r'''
 <p>Zamijeni redoslijed zbrajanja: $\sum_G \mathrm{top}(G)^2 = \#\{(G, \pi_1, \pi_2)\}$; fiksiraj $\pi_1 = id$ (faktor $n!$), pa za permutaciju $\pi_2$ dopušteni bridovi su parovi u istom poretku u obje; zbroj po $\pi_2$ od $2^{\#\text{neinverzija}}$ je $\prod_{k=1}^n (2^k - 1)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: jednako vjerojatni ishodi',
-         r'''
-<p>Svaki korak bira uniformno vrh iz $B$ i podskup $A$; niz odabranih vrhova je slučajna permutacija, a skup bridova prema svakom novom vrhu uniformni podskup prethodnika: ishod (DAG s topološkim poretkom) uniforman među $n!\,2^{\binom n2}$.</p>
-'''),
-        ('Opažanje 2: vjerojatnost jednakosti',
-         r'''
-<p>$P(G_1 = G_2) = \sum_G P(G)^2 = \sum_G \mathrm{top}(G)^2/N^2$. Brojanje topoloških poredaka pojedinog DAG-a je #P-teško, ali zbroj kvadrata po svim DAG-ovima je brojanje trojki $(G, \pi_1, \pi_2)$ — DAG-ova kompatibilnih s dvije permutacije.</p>
-'''),
-        ('Redukcija: zbroj po permutacijama',
-         r'''
-<p>Uz $\pi_1 = id$: brid $j \to i$ dopušten $\iff j \lt i$ i $\pi_2(j) \lt \pi_2(i)$; DAG-ova je $2^{\#\text{parova u istom poretku}}$. Zbroj po $\pi_2$: gradi permutaciju umetanjem $k$-te vrijednosti — doprinos $1 + 2 + \dots + 2^{k-1} = 2^k - 1$ neovisno o ostalom. Umnožak $\prod_{k=1}^n (2^k - 1)$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Odgovor $1 - \dfrac{n!\prod_k(2^k-1)}{(2^{\binom n2} n!)^2} = 1 - \dfrac{\prod_{k=1}^n (2^k - 1)}{2^{n(n-1)}\, n!}$. Predizračunaj prefiksne umnoške do $10^5$; $O(1)$ po upitu uz modularni inverz.</p>
-'''),
     ],
     'solution': r'''
 <p>Riješimo zadatak za svaki mogući DAG zasebno: kolika je vjerojatnost da baš on bude generiran? Može se zapisati kao
@@ -721,24 +563,6 @@ $$1 - \frac{(2^1 - 1)(2^2 - 1) \cdots (2^n - 1)}{2^{n(n-1)} n!}.$$</p>
 <p>Bankrot je moguć ako $2^M \lt N - M$ (najgori slučaj: svih $M$ vraćanja potrošeno odmah, pa $N - M$ gubitaka po $1$). Inače je odgovor $\sum_{i=0}^{M}\binom{N}{i}$ (hockey-stick identitet za $\sum_k 2^k p_k$).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: dvije faze',
-         r'''
-<p>Vraćanje pretvara okladu u sigurnu — tada je optimalno all-in (udvostruči). Bez vraćanja svaka oklada ima očekivanje $0$ neovisno o ulogu, ali ulog $\gt 1$ povećava rizik bankrota; ulog $1$ uz dovoljno zlatnika jamči $N$ oklada.</p>
-'''),
-        ('Opažanje 2: kada je bankrot moguć',
-         r'''
-<p>Vraćanje trošimo samo na gubitak; nakon $M$ vraćanja imamo $2^{k}$ zlatnika gdje je $k$ broj dosad odigranih oklada ($\ge M$). Najgori slučaj: gubici na prvih $M$ oklada (sve ispravljene $\Rightarrow$ $2^M$ zlatnika), pa preostalih $N - M$ oklada svi gubici po $1$: treba $2^M \ge N - M$. Ako ne, <code>bankrupt</code>.</p>
-'''),
-        ('Opažanje 3: očekivanje',
-         r'''
-<p>Ako je $M$-ti gubitak na okladi $k$ (vjerojatnost $\binom{k-1}{M-1}/2^k$), završni iznos je u očekivanju $2^k$ (nakon toga fer oklade). Ako je gubitaka manje od $M$, iznos je $2^N$. Zbroj: $\sum_{k=M}^{N}\binom{k-1}{M-1} + \sum_{i \lt M}\binom{N}{i} = \binom{N}{M} + \sum_{i \lt M}\binom{N}{i}$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Faktorijeli do $10^5$; $\sum_{i=0}^{\min(M,N)} \binom N i$ u $O(M)$ po testu, $\sum M \le 10^6$. Provjera $2^M \lt N - M$ samo za $M \le 17$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Dok se ne potroše sva vraćanja, optimalno je uložiti sve što imamo i vratiti se ako oklada nije uspjela. Nakon toga do kraja igre ulažemo $1$ zlatnik. Naime, prije svakog okretanja možemo odlučiti hoćemo li ga ispraviti ako ne uspije. Ako ćemo ga ispraviti, optimalno je uložiti sve jer smo sigurni u dobitak. Inače je očekivana vrijednost dobitka $0$ bez obzira na ulog, pa je optimalno uložiti $1$ da ne ostanemo bez novca.</p>
 <p>Nakon toga je očekivana vrijednost svake oklade $0$, pa zapravo nije važno koliko ulažemo, dok god princ može jamčiti da neće bankrotirati.</p>
@@ -775,24 +599,6 @@ Isto se može objasniti i dinamičkim programiranjem.</p>
 <p>Oduzmi donji blok redaka od gornjeg: $\det = \det(A - B)\det(B)$. Rekurzivno po bitovima — to je „OR-transformacija” niza (subset-sum inverz): $\det = \prod_{S} \hat a_S$ gdje je $\hat a$ Möbiusova transformacija $a$ po podskupovima.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: rekurzivna blok-struktura',
-         r'''
-<p>Indeksi s najvišim bitom: $i|j$ ima taj bit ako ga ima $i$ ili $j$. Blok $(1,1)$: $a_{i|j}$ za $i, j \lt 2^{n-1}$ — matrica istog tipa za niz $a_0..a_{2^{n-1}-1}$. Ostala tri bloka: $a_{(i|j) + 2^{n-1}}$ — matrica istog tipa za gornju polovicu niza.</p>
-'''),
-        ('Opažanje 2: eliminacija blokova',
-         r'''
-<p>Redak-operacije: gornji blok redaka minus donji daje $\begin{bmatrix} A - B &amp; 0 \\ B &amp; B \end{bmatrix}$, blok-donjetrokutasta $\Rightarrow \det = \det(A-B)\cdot\det B$. $A - B$ je matrica istog tipa za niz $a_S - a_{S \cup \{bit\}}$.</p>
-'''),
-        ('Redukcija: transformacija niza',
-         r'''
-<p>Rekurzija po bitovima primjenjuje na niz operaciju „za svaki $S$ bez bita: $a_S \leftarrow a_S - a_{S\cup bit}$” po svim bitovima — superset-Möbiusova transformacija. Na kraju $1 \times 1$ matrice: $\det = \prod_S \hat a_S$ gdje je $\hat a_S = \sum_{T \supseteq S} (-1)^{|T|-|S|} a_T$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>In-place transformacija $O(n 2^n)$ ($20 \cdot 10^6$), umnožak modulo $10^9+9$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Tako opisana matrica općenito je blok-matrica
 $$\begin{bmatrix} A &amp; B \\ B &amp; B \end{bmatrix},$$
@@ -822,20 +628,6 @@ Postupak zatim ponavljamo za $A - B$ i $B$ dok ne postanu donjetrokutaste, nakon
         r'''
 <p>Dokaz bijekcijom s permutacijama: krenuvši od praznog skupa bridova (ciklusi = zapis permutacije) dodavanje brida $(u,v)$ mijenja strukturu na točno jedan način (orijentacija po usporedivosti ciklusa ili transpozicija $(u\,v)$), i to reverzibilno.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: eksperimentiraj s malim $n$',
-         r'''
-<p>$m = 0$: usmjereni vršni kaktus bez ne-cikličkih bridova je disjunktna unija usmjerenih ciklusa (duljine $\ge 2$; petlje nisu dopuštene, fiksne točke = izolirani vrhovi) — točno $n!$ (permutacije u cikličkom zapisu). Sumnja: broj ne ovisi o skupu ne-cikličkih bridova.</p>
-'''),
-        ('Opažanje 2: invarijantnost',
-         r'''
-<p>Dodavanje ne-cikličkog brida $(u,v)$ u skup: konstruiraj bijekciju između kaktusa na starom skupu i na novom. Ako $u$, $v$ u različitim ciklusima koji su već povezani (usporedivi), orijentacija je prisiljena da ne nastane novi ciklus; ako nepovezani, izaberi kanonsku orijentaciju; ako u istom ciklusu, rascijepi ciklus transpozicijom i orijentiraj kanonski. Svaki slučaj je reverzibilan pa je broj dovršenja konstantan $= n!$.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>$\binom{N}{m}$ s $N = \binom n2 \le 5\cdot10^{11}$ i $m \le 10^6$: računaj $\prod_{i=0}^{m-1}(N - i)/m!$ modulo prostog $10^9+9$ (pazi: $N$ može biti $\ge$ modula — reduciraj $N - i$; ako je neki faktor $\equiv 0$, odgovor je $0$, što je ispravno po Lucasu jer $m \lt p$). $O(m)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Odgovor je točno $\binom{\binom{n}{2}}{m} n!$.</p>
@@ -870,24 +662,6 @@ Postupak zatim ponavljamo za $A - B$ i $B$ dok ne postanu donjetrokutaste, nakon
         r'''
 <p>Lopta ostaje u istoj ruci $\iff$ svi otkucaji njezinog ciklusa iste parnosti (uz paran $n$). Za neparan $n$ ruke se u sljedećem periodu zamjenjuju, pa lopte koje „ne mijenjaju” ruku unutar perioda ipak mijenjaju — pravi period je $2n$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: putanje lopti = ciklusi',
-         r'''
-<p>Uzorak je periodičan, pa bacanje s otkucaja $i$ pada na otkucaj klase $(i + a_i) \bmod n$; valjanost znači da je to permutacija $p$ na $\{1..n\}$. Lopta koja slijedi ciklus $C$ permutacije uvijek se baca s otkucaja iz $C$; broj lopti na ciklusu $C$ je $\sum_{i\in C} a_i / n$ (ukupno $\frac1n\sum a_i$).</p>
-'''),
-        ('Opažanje 2: ruke i parnost',
-         r'''
-<p>Ruka ovisi o parnosti otkucaja. Lopta bačena s otkucaja $i$ mijenja ruku $\iff a_i$ neparan. Ciklus s otkucajima obje parnosti $\Rightarrow$ njegove lopte koriste obje ruke; ciklus s otkucajima iste parnosti $\Rightarrow$ ista ruka unutar perioda.</p>
-'''),
-        ('Opažanje 3: neparan $n$',
-         r'''
-<p>Ako je $n$ neparan, u sljedećem ponavljanju uzorka otkucaj $i$ ima suprotnu parnost (otkucaj $i+n$), pa lopte na „isto-parnim” ciklusima zapravo alterniraju ruke između perioda — pola tih lopti u svakom trenutku je u lijevoj, pola u desnoj (ekvivalentno: promatraj udvostručeni uzorak duljine $2n$).</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Nađi cikluse permutacije $p$, zbroji $a_i$ po ciklusu, podijeli s $n$, klasificiraj po parnosti otkucaja. $O(n)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Siteswap niz $a_1, \dots, a_n$ definira permutaciju $p_i \equiv i + a_i \pmod n$. Treba naći cikluse te permutacije i za svaki provjeriti sadrži li dva elementa različite parnosti. Ako sadrži, lopta na tom ciklusu mijenja ruke; inače je baca uvijek ista ruka. Ako lopte ne mijenjaju ruku, a $n$ je neparan, to znači da polovica lopti ide u lijevu, a polovica u desnu ruku, jer se pri ponavljanju uzorka ruke izmjenjuju.</p>

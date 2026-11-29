@@ -1,5 +1,5 @@
-"""1st Universal Cup – Stage 10: Zhejiang. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci i
-trenerski koraci iz nekadašnjeg retro_stage10.py."""
+"""1st Universal Cup – Stage 10: Zhejiang. Uvezeno iz ručno pisanih stranica (import_legacy.py); naputci iz
+nekadašnjeg retro_stage10.py."""
 
 STAGE = {
     'no': 10,
@@ -32,24 +32,6 @@ PROBLEMS = [
         r'''
 <p>Uređeni slučaj: multiskup XOR-ova $i$ brojeva iz $[0,M]$ ima strukturu „$O(\log M)$ blokova oblika (visoki bitovi fiksni, niski uniformni)” — konvolucija s $[0,M]$ u $O(\log M)$ po koraku. Parni i neparni ciklusi razdvajaju se: EGF parnih je $\exp$ nečeg jednostavnog, neparni traže kompoziciju $F(\mathrm{ODD}(x))$ preko transponiranog algoritma u $O(n\log^2 n)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: skini uređenje Burnsideom',
-         r'''
-<p>Nepadajući nizovi $\leftrightarrow$ orbite djelovanja $S_n$ na nizovima s XOR $X$. Element $g$ s ciklusnom strukturom fiksira niz $\iff$ konstantan na ciklusima; parni ciklus doprinosi $0$ XOR-u (bilo koja od $M+1$ vrijednosti), neparni doprinosi svoju vrijednost. Dakle $\#\mathrm{Fix}(g) = (M+1)^{\#\text{parnih}} f_{\#\text{neparnih}}$, gdje je $f_q$ broj uređenih $q$-torki iz $[0,M]$ s XOR-om $X$.</p>
-'''),
-        ('Opažanje 2: uređene torke — struktura multiskupa XOR-ova',
-         r'''
-<p>$[0, M]$ se rastavlja na $O(W)$ dijadskih blokova $[x2^k, x2^k + 2^k - 1]$. XOR bloka duljine $k_1$ s blokom duljine $k_2 \le k_1$ je blok duljine $k_1$ s množinom $\cdot 2^{k_2}$; skup blokova ostaje malen ($x \in \{0, 1, \lfloor M/2^k\rfloor, \lfloor M/2^k\rfloor \oplus 1\}$). Uz obradu po rastućem $k$ i spajanje kraćih blokova, korak je $O(W)$: $f_1..f_N$ u $O(NW)$.</p>
-'''),
-        ('Redukcija: razdvoji parne i neparne cikluse',
-         r'''
-<p>$\mathrm{ans}_n = \frac1{n!}\sum_{i+j=n}\binom{n}{i} e_i o_j$, gdje $e_i$ = težinski zbroj permutacija samo s parnim ciklusima (težina $(M+1)^{\#}$), $o_j$ isto za neparne s težinom $f_{\#}$. $E(x) = \exp\bigl(-\tfrac{M+1}{2}\ln(1-x^2)\bigr) = (1-x^2)^{-(M+1)/2}$ — jedan polinomni exp ili binomni red. $O(x) = F(\mathrm{ODD}(x))$ s $\mathrm{ODD} = \tfrac12\ln\frac{1+x}{1-x}$, $F$ EGF od $f$.</p>
-'''),
-        ('Algoritam: kompozicija preko transpozicije',
-         r'''
-<p>$o = G v$ gdje $G_{n,k}$ = broj permutacija $n$ elemenata s $k$ neparnih ciklusa, $v_k = f_k$. Transponirani problem $G^T u$: $\sum_n u_n [x^n] e^{z\,\mathrm{ODD}(x)}$; iz $\partial_x H = \frac{z}{1-x^2}H$ slijedi $iH_i = zH_{i-1} + (i-2)H_{i-2}$, pa je $G^Tu$ podijeli-pa-vladaj s FFT-om u $O(n\log^2 n)$; Tellegenov princip daje isti trošak za $Gv$. Ukupno $O(N\log M + N\log^2 N)$. Alternativa (drugo rješenje): FWT po $x$ i P-rekurzivni $\left(\frac{1+t}{1-t}\right)^a$ — $O(N \log M)$.</p>
-'''),
     ],
     'solution': r'''
 <p>Ovo je teža inačica jednog Atcoderovog zadatka. Možete najprije pročitati rješenje izvornog zadatka za osnovnu ideju, no, iskreno, rješenje iz Atcoderova editoriala daleko je od rješenja ovog zadatka.</p>
@@ -128,24 +110,6 @@ Znamenkastim DP-om ili analizom Trie-strukture brojeva $0 \sim M$ vidi se da $g(
 <p>Pohlepno: poništi sve moguće RL parove, zatim gurni R-ove udesno i L-ove ulijevo dok se ne slože u grupe „RR…  …LL” koje gledaju jedna prema drugoj; na kraju DP po grupama gdje se za svaki par grupa pomiče samo jedna (maksimum kvadratne funkcije je na kraju intervala) — $O(n)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: nađi invarijantu/lokalni opis',
-         r'''
-<p>Operacija mijenja samo 4 bita i pomiče „01” uzorke. U zapisu razlika susjednih bitova (R/L/X) operacija postaje pomak jednog simbola za točno 4 mjesta preko X-ova, što je čisti model tokena na traci. Dodaj <code>11</code> lijevo i <code>00</code> desno da se rubovi ponašaju uniformno.</p>
-'''),
-        ('Opažanje 2: paritet pozicija',
-         r'''
-<p>Pomaci su za 4, pa ostatak pozicije svakog L/R modulo 4 ostaje. Poništavanje (R 4 lijevo od L) i stvaranje (5 X-ova → L,R) su inverzi; nakon što se na početku poništi sve što se može, kasnije stvaranje–poništavanje samo bi vratilo stanje bez dobitka koraka.</p>
-'''),
-        ('Opažanje 3: pohlepno slaganje pa DP',
-         r'''
-<p>R-ovi se guraju desno dok ne naiđu na L ili drugi R (ostaju 0 ili 2 X-a između članova grupe), L-ovi lijevo. Ostaje niz grupa L…R R…L R…L …; grupe se međusobno približavaju po 4 mjesta. Broj koraka = ukupni pomak / 4 + stvaranja na kraju; funkcija cilja je po paru grupa kvadratna u točki susreta, maksimum na rubu, pa DP bilježi samo „koja grupa stoji”: $O(n)$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(n)$ za $n \le 5\cdot10^6$; pazi na brz ulaz i 64-bitni odgovor.</p>
-'''),
-    ],
     'solution': r'''
 <p>Najprije promijenimo notaciju. Za dva susjedna bita: ako su <code>00</code>, između njih pišemo R; ako su <code>11</code>, pišemo L; ako su <code>01</code> ili <code>10</code>, pišemo X. Bez smanjenja općenitosti dodajmo dvije jedinice lijevo i dvije nule desno od niza.</p>
 <p>Pogledajmo kako se <code>0101</code> mijenja:</p>
@@ -184,24 +148,6 @@ Znamenkastim DP-om ili analizom Trie-strukture brojeva $0 \sim M$ vidi se da $g(
         r'''
 <p>Male kombinacije: „multi-tree” — sortiraj $a_i$, uzmi razlike bliskih parova (koeficijenti rastu 2$\times$, vrijednost pada $\sim m\times$), ponovi nekoliko puta. Presijecaj intervale, prvo s malim $A$ (grubo), pa s većim (fino). Alternativa: LLL nad rešetkom dimenzije $\approx 16$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: normaliziraj',
-         r'''
-<p>Zamijeni $x$ s $x' = (a_1 x - c_1 + M) \bmod p \in [0, 2M]$ ($M = \lfloor p/200\rfloor$): sada je nepoznanica malena, a svaka jednadžba postaje $a_i' x' + err \equiv c_i' \pmod p$. Male nepoznanice + male greške = klasična „skrivena mala vrijednost”.</p>
-'''),
-        ('Opažanje 2: kombiniranje jednadžbi',
-         r'''
-<p>$\sum y_i(\text{jedn}_i)$: koeficijent $A = \sum y_i a_i \bmod p$, greška $\le M\sum|y_i|$. Ako je $A \ll p/M$, jednadžba $Ax \in [C - E, C + E] + p\mathbb Z$ ograničava $x$ na $\approx A \cdot 2M/p$ intervala širine $2E/A$ — svaka dobra kombinacija reže skup kandidata.</p>
-'''),
-        ('Opažanje 3: kako naći male $A$',
-         r'''
-<p>Generaliziran rođendanski/„multi-tree” napad: iz sortiranog skupa vrijednosti gradimo razlike susjednih (do 5 dalje) — vrijednosti padaju faktor $\sim m$ dok $\sum|y|$ raste faktor 2. Nakon $r$ razina: $A \approx p/m^r$, $\sum|y| = 2^r$. Uz $m \approx 50$, $r = 5$: $A \approx p/3\cdot10^8$, greška $32M \approx p/6$ — dovoljno da intervali ostanu smisleni.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Održavaj sortirani popis disjunktnih intervala za $x'$ (početno $[0, 2M]$); za kombinacije od najmanjeg $A$ prema većima presijeci s unijom intervala te kombinacije (intervali su periodični s periodom $p/A$ — samo oni koji sijeku trenutne kandidate). Kad ostane jedan kandidat (ili malo), provjeri sve jednadžbe. Druga opcija: rešetka $T+2$ dimenzije i LLL (CTF-standard).</p>
-'''),
     ],
     'solution': r'''
 <h3>Prvo rješenje</h3>
@@ -246,24 +192,6 @@ $$\left(\sum_{i=1}^{n} a^i b^{f(i)} c^{g(i)}\right) \bmod 998244353.$$</p>
 <p>„Stanje” dijela određeno je tipom krajeva (2-višekratnik / 3-višekratnik) i ostatkom početka modulo druge potencije — ukupno $O(M_2 + M_3)$ stanja. Predizračunaj $S$ za sve njih inkrementalno: iz tablice za $(M_2, M_3)$ tablicu za $(2M_2, M_3)$ dobiješ u $O(M_2 + M_3)$ jer se svako novo stanje razbija na $O(1)$ starih.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: multiplikativnost po znamenkama',
-         r'''
-<p>$a^i b^{f(i)} c^{g(i)}$ je umnožak po pozicijama binarnog i ternarnog zapisa — ali dva zapisa ne dijele strukturu, pa klasični znamenkasti DP ne radi izravno. Ideja susreta u sredini: fiksiraj visoke znamenke oba zapisa, sumiraj po niskima.</p>
-'''),
-        ('Opažanje 2: rešetka prijelomnih točaka',
-         r'''
-<p>Na višekratnicima $2^p$ mijenjaju se visoki binarni bitovi, na višekratnicima $3^q$ visoke ternarne znamenke. Između dva uzastopna prijelomna broja obje su „glave” fiksne, pa je zbroj $= a^{\text{start}} b^{f_{hi}} c^{g_{hi}}\sum_{t} a^{t} b^{f(\text{lo}_2(t))} c^{g(\text{lo}_3(t))}$, što ovisi samo o klasi dijela.</p>
-'''),
-        ('Opažanje 3: mali broj klasa',
-         r'''
-<p>Dio počinje na $2^p$-višekratniku i završava prije sljedećeg $3^q$-višekratnika (ili obratno): duljina $\lt \min(M_2, M_3)$ i početna pozicija mod $M_3$ (odnosno mod $M_2$) određuju sve; tipovi (2,3), (3,2), (2,2), (3,3) — ukupno $O(\sqrt n)$ klasa, koje se grade postupno povećavajući $p$ ili $q$ i rastavljajući nove klase na $O(1)$ starih.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>$O(\sqrt n)$ uz $n \le 10^{13}$ — oko $3\cdot10^6$ dijelova i sličan broj stanja; pazi na modularnu aritmetiku i predizračun potencija $a^{M}$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Glavna je ideja nešto poput sqrt-dekompozicije ili susreta u sredini.</p>
 <p>Neka je $M = \sqrt{n}$, a $M_2 = 2^p$ i $M_3 = 3^q$ potencije najbliže $M$. Ispišemo li sve višekratnike $M_2$ i $M_3$, interval $1 \sim n$ dijeli se na $O(\sqrt{n})$ dijelova. Pitanje je kako izračunati zbroj za svaki dio u $O(1)$ uz pretprocesiranje.</p>
@@ -293,24 +221,6 @@ $$\left(\sum_{i=1}^{n} a^i b^{f(i)} c^{g(i)}\right) \bmod 998244353.$$</p>
         r'''
 <p>Treba $\sum_{i \le (p-1)/2}\lfloor (i^2 + c)/p\rfloor$ — broj cjelobrojnih točaka pod parabolom. Kao za $\sum\lfloor n/i\rfloor$ uz Stern–Brocot/konveksnu ljusku: područje je konveksno, koordinate $O(p)$, pa ljuska ima $O(p^{2/3})$ bridova i zbroj se računa po bridovima.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: ne treba Legendre',
-         r'''
-<p>Umjesto testiranja svakog $x \in [l,r]$ (do $10^{11}$), nabroji ostatke kao kvadrate: $\#\{i \le \frac{p-1}{2} : i^2 \bmod p \in [l, r]\}$. I to je $\sim 5\cdot10^{10}$ — treba pametna suma.</p>
-'''),
-        ('Opažanje 2: pretvori u floor-sumu',
-         r'''
-<p>$[l \le x \bmod p \le r] = \lfloor\frac{x - l}{p}\rfloor - \lfloor\frac{x - r - 1}{p}\rfloor$ (broj višekratnika $p$ u $(x - r - 1, x - l]$). Ostaje $\sum_i \lfloor (i^2 + c)/p \rfloor$ za dvije konstante $c$.</p>
-'''),
-        ('Opažanje 3: točke pod konveksnom krivuljom',
-         r'''
-<p>$\sum_i \lfloor h(i)\rfloor$ za konveksnu (ili konkavnu) $h$ = broj rešetkastih točaka ispod grafa; njihova gornja ovojnica je konveksni poligon s $O(N^{2/3})$ vrhova kad su koordinate $\le N$ (klasična ocjena). Ovojnicu gradi hodanjem po Stern–Brocotovu stablu nagiba (kao „univerzalni” algoritam za $\sum\lfloor (ai+b)/c\rfloor$, ali s testom „je li sljedeći nagib još ispod krivulje” preko $h$).</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Implementiraj generičku funkciju koja za konveksnu $h$ (ovdje $(x^2 + c)/p$, s derivacijom za odabir nagiba) vraća $\sum \lfloor h(i) \rfloor$ u $O(p^{2/3})$, uz <code>__int128</code> za $i^2$. Za $p \le 10^{11}$: $\approx 2\cdot10^7$ koraka.</p>
-'''),
     ],
     'solution': r'''
 <p>Uočimo da je $[l \le (x \bmod p) \le r] = \left\lfloor \frac{x - l}{p} \right\rfloor - \left\lfloor \frac{x - r - 1}{p} \right\rfloor$, te da su $1^2, 2^2, \dots, \left(\frac{p-1}{2}\right)^2$ svi različiti kvadratni ostatci modulo $p$.</p>
@@ -343,20 +253,6 @@ Treba dakle učinkovito računati $\sum \left\lfloor \frac{i^2 + c}{p} \right\rf
 <p>Za male $n$ napiši grubu silu: nabroji jednostavne petlje na mreži $n\times n$, grupiraj po vektoru naznaka, traži par s malim presjekom bridova. Zatim uoči uzorak koji se proteže na sve $n$ (npr. periodično ponavljanje bloka).</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: što naznake vide',
-         r'''
-<p>Naznaka ćelije broji bridove petlje na njezinom rubu. Dvije petlje daju istu tablicu ako oko svake ćelije koriste jednako mnogo bridova — ne nužno iste bridove. Cilj: par petlji s istom „lokalnom statistikom” a gotovo disjunktnim skupom bridova.</p>
-'''),
-        ('Opažanje 2: konstrukcijski zadatak = eksperiment',
-         r'''
-<p>Ovdje nema formule: službeno rješenje je slika. Strategija na natjecanju: brute force za $n = 2, 3, 4$ (petlja = podskup ćelija čija je granica jedna zatvorena krivulja; nabroji podskupove „unutra”), izvuci uzorak, generaliziraj, provjeri programom za sve $n \le 20$.</p>
-'''),
-        ('Provjera',
-         r'''
-<p>Napiši validator: iz matrice 0/1 (unutra/izvan) izračunaj bridove petlje (granica između različitih vrijednosti), provjeri da je granica jedan ciklus bez grananja, izračunaj naznake i presjek bridova dvaju rješenja ($\le 4$).</p>
-'''),
-    ],
     'solution': r'''
 <p>Odgovor je u službenom tutorialu dan slikom (prikaz konstrukcije s dvama rješenjima) koju ovdje ne reproduciramo — pogledajte <a href="https://contest.ucup.ac/download.php?type=attachments&amp;id=1195&amp;r=1">izvorni PDF</a>, stranice 5–6.</p>
 <p>Do konstrukcije se može doći pisanjem grube sile za male $n$ ili jednostavno igranjem rukom.</p>
@@ -383,24 +279,6 @@ Treba dakle učinkovito računati $\sum \left\lfloor \frac{i^2 + c}{p} \right\rf
         r'''
 <p>Brisanje $k_1 \le 6$ vrhova = ažuriranje ranga $k_1$; Woodburyjev identitet daje elemente novog inverza iz starog: $s \to t$ postoji $\iff M_{s,t} \ne \sum_{i,j} M_{s,p_i}(P^{-1})_{i,j}M_{p_j,t}$ gdje $P_{i,j} = M_{p_i,p_j}$. $O(n^3 + qk_1^3 + \sum k_2 \cdot k_1^2)$.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: dostiživost kao (ne)nul element inverza',
-         r'''
-<p>$(I - W)^{-1} = \sum_k W^k$ formalno; $(W^k)_{s,t}$ je zbroj težina šetnji duljine $k$. Zbroj po svim šetnjama je racionalna funkcija težina, nenul-polinom (kao formalni izraz) $\iff$ postoji put; slučajna evaluacija nad velikim poljem (Schwartz–Zippel) pretvara to u test $\ne 0$. Jedna Gaussova inverzija $O(n^3)$ za $n = 500$.</p>
-'''),
-        ('Opažanje 2: brisanje vrhova = ažuriranje niskog ranga',
-         r'''
-<p>Ukloni izlazne bridove vrhova iz $p$: $N' = N + UV$ s $U$ ($n\times k$) selektor stupaca i $V$ ($k\times n$) redovi $W_{p_j,\cdot}$. Woodbury: $(N + UV)^{-1} = M - MU(I_k + VMU)^{-1}VM$.</p>
-'''),
-        ('Opažanje 3: pojednostavljenje međumatrice',
-         r'''
-<p>Iskoristi $NM = I$: $(VMU)_{i,j} = \sum_k (I - N)_{p_i,k}M_{k,p_j} = M_{p_i,p_j} - [i=j]$, pa je $I_k + VMU = P$ s $P_{i,j} = M_{p_i,p_j}$. Isto $(MU)_{s,i} = M_{s,p_i}$ i $(VM)_{j,t} = M_{p_j,t}$ (jer $t \notin p$). Novi element: $M_{s,t} - \sum_{i,j} M_{s,p_i}(P^{-1})_{i,j}M_{p_j,t}$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Predizračun $M$ nad $\mathbb F_q$ ($q$ prost $\approx 10^9$, ili dva modula radi sigurnosti). Po upitu: $P^{-1}$ u $O(k_1^3)$; po paru $(s,t)$: $O(k_1^2)$ (predmnoži $M_{s,p}\cdot P^{-1}$ za isti $s$ ako se ponavlja). Ukupno $O(n^3 + qk_1^3 + k_1^2\sum k_2) \approx 1.25\cdot10^8 + 8.6\cdot10^7 + 1.4\cdot10^8$. Online dekripcija upita prema pseudokodu.</p>
-'''),
     ],
     'solution': r'''
 <p>Neka je $A$ matrica susjedstva grafa. Matrica dostiživosti je nešto poput $I + A + A^2 + \dots = (I - A)^{-1}$ (konvergenciju ovdje ne razmatramo). U rješenju svakom bridu dodijelimo slučajnu težinu (novu težinsku matricu susjedstva označimo $W$), pa izračunamo $N = I - W$ i $M = (I - W)^{-1}$. Vrh $s$ dostiže $t$ ako i samo ako $M_{s,t} \ne 0$.</p>
@@ -437,24 +315,6 @@ $$M_{s,t} \ne \sum M_{s,p_i} P^{-1}_{i,j} M_{p_j,t}.$$</p>
         r'''
 <p>DP nad dualom: stanje $(i, j, k, l)$ gdje su $j, k, l \in \{0, 1\}$ (ili mali) maksimalni sufiksni zbrojevi za tri tipa intervala; prijelaz bira $y_{i+1}$. Alternativa: pohlepno održavanje broja otvorenih punih/parnih/neparnih intervala uz trik „zatvori $k$ i besplatno otvori $k$”.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: samo dvije susjedne pozicije komuniciraju',
-         r'''
-<p>Operacija „s prazninama” pokriva svaku drugu poziciju: puni interval = neparni + parni interval istog raspona. Dakle operacije su intervali u tri „trake”: puna, samo neparni indeksi, samo parni indeksi, s pravilom da puna vrijedi jedan potez a pokriva obje trake — to sparivanje je izvor težine.</p>
-'''),
-        ('Opažanje 2: dualnost daje čist kombinatorni problem',
-         r'''
-<p>Primal: pokriveni multiskup intervala, minimalan broj. Dual: težine $y_i$ s ograničenjem $\sum_{i \in I} y_i \le 1$ za svaki od tri tipa intervala; maksimiziraj $\sum a_i y_i$. Optimum je cjelobrojan (službeno rješenje dokaz ostavlja čitatelju); ograničenje na $\{-1,0,1\}$ jer bi $y_i \lt -1$ mogli podići na $-1$ bez kršenja (zbroj se mijenja za najviše $+1$ tamo gdje je bio $\le 0$).</p>
-'''),
-        ('Redukcija: DP po sufiksnim zbrojevima',
-         r'''
-<p>Uvjet „svaki interval tipa $T$ ima zbroj $\le 1$” $\iff$ maksimalni sufiksni zbroj tipa $T$ na svakom prefiksu je $\le 1$. Sufiksni maksimumi su iz $\{0, 1\}$ nakon ograničavanja (Kadaneov trik: $\max(0, \text{prev} + y_i)$ za punu traku; za parnu/neparnu traku prev je zbroj do $i-2$). Stanje $(i, m_{\text{full}}, m_{\text{odd}}, m_{\text{even}})$ — $O(n)$ stanja, 3 izbora za $y$.</p>
-'''),
-        ('Alternativa: pohlepno',
-         r'''
-<p>Slijeva održavaj $z$ otvorenih punih i $b$ otvorenih intervala s prazninama koji dosežu $i$; ako $z + b \gt a_i$, zatvori $k = z + b - a_i$ od svakog tipa i besplatno otvori $k$ novih od $i$ (netto $-k$) — odgađanje odluke koje se zatvaraju. Rubni slučajevi kad $z \lt k$ ili $b \lt k$. Također $O(n)$, ali delikatnije.</p>
-'''),
     ],
     'solution': r'''
 <p>Zadatak se može riješiti na više načina.</p>
@@ -501,24 +361,6 @@ $$M_{s,t} \ne \sum M_{s,p_i} P^{-1}_{i,j} M_{p_j,t}.$$</p>
 <p>Za fiksni $i$, intervali lijevo od njega imaju udaljenost = dubina u tom stablu relativno prema skupu susjeda $i$ (susjedi 1, njihova djeca 2, …). Simetrično za intervale desno (stablo po $l$). Intervali koji sadrže $i$ imaju udaljenost 1. Zbrojevi po podstablima daju $O(n\log n)$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: intervalni graf i pohlepni skok',
-         r'''
-<p>Intervalni grafovi imaju „pohlepne” najkraće puteve: da bi se od $j$ došlo dalje udesno, najbolje je uvijek preskočiti na susjeda s najvećim $r$. Definiraj $par(j)$ = interval s najvećim $r$ među onima koji sijeku $j$ (i $r \gt r_j$); to je šuma, a udaljenost od $j$ do bilo kojeg $i$ s $r_i \gt r_j$ dobiva se penjanjem po $par$ do prvog pretka koji siječe $i$, plus 1.</p>
-'''),
-        ('Opažanje 2: obrni smjer — zbroj po $j$ za fiksno $i$',
-         r'''
-<p>Za fiksno $i$: skup $S_1$ = intervali koji sijeku $i$ i imaju $r \lt r_i$ (udaljenost 1); $S_2$ = djeca čvorova iz $S_1$ u $par$-stablu koja nisu u $S_1$ (udaljenost 2); itd. Dakle za $j$ lijevo od $i$: $d(i,j) = 1 + (\text{dubina}(j) - \text{dubina}(\text{prvog pretka od } j \text{ koji siječe } i))$. Zbroj po $j$ preko podstablovnih zbrojeva dubina, uz prefiksne zbrojeve po sortiranim $r$.</p>
-'''),
-        ('Opažanje 3: simetrija i sadržavanje',
-         r'''
-<p>Isto napravi po $l$ (zrcali koordinate) za intervale desno od $i$. Intervali koji sadrže $i$ ($l_j \lt l_i$, $r_j \gt r_i$) su susjedi — udaljenost 1; broj takvih preko BIT-a. Ne broji dvaput: podijeli $j$-ove po $r_j \lt r_i$ / $l_j \gt l_i$ / sadržava $i$ (disjunktno jer su krajevi različiti i graf je intervalni).</p>
-'''),
-        ('Složenost',
-         r'''
-<p>Sortiranje + BIT + DP na dva stabla: $O(n\log n)$. Nepovezan graf: obradi svaku komponentu (interval-uniju) zasebno.</p>
-'''),
-    ],
     'solution': r'''
 <p>Bez smanjenja općenitosti $r_1 &lt; r_2 &lt; \dots &lt; r_n$ i graf je povezan (inače odgovor računamo za svaku komponentu zasebno).</p>
 <p>Najprije: kako izračunati udaljenost od intervala $j$ do intervala $i$ ($j &lt; i$)? Iz $j$ pohlepno skačemo na interval koji siječe $j$ i ima najdesniji kraj, dok ne dosegnemo $i$.</p>
@@ -549,24 +391,6 @@ $$M_{s,t} \ne \sum M_{s,p_i} P^{-1}_{i,j} M_{p_j,t}.$$</p>
         r'''
 <p>Uz dvosmjerne bridove težine $x$ koristi Talaskinu formulu (LGV s ciklusima): $\det M \cdot (1-x^2)^k = \sum_{\text{disjunktni putevi}} x^{\#\text{prijeđenih}}(1-x^2)^{\#\text{neposjećenih}}$. Traženi odgovor je vrijednost u $x = 1$ polinoma stupnja $\le 2k$: izračunaj u $2k+1$ točaka $x = 2, \dots, 2k+2$ i interpoliraj.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: LGV i zašto ne radi izravno',
-         r'''
-<p>LGV zbraja po sustavima puteva s predznakom permutacije; u planarnoj DAG mreži s rastućim $a$, $b$ sijeku se svi osim identitetskog rasporeda, pa $\det$ broji disjunktne sustave. Dvosmjerni bridovi uvode cikluse (šetnje mogu oscilirati) i graf više nije DAG: obični LGV ne vrijedi.</p>
-'''),
-        ('Opažanje 2: Talaska — LGV za grafove s ciklusima',
-         r'''
-<p>Za težinske grafove s ciklusima $\det M$ (gdje $M_{ij}$ = zbroj težina svih šetnji, kao formalni red) $=$ (zbroj po kolekcijama nesijekućih puteva i vršno disjunktnih ciklusa) / (zbroj po kolekcijama disjunktnih ciklusa). Ovdje su jedini ciklusi „tamo-vamo” po dvosmjernom bridu, težine $x^2$, na $k$ disjunktnih bridova: nazivnik je $(1-x^2)^{-k}$, a ciklusi u brojniku smiju sjediti samo na neposjećenim bridovima — otud faktor $(1-x^2)^{\#\text{neposjećenih}}$ nakon množenja.</p>
-'''),
-        ('Opažanje 3: uvrsti $x = 1$ tek na kraju',
-         r'''
-<p>Traži se $\sum_{\text{putevi bez loših bridova}} 1$, tj. kolekcije gdje je svaki dvosmjerni brid posjećen (posjet kraja, ne nužno prelazak). Talaskin polinom pri $x = 1$ ubija članove s neposjećenim bridom ($(1-1)^{\gt 0} = 0$) i daje $1^{\#\text{prijeđenih}}$ — točno traženi broj. Ali $1/(1-x^2)$ pri $x = 1$ nije definirano u međukoracima: evaluiraj u $2k+1$ drugih točaka i interpoliraj polinom stupnja $\le 2k$.</p>
-'''),
-        ('Algoritam i složenost',
-         r'''
-<p>Za svaki $x \in \{2..2k+2\}$: DP po mreži za zbroj težina šetnji (dvosmjerni brid: lokalni geometrijski red $1/(1-x^2)$ ugrađen u prijelaz), matrica $l\times l$, determinanta $O(l^3)$, pomnoži s $(1-x^2)^k$. Ukupno $O(k\,(nm\,l + l^3))$, tj. oko $O(n^3 k)$ prema službenom.</p>
-'''),
     ],
     'solution': r'''
 <p>Bez dvosmjernih bridova zadatak se rješava LGV-lemom: neka je $M_{i,j}$ broj puteva od $(1, a_i)$ do $(n, b_j)$; odgovor je determinanta te matrice.</p>
@@ -601,24 +425,6 @@ i da je $\sum x_i c_i$ najveći mogući.</p>
 <p>Znamenkasti DP po bitovima od najvišeg: odlučuj bit $b$ svakog $x_i$; preostali volumen u svakoj dimenziji, izražen u jedinicama $2^b$, ostaje malen (ako je $\gt 15$, ne može se popuniti nižim bitovima). Uz zamjenske argumente (u optimumu se pri jednom bitu koristi $\le 5$ različitih maski) granica pada na $\approx 9$, stanje $\le 10^4$.</p>
 ''',
     ],
-    'coach': [
-        ('Opažanje 1: ILP je mali po dimenziji, velik po volumenu',
-         r'''
-<p>Nepoznanica je $15$ (za $k=4$), ograničenja $4$, ali $a_j \le 10^9$. Rješenje LP relaksacije + zaokruživanje nije garantirano; treba egzaktnu strukturu: bitovi od $x_i$.</p>
-'''),
-        ('Opažanje 2: bit-po-bit s ograničenim prijenosom',
-         r'''
-<p>Zapiši $x_i = \sum_b x_{i,b}2^b$. Zbroj po dimenziji $j$: $\sum_b 2^b \sum_{i \ni j} x_{i,b} = a_j$. Obrađuj bitove od najvišeg: nakon odluke bitova $\ge b$, preostali $rem_j = a_j - \sum_{b' \ge b} 2^{b'}(\cdots)$ mora biti nenegativan i ostvariv s bitovima $\lt b$: najviše $8$ maski sadrži $j$, svaka doprinosi $\le 2^b - 1$, pa $rem_j \lt 8\cdot 2^b$; službeno rješenje reže pri $rem_j/2^b \gt 15$. Stanje: vektor od 4 malih brojeva.</p>
-'''),
-        ('Opažanje 3: zamjenski argument smanjuje stanja',
-         r'''
-<p>Ako su na istom bitu odabrane maske $S$ i $T$, možemo ih zamijeniti s $S\cap T$ i $S \cup T$ (isti zbroj po dimenzijama) — jedno od toga ne pogoršava cilj, pa optimum bira maske koje čine lanac; lanac u $\{0,1\}^4$ ima $\le 5$ članova (uključujući razmatranje parova), što spušta granicu $rem_j/2^b$ na $9$, dovoljno za $O(\log W \cdot 10^4 \cdot 15)$ po testu.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>DP od najvišeg bita ($\approx 30$): stanje $(r_0..r_3)$, $r_j \le 9$; prijelaz: za svaku masku odluči $x_{i,b} \in \{0,1\}$ (ili $\le$ granice) — enumeracija lanaca maski; nova stanja $2(r_j) + \text{bit}(a_j, b) - \#\{i \ni j : x_{i,b}=1\}$. Cilj: $\max \sum c_i x_i$ akumulirano s $2^b$. Odgovor u stanju $(0,0,0,0)$ nakon bita $0$.</p>
-'''),
-    ],
     'solution': r'''
 <p>Zadatak se može riješiti linearnim programiranjem pa nabrajanjem zaokruživanja, kopiranjem ILP-rješavača ili heuristikama — ali to nije zamišljeno rješenje.</p>
 <p>Zamišljeno rješenje je <b>znamenkasti DP</b>. Zadatak je u biti četverodimenzionalna naprtnjača; izravno rješavanje bilo bi barem $O(W^4)$, što je neprihvatljivo.</p>
@@ -648,24 +454,6 @@ i da je $\sum x_i c_i$ najveći mogući.</p>
         r'''
 <p>Iz jednadžbe za $i = M_1 \approx n/2$: $x = M_1 t + c$, $t \le p/M_1$. Uvrsti u drugu jednadžbu i biraj $a_{M_2}$ tako da $k_1 = a_{M_2}M_1 \bmod p$ bude malen ($O(p/n)$); onda je kvocijent $q = \lfloor (k_1 t + k_2)/p \rfloor = O(p/n^2) \le 10^6$ — nabroji $q$ i riješi linearnu kongruenciju mod $M$ za $t$. Alternativa: svedi na zadatak C (LWE).</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: izvuci izlaz generatora',
-         r'''
-<p>Postupak je Fisher–Yates unaprijed: $perm[i] \leftrightarrow perm[\mathrm{rand}_i \bmod i + 1]$. Obrni petlju od $i = n$ prema $1$: pozicija na kojoj se nalazi $i$ (ili trag zamjene) daje $\mathrm{rand}_i \bmod i$. Tako iz $O(n)$ znamo „malo bitova” svakog izlaza.</p>
-'''),
-        ('Opažanje 2: LCG je afin u sjemenu',
-         r'''
-<p>$x_i = a x_{i-1} + b$ daje $x_i = a^i seed + b\frac{a^i - 1}{a - 1} \pmod p$: svaka jednadžba je $((\alpha_i\,seed + \beta_i)\bmod p) \bmod i = r_i$. Jedna jednadžba s velikim $i$ ostavlja $\approx p/i \approx 10^{11}$ kandidata — previše za brute force, ali pretraživanje u dvije razine spašava.</p>
-'''),
-        ('Opažanje 3: dvije jednadžbe, mali kvocijent',
-         r'''
-<p>Parametriziraj $x = M_1 t + c$ ($t \lt p/M_1$). Druga jednadžba: $((k_1 t + k_2) \bmod p) \bmod M = r_M$. Ako izaberemo $M_2$ tako da je $k_1 = \alpha_{M_2} M_1 \bmod p$ malen ($\approx p/n$ — među $n/2$ kandidata $M_2$ očekujemo takav), onda $k_1 t + k_2 \lt p^2/n^2 \cdot O(1)$, pa je „kvocijent” $q \lt O(p/n^2) \approx 10^6$. Za svaki $q$: $(k_1 t + k_2 - qp) \equiv r_M \pmod M$ — linearna kongruencija u $t$ na intervalu duljine $p/k_1 \approx n$, ima $O(n/M) = O(1)$ rješenja.</p>
-'''),
-        ('Algoritam',
-         r'''
-<p>Izračunaj $\alpha_i, \beta_i$ ($O(n)$), $r_i$ obrtanjem permutacije, izaberi $M_1 = n/2$ i $M_2$ s najmanjim $k_1$; za $q = 0..O(p/n^2)$ riješi kongruenciju (inverz $k_1$ mod $M$ ako je $\gcd = 1$, inače proširena verzija), za svako $t$ rekonstruiraj $seed$ i provjeri na nekoliko drugih jednadžbi. $O(p/n^2 + n)$ s <code>__int128</code>.</p>
-'''),
     ],
     'solution': r'''
 <h3>Prvo rješenje</h3>
@@ -702,28 +490,6 @@ $$\frac{a_i}{1000} \times x - k_i \equiv \frac{c_i - b_i}{1000} \pmod p,$$
         r'''
 <p>Broj stabala s dubinom($x$) $= d$: put do korijena isprepliće $p$ „lijevih” i $q$ „desnih” predaka, $p+q = d-1$; zbroj po pozicijama daje $k$-tu konvoluciju Catalanovih brojeva (zatvoreni oblik), pa $\sum_{p+q=d-1}\binom{p+q}{p}L_pR_q$ — konvolucija. Broj stabala s podstablom($x$) veličine $s$: $\sum_{p+q=s-1}C_pC_q\cdot C_{n-s}$ (sažmi podstablo u list; „$k$-ti vrh je list” daje $C_{n-1}$ neovisno o $k$). Sve u $O(n\log n)$ NTT-om.</p>
 ''',
-    ],
-    'coach': [
-        ('Opažanje 1: prevedi na kartezijeva stabla',
-         r'''
-<p>Indeks minimuma svakog intervala određuje rekurzivno korijen i podstabla — to je kartezijevo stablo; obrat isto. Klase ekvivalencije = binarna stabla s in-order $1..n$: $C_n$ komada, svako ostvarivo permutacijom (npr. dodjela vrijednosti po BFS-u/dubini).</p>
-'''),
-        ('Opažanje 2: što $p_x = y$ zahtijeva od stabla',
-         r'''
-<p>$x$ mora biti veći od svih predaka (ima ih dubina$-1$) i manji od svih potomaka (ima ih $|sub(x)|-1$); uz $p_x = y$ točno je $y - 1$ manjih i $n - y$ većih vrijednosti. Uvjet: dubina $\le y$ i $|sub(x)| \le n + 1 - y$ — i dovoljno je (ostale vrijednosti rasporedi slobodno). Kršenja se isključuju (preci + potomci + $x$ bi prešli $n$), pa je odgovor $C_n - \#\{\text{dubina} \gt y\} - \#\{|sub| \gt n+1-y\}$.</p>
-'''),
-        ('Opažanje 3: brojanje po dubini',
-         r'''
-<p>Preci od $x$ dijele se na lijeve ($l_1 \lt \dots \lt l_p \lt x$) i desne; segmenti između uzastopnih lijevih predaka nezavisno tvore stabla ($C_{\text{duljina}}$), isprepletanje $\binom{p+q}{p}$. $L_p = \sum_{l} \prod C_{l_i - l_{i-1} - 1}$ = koeficijent u $C(z)^{p}$ pomaknut — $p$-struka konvolucija Catalana ima zatvoren oblik $\frac{p}{2m+p}\binom{2m+p}{m}$-tipa (izvedi iz Lagrangeove inverzije). Onda konvolucija $L$ i $R$ s binomnim faktorom (EGF-stil) daje sve dubine odjednom.</p>
-'''),
-        ('Opažanje 4: brojanje po veličini podstabla',
-         r'''
-<p>Sažmi $sub(x)$ u jedan list: broj stabala s $n - s + 1$ vrhova u kojima je zadani vrh list je $C_{n-s}$ (bijekcija, neovisno o poziciji). Unutar podstabla: lijevo $p$, desno $q$ vrhova, $p + q = s - 1$, $C_pC_q$. Sve veličine: konvolucija Catalana sa sobom, puta $C_{n-s}$.</p>
-'''),
-        ('Složenost',
-         r'''
-<p>Nekoliko NTT konvolucija duljine $n$ mod $998244353$ — $O(n\log n)$; sufiksni zbrojevi za „$\gt y$”.</p>
-'''),
     ],
     'solution': r'''
 <p>Dvije permutacije ekvivalentne su ako i samo ako su im kartezijeva stabla jednaka. Ako nijedan element nije fiksiran, odgovor je jednostavno $C_n = \frac{1}{n+1} \binom{2n}{n}$, jer za svako binarno stablo s $n$ vrhova postoji barem jedna permutacija.</p>

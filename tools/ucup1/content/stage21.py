@@ -32,20 +32,6 @@ PROBLEMS = [
 ''', r'''
 <p>Po jednom segmentnom stablu za svaku boju: na poziciji $j$ drži $f(j)$ pomnoženo s $2^{(\text{broj već obrađenih segmenata suprotne boje koji ne sijeku } j)}$. Obrada $i$: zbroj prefiksa $[0, p_i]$ u stablu boje $1 - c_i$ ($p_i$ = broj segmenata s $r \lt l_i$), zatim taj prefiks pomnoži s $2$, pa upiši $f(i)$ u stablo boje $c_i$.</p>
 '''],
-    'coach': [
-        (r'''Kako opisati dopušten podskup tako da se uvjet „preklapajući imaju istu boju” lako provjerava redom?''', r'''
-<p>Poredajmo segmente po desnom kraju $r$ (ties po bilo čemu) i gledajmo odabrane u tom redoslijedu. Dva segmenta $j \lt i$ (po $r$) se ne preklapaju točno kad je $r_j \lt l_i$. Uvjet zadatka kaže: za svaka dva odabrana segmenta različite boje mora biti $r_j \lt l_i$. Podijelimo odabrani niz na maksimalne blokove iste boje; segment $i$ smije se dodati ako je $l_i \gt r_j$ za svaki odabrani $j$ suprotne boje, a kako su $r$ sortirani, dovoljno je provjeriti <em>posljednji</em> takav $j$ – on ima najveći $r$ među njima.</p>
-'''),
-        (r'''Kako definirati stanje DP-a da se broj načina ne broji višestruko?''', r'''
-<p>$f(i)$ = broj dopuštenih odabira čiji je posljednji segment (po $r$) točno $i$; odgovor je $1 + \sum_i f(i)$ (prazan skup). Za odabir s posljednjim $i$ boje $c$ neka je $j$ posljednji odabrani segment boje $1-c$ ($j = 0$ ako ga nema). Segmenti poslije $j$ u odabiru su svi boje $c$ i svi moraju imati $l \gt r_j$; obrnuto, svaki podskup segmenata boje $c$ s indeksom u $(j, i)$ i $l \gt r_j$, zajedno s $i$, daje dopušten odabir (dva segmenta iste boje smiju se preklapati). Zato $$f(i) = \sum_{j:\, c_j \ne c_i,\ r_j \lt l_i} f(j) \cdot 2^{\,m(j, i)},\qquad m(j,i) = \#\{t \in (j, i): c_t = c_i,\ l_t \gt r_j\},$$ uz $f(0) = 1$. Svaki odabir se broji točno jednom jer je par $(i, j)$ njime jednoznačno određen.</p>
-'''),
-        (r'''Kako prijelaz sa faktorima $2^{m(j,i)}$ učiniti brzim?''', r'''
-<p>Ključ je da $2^{m(j,i)}$ raste inkrementalno: kad obradimo novi segment $t$ boje $c$, faktor za sve $j$ suprotne boje s $r_j \lt l_t$ udvostručuje se. Zato stablo boje $x$ drži na poziciji $j$ vrijednost $f(j) \cdot 2^{(\text{broj obrađenih segmenata boje } 1-x \text{ koji ne sijeku } j)}$. Kad obrađujemo $i$ boje $c_i$: (1) $f(i) = $ zbroj prefiksa $[0, p_i]$ stabla boje $1 - c_i$, gdje su pozicije $1..p_i$ točno segmenti s $r \lt l_i$ (sortirani po $r$, pa <code>lower_bound</code>); (2) pomnoži taj isti prefiks s $2$ – segment $i$ je „slobodan” za sve te $j$; (3) upiši $f(i)$ na poziciju $i$ stabla boje $c_i$. Faktor koji stoji uz $f(j)$ u trenutku upita točno je $2^{m(j,i)}$, jer su udvostručenja primijenili upravo segmenti $t \in (j, i)$ boje $c_i$ s $l_t \gt r_j$.</p>
-'''),
-        (r'''Koja svojstva segmentnog stabla trebaju i kolika je složenost?''', r'''
-<p>Zbroj na prefiksu, množenje prefiksa konstantom $2$ (lijeno, množenje se lijepo kompozira) i postavljanje vrijednosti u točki – standardno lijeno segmentno stablo s $O(\log n)$ po operaciji. Sortiranje i $n$ obrada daju $O(n \log n)$ po testu; zbroj $n$ je $5 \cdot 10^5$, vremensko ograničenje $4$ s je vrlo komotno.</p>
-'''),
-    ],
     'tips': [r'''<strong>„Posljednji element suprotne vrste”</strong> je čest DP parametar kod uvjeta oblika „elementi različitih klasa ne smiju se dodirivati”; sve između posljednjeg prijelaza i trenutnog elementa tada je slobodno ili zabranjeno po jednostavnom pravilu.''',
              r'''Faktore oblika $2^{\text{broj nečega između}}$ ne računaj za svaki par – održavaj ih inkrementalno lijenim množenjem prefiksa u segmentnom stablu.''',
              r'''Za intervale sortirane po $r$, uvjet „ne siječe $i$” za ranije segmente je prefiks ($r_j \lt l_i$): to je razlog zašto svi upiti i ažuriranja padaju na prefikse i zašto <code>lower_bound</code> daje granicu.'''],
@@ -98,23 +84,6 @@ PROBLEMS = [
 ''', r'''
 <p>Za par $(L,R)$ srednje točke ograničavaju samo $y$-raspon kvadrata: ako je neka srednja točka po $y$ između $y_L$ i $y_R$, par ne doprinosi; inače kvadrat mora ostati unutar $(Y_p, Y_q)$ – najbližih srednjih $y$ ispod i iznad. Broj položaja 1D prozora duljine $d$ je „trapezna” po dijelovima linearna funkcija od $d$; umnožak po $x$ i $y$ puta $d^2$ je po dijelovima polinom stupnja $4$, zbroji ga Faulhaberovim formulama u $O(1)$. Parove obradi za fiksni $L$ po padajućem $x_R$ uz dvostruko povezanu listu točaka po $y$.</p>
 '''],
-    'coach': [
-        (r'''Kako se uvjet „kvadrat ne sadrži nijednu zabranjenu točku” pretvara u zbroj koji se može grupirati?''', r'''
-<p>Za fiksni kvadrat $Q$ neka je $I(Q)$ skup zabranjenih točaka strogo unutra. Tada je $[I(Q) = \emptyset] = \sum_{S \subseteq I(Q)} (-1)^{|S|}$ (prazan skup daje $1$, neprazan daje $0$). Zamjenom redoslijeda sumiranja: $$\text{odgovor} = \sum_{Q} d(Q)^2 [I(Q)=\emptyset] = \sum_{S} (-1)^{|S|} f(S),\quad f(S) = \sum_{Q \supset S} d(Q)^2.$$ Za $S = \emptyset$ dobivamo zbroj po svim kvadratima; za $|S| = 1$ po kvadratima koji strogo sadrže tu točku. Problem je eksponencijalan broj $S$.</p>
-'''),
-        (r'''Zašto se svi podskupovi s istim krajnjim točkama $L, R$ po $x$ mogu sažeti u jedan član?''', r'''
-<p>Poredajmo točke po $(x, \text{indeks})$ tako da su svi „rangovi” različiti. Svaki $S$ s $|S| \ge 2$ ima jedinstvenu točku najmanjeg ranga $L$ i najvećeg ranga $R$, a ostale točke iz $S$ – srednje, s rangom između – proizvoljan su podskup $M$ srednjih točaka. Za fiksni kvadrat $Q \supset \{L, R\}$ zbroj predznaka po svim $S$ s tim krajevima koji su u $Q$ je $\sum_{M \subseteq \text{mid}(Q)} (-1)^{2 + |M|} = [\text{mid}(Q) = \emptyset]$, gdje je $\text{mid}(Q)$ skup srednjih točaka strogo unutar $Q$. Dakle $$\text{odgovor} = \sum_Q d^2 \;-\; \sum_L f(\{L\}) \;+\; \sum_{L \lt R}\ \sum_{Q \supset \{L,R\},\ \text{mid}(Q)=\emptyset} d(Q)^2 .$$ Ostalo je $O(k^2)$ parova.</p>
-'''),
-        (r'''Kad kvadrat strogo sadrži $L$ i $R$, što točno znači „ne sadrži nijednu srednju točku”?''', r'''
-<p>Srednja točka $p$ ima $x_L \le x_p \le x_R$, pa je po $x$ automatski strogo unutar (kvadrat strogo sadrži $x_L$ i $x_R$). Dakle $p$ je unutra točno kad je $y_p$ strogo unutar $y$-raspona kvadrata. Neka je $[y_{lo}, y_{hi}]$ raspon $y$-koordinata $L$ i $R$. Ako neka srednja točka ima $y_p \in [y_{lo}, y_{hi}]$, svaki kvadrat koji sadrži $L, R$ sadrži i $p$ – par ne doprinosi. Inače neka je $Y_p$ najveći srednji $y$ manji od $y_{lo}$ (ili $0$) i $Y_q$ najmanji veći od $y_{hi}$ (ili $m$): kvadrat s $y$-prozorom $[y, y+d]$ ne sadrži srednje točke točno kad $y \ge Y_p$ i $y + d \le Y_q$. Uvjet je dakle: $x$-prozor strogo sadrži $[x_L, x_R]$ unutar $[0, n]$, $y$-prozor strogo sadrži $[y_{lo}, y_{hi}]$ unutar $[Y_p, Y_q]$.</p>
-'''),
-        (r'''Kako za fiksni par zbrojiti $d^2$ po svim takvim kvadratima u $O(1)$?''', r'''
-<p>Broj položaja 1D prozora duljine $d$ unutar $[A, B]$ koji strogo sadrži $[a, b]$ je $\tau(d) = \max\big(0, \min(a-1, B-d) - \max(A, b-d+1) + 1\big)$: kao funkcija od $d$ to je nula za $d \le b - a + 1$, zatim raste s nagibom $1$, onda je konstantna, pa pada s nagibom $-1$ do nule kod $d = B - A$ – najviše tri linearna dijela. Za par tražimo $\sum_d d^2 \tau_x(d)\tau_y(d)$; na presjeku dijelova umnožak je polinom stupnja $\le 4$ u $d$, pa ga zbrajamo formulama za $\sum d^2, \sum d^3, \sum d^4$ (Faulhaber) modulo $998244353$. Najviše $9$ presjeka po paru.</p>
-'''),
-        (r'''Kako obići sve parove i za svaki brzo znati $Y_p$, $Y_q$ i je li neka srednja točka po $y$ između?''', r'''
-<p>Za fiksni $L$ (rang $\ell$) stavimo sve točke ranga $\ge \ell$ u dvostruko povezanu listu sortiranu po $(y, \text{indeks})$. Obrađujemo $R$ po padajućem rangu: u tom trenutku lista sadrži točno rangove $\ell..r$, dakle $L$, $R$ i sve srednje. Par je valjan točno kad su $L$ i $R$ susjedi u listi; tada su $Y_p$ i $Y_q$ prethodnik nižeg i sljedbenik višeg od njih. Nakon obrade $R$ ga izbacimo iz liste u $O(1)$. Po $L$ je to $O(k)$, ukupno $O(k^2)$ s malom konstantom – za $k = 5000$ oko $1.25 \cdot 10^7$ parova.</p>
-'''),
-    ],
     'tips': [r'''<strong>Uključivanje-isključivanje + grupiranje po krajnjim točkama.</strong> Kad su podskupovi „intervalno” određeni (krajevi po jednoj koordinati), predznaci srednjih elemenata se pokrate i ostane samo uvjet praznine – tehnika se pojavljuje u mnogim zadacima brojanja pravokutnika bez točaka.''',
              r'''Broj položaja prozora duljine $d$ je po dijelovima linearan u $d$; umnošci takvih funkcija s polinomom zbrajaju se Faulhaberovim formulama – nema potrebe za petljom po $d$ kad je $d$ do $10^9$.''',
              r'''Jednake koordinate razbij indeksom prije bilo kakvog „min/max” grupiranja; inače isti podskup dobiva više ili nula reprezentanata i predznaci se ne pokrate.''',
@@ -164,20 +133,6 @@ PROBLEMS = [
 ''', r'''
 <p>Pomiči desni kraj $r$ i drži $d(l)$ za sve $l \le r$ u segmentnom stablu: prijelaz na $r+1$ dodaje $+1$ na $[1, r]$ i, za svaki brid $(u, r+1)$ s $u \lt r+1$, $-1$ na $[1, u]$. Odgovor uvećaj za broj minimuma ako je minimum $0$.</p>
 '''],
-    'coach': [
-        (r'''Što povezanost induciranog podgrafa stabla govori o broju bridova unutar intervala?''', r'''
-<p>Podgraf stabla induciran skupom vrhova nema ciklusa, dakle je šuma; šuma s $V$ vrhova i $E$ bridova ima točno $V - E$ komponenata. Za $[l, r]$ je $V = r - l + 1$, pa je podgraf povezan točno kada $E = e(l, r) = r - l$. Time se „povezanost” (svojstvo koje se teško održava) zamjenjuje čistim brojanjem bridova.</p>
-'''),
-        (r'''Kako iskoristiti da je $e(l, r) \le r - l$ uvijek?''', r'''
-<p>Definirajmo deficit $d(l) = (r - l) - e(l, r) \ge 0$ za fiksni $r$ – broj komponenata minus $1$. Tražimo broj $l \le r$ s $d(l) = 0$; kako je $d \ge 0$, to je broj minimuma u segmentnom stablu ako je minimum jednak $0$. Segmentno stablo s operacijom „dodaj na interval” i podacima (minimum, broj minimuma) to daje u $O(\log n)$.</p>
-'''),
-        (r'''Kako se $d(l)$ mijenja kad desni kraj poraste s $r$ na $r + 1$?''', r'''
-<p>Za sve $l \le r$ član $r - l$ raste za $1$: dodaj $+1$ na $[1, r]$. Novi bridovi unutar intervala su oni koji spajaju $r + 1$ s nekim $u \lt r + 1$; brid $(u, r+1)$ pripada $[l, r+1]$ točno za $l \le u$, pa oduzimamo $1$ na $[1, u]$. Za $l = r + 1$ vrijednost ostaje $0$ (jedan vrh, povezan). Ukupno se svaki brid obradi jednom, dakle $O(n)$ operacija na stablu.</p>
-'''),
-        (r'''Kako izbjeći da se u broj nula umiješaju pozicije $l \gt r$ koje još nisu „aktivne”?''', r'''
-<p>Sve pozicije počinju s $0$ i pozicije $l \gt r$ nikad nisu dirane, pa imaju $d = 0$. Ili se stablo gradi samo nad $[1, r]$ (upit na prefiksu), ili se od ukupnog broja nula oduzme $n - r$. Alternativno se pozicije inicijaliziraju velikim brojem i „aktiviraju” na $0$ kad $r$ stigne do njih.</p>
-'''),
-    ],
     'tips': [r'''<strong>Komponente = vrhovi − bridovi</strong> u šumi. Kad god je struktura stablo ili šuma, povezanost podskupa svodi se na brojanje bridova unutar podskupa.''',
              r'''Uzorak „sweep po desnom kraju + segmentno stablo s (min, broj minimuma) i lijenim dodavanjem” rješava mnoge zadatke oblika „prebroji intervale s nekim svojstvom” kad je svojstvo izraženo brojačem koji se mijenja na prefiksima.''',
              r'''Kad je veličina koju brojiš uvijek $\ge 0$ (ili uvijek $\le 0$), broj „točno nula” je broj minimuma (maksimuma) uz provjeru vrijednosti – ne treba posebna struktura za brojanje nula.'''],
@@ -238,23 +193,6 @@ PROBLEMS = [
 ''', r'''
 <p>Pozicija $i$ „umire” u prvom trenutku kad $\mathrm{env}(i) \lt \text{init}_i$ i od tada $b_i = \mathrm{env}(i)$ zauvijek. Trenutke smrti izračunaj offline paralelnim binarnim pretraživanjem (na svakoj razini donja ovojnica pravaca iz intervala vremena, upiti rastućim pokazivačem). Online segmentno stablo čuva zbroj init po živima te broj, zbroj indeksa i zbroj $\mathrm{env}$ po mrtvima, uz lijenu dodjelu pravca.</p>
 '''],
-    'coach': [
-        (r'''Kako se operacija „$a_i \mathrel{+}= i$ za sve $i$” može učiniti trivijalnom?''', r'''
-<p>Zapišimo $a_i = b_i + \mathrm{cnt}\cdot i$, gdje je $\mathrm{cnt}$ broj dosad primijenjenih operacija tipa 2. Tip 2 postaje $\mathrm{cnt} \mathrel{+}= 1$ bez promjene $b$. Upit tipa 3 postaje $\sum_{i=l}^r b_i + \mathrm{cnt}\cdot\frac{(l+r)(r-l+1)}{2}$. Cijena: tip 1, $a_i = \min(a_i, v)$, u novoj varijabli glasi $b_i = \min(b_i, v - \mathrm{cnt}\cdot i)$ – oduzimamo <em>pravac</em> $\ell(i) = v - c\, i$ s $c = \mathrm{cnt}$ u trenutku upita.</p>
-'''),
-        (r'''Kako izgleda skup pravaca koji su dosad primijenjeni i zašto je to važno?''', r'''
-<p>Nakon niza operacija $b_i = \min\big(\text{init}_i, \min_j \ell_j(i)\big) = \min(\text{init}_i, \mathrm{env}(i))$, gdje je $\mathrm{env}$ donja ovojnica svih dosadašnjih pravaca. Nagibi $-c_j$ su nerastući u vremenu (svaki novi pravac je barem toliko strm kao prethodni). Donja ovojnica pravaca s padajućim nagibima, gledana po rastućem $i$, prelazi s manje strmih na strmije: najnoviji pravac je minimum na sufiksu $[p, n]$ (možda praznom). Zato ovojnicu držimo kao <em>stog</em> pravaca s početnim pozicijama; novi pravac izbaci s vrha sve pravce čiji je početak $\ge p$ i sam uđe s početkom $p$ (sjecište s novim vrhom, cjelobrojno zaokruženo). Dodavanje pravca postaje „na $[p, n]$ dodijeli $\mathrm{env}(i) = v - c\, i$”.</p>
-'''),
-        (r'''Zbog čega je $\min(\text{init}_i, \mathrm{env}(i))$ problem i kako ga zaobići pojmom „smrti” pozicije?''', r'''
-<p>Segmentno stablo lako održava zbroj aritmetičkog niza na intervalu, ali ne i zbroj $\min$ dviju različitih stvari. Uočimo da $\mathrm{env}(i)$ s vremenom samo pada, a $\text{init}_i$ je konstanta: postoji prvi trenutak $T_i$ (indeks operacije tipa 1) nakon kojeg je $\mathrm{env}(i) \lt \text{init}_i$ – od tada zauvijek $b_i = \mathrm{env}(i)$, a prije toga $b_i = \text{init}_i$. Ako znamo sve $T_i$ unaprijed, stablo čuva po čvoru: zbroj $\text{init}$ po živim pozicijama, broj mrtvih, zbroj indeksa mrtvih i zbroj $\mathrm{env}$ po mrtvima; lijena dodjela pravca $A + B\,i$ na čvor daje $\sum_{\text{mrtvi}} \mathrm{env} = A\cdot\#\text{mrtvih} + B\cdot\sum\text{indeksa}$. „Ubijanje” pozicije je točkasto ažuriranje.</p>
-'''),
-        (r'''Kako izračunati sve trenutke smrti $T_i$ offline?''', r'''
-<p>Za fiksni $i$ predikat „nakon prvih $t$ pravaca vrijedi $\mathrm{env}_t(i) \lt \text{init}_i$” je monoton u $t$ – binarno pretraživanje. Za sve $i$ odjednom koristimo paralelno binarno pretraživanje: rekurzija nad intervalom vremena $[lo, hi]$ i skupom pozicija $I$ (sortiranim po $i$); izgradimo donju ovojnicu pravaca $lo..mid$ (dodaju se u redoslijedu nerastućeg nagiba – klasična konstrukcija sa stogom i provjerom sjecišta u <code>__int128</code>), zatim za $i \in I$ rastućim redom pomičemo pokazivač po ovojnici (za veće $i$ pobjeđuju strmiji pravci) i dijelimo $I$ na one koji su mrtvi do $mid$ (idu u $[lo, mid]$) i ostale ($[mid+1, hi]$). Svaka razina obradi svaki pravac i svaku poziciju jednom, ukupno $O((n + K)\log K)$ gdje je $K$ broj upita tipa 1; $T_i = K$ znači „nikad”.</p>
-'''),
-        (r'''Kako se sve slaže u online obradu upita?''', r'''
-<p>Prolazimo upite redom. Tip 2: $\mathrm{cnt} \mathrel{+}= 1$. Tip 1 (indeks $s$): izračunaj početak $p$ pravca na stogu ovojnice (izbacujući nadvladane pravce), dodijeli $v - c\, i$ na $[p, n]$ (ako $p \le n$), zatim ubij sve pozicije s $T_i = s$ (list preuzima svoj trenutačni pravac). Tip 3: zbroj (živi $\text{init}$ + mrtvi $\mathrm{env}$) na $[l, r]$ plus $\mathrm{cnt}\cdot\sum i$. Sve u $O(\log n)$ po operaciji.</p>
-'''),
-    ],
     'tips': [r'''<strong>Odvoji „globalni” dio.</strong> Operacije oblika „svima dodaj $g(i)$” gotovo uvijek se izvlače u globalni brojač, a druge operacije se preformuliraju u novoj koordinati – ovdje $\min$ s konstantom postaje $\min$ s pravcem.''',
              r'''Kad nagibi pravaca dolaze monotono, donja ovojnica je stog i svaki novi pravac djeluje na sufiks – to je „Li Chao bez Li Chaoa” i daje jednostavne range-assign operacije.''',
              r'''Ako se stanje svake pozicije mijenja monotono (prvo faza A pa trajno faza B), trenutak prelaska izračunaj offline paralelnim binarnim pretraživanjem; online dio tada održava samo zbrojeve po fazama.''',
@@ -310,20 +248,6 @@ PROBLEMS = [
 ''', r'''
 <p>Kad se $b$ i $c$ pomaknu za jedno mjesto u pozitivnom smjeru, optimalni $a$ se također pomiče samo u pozitivnom smjeru. Jedan pokazivač za $a$ koji nikad ne ide natrag daje $O(n)$ ukupno. Računaj s dvostrukim površinama u cijelim brojevima (<code>__int128</code>).</p>
 '''],
-    'coach': [
-        (r'''Kako rastaviti površinu $Q$ na dio koji ne ovisi o $a$ i dio koji ovisi?''', r'''
-<p>$Q$ je omeđen lancem od $k$ bridova $b = p_i, p_{i+1}, \dots, p_{i+k} = c$ te dužinama $ca$ i $ab$. Po formuli pertle (shoelace) dvostruka površina je $\sum_{j=i}^{i+k-1} (p_j \times p_{j+1}) + (c \times a) + (a \times b)$. Prvi zbroj je zbroj po lancu i računa se prefiksnim sumama vektorskih produkata (nad udvostručenim nizom vrhova, da se izbjegne omatanje indeksa); drugi dio je dvostruka orijentirana površina trokuta $b, c, a$, koji je za $a$ na lancu $c \to b$ pozitivno orijentiran. Sve je u cijelim brojevima.</p>
-'''),
-        (r'''Zašto je za fiksne $b, c$ funkcija $a \mapsto \mathrm{area}(abc)$ unimodalna duž lanca $c, c+1, \dots, b$?''', r'''
-<p>Površina trokuta $abc$ proporcionalna je udaljenosti $a$ od pravca $bc$. Vrhovi konveksnog poligona između $c$ i $b$ leže na istoj strani pravca $bc$, a udaljenost od pravca je konkavna funkcija duž konveksnog lanca: gledajući projekciju na smjer okomit na $bc$, lanac se prvo udaljava, pa (nakon vrha gdje je tangenta paralelna s $bc$) približava. Zato je niz udaljenosti najprije nerastući pa nepadajući u obrnutom smjeru – točnije, ne raste nakon što jednom počne padati, pa se maksimum nalazi pomicanjem dok sljedeći vrh nije strogo lošiji (uz kolinearne vrhove dopuštamo pomak i pri jednakosti).</p>
-'''),
-        (r'''Zašto se optimalni $a$ pomiče monotono kad se par $(b, c)$ pomiče u pozitivnom smjeru?''', r'''
-<p>Kad $b$ i $c$ prijeđu u $p_{i+1}$, $p_{i+k+1}$, pravac $bc$ se zarotira u pozitivnom smjeru (bridovi konveksnog poligona imaju monotono rastuće kutove smjera, a tetive $p_i p_{i+k}$ također). Vrh najudaljeniji od pravca zadanog smjera je vrh na kojem je tangenta paralelna tom smjeru, a on se po konveksnom poligonu pomiče u istom (pozitivnom) smjeru kako se kut rotira. Zato pokazivač $a$ nikad ne treba vraćati; treba samo osigurati $a \ne c$ i $a \ne b$, tj. držati ga u otvorenom lancu $(c, b)$.</p>
-'''),
-        (r'''Kako izbjeći greške pomičnog zareza uz koordinate do $10^9$?''', r'''
-<p>Dvostruka površina je cijeli broj. Vektorski produkt dviju koordinata je do $2 \cdot 10^{18}$, a zbroj po lancu do $n$ takvih članova prelazi 64 bita, pa koristimo <code>__int128</code> za prefiksne sume i trokute. Rezultat je polovina cijelog broja: ispišemo cjelobrojni dio i <code>.5</code> ili <code>.0</code> – točno, bez gubitka preciznosti.</p>
-'''),
-    ],
     'tips': [r'''<strong>Rotirajući pokazivači.</strong> Na konveksnom poligonu „najudaljeniji vrh od pravca” pomiče se monotono kad se pravac monotono rotira – to je isti princip kao kod rotating calipers za najdalji par.''',
              r'''Kod zbrojeva po lancu vrhova uvijek koristi udvostručeni niz ($p_{i+n} = p_i$) s prefiksnim sumama, umjesto da ručno rješavaš omatanje indeksa.''',
              r'''Kad je odgovor „realan broj” ali je struktura zadatka cjelobrojna, računaj u cijelim brojevima (dvostruka površina) i tek na ispisu pretvori – preciznost $10^{-9}$ na brojevima reda $10^{18}$ inače nije dostižna u <code>double</code>.'''],
@@ -375,20 +299,6 @@ PROBLEMS = [
 ''', r'''
 <p>Rast biraj u smjeru u kojem još ima mjesta (dolje ako $D \lt n$, inače gore; desno ako $R \lt n$, inače lijevo). Kvadrat raste u obje dimenzije za $1$ u svakom koraku, pa nakon $n-1$ koraka pokriva cijelu ploču. Odgovor je uvijek <code>Yes</code>.</p>
 '''],
-    'coach': [
-        (r'''Kad je zadatak „pokrij sve osim jednog polja”, koji je najmanji podslučaj koji je trivijalno riješen i može li se rješenje širiti?''', r'''
-<p>Najmanji riješen slučaj je kvadrat $1 \times 1$ koji se sastoji samo od crnog polja: sva njegova bijela polja (nijedno) pokrivena su. Ako uspijemo dokazati da se svaki riješeni kvadrat $s \times s$ (koji sadrži crno polje) može proširiti na riješeni kvadrat $(s+1) \times (s+1)$ unutar ploče, indukcija daje rješenje za cijelu ploču $n \times n$.</p>
-'''),
-        (r'''Zašto novi red i novi stupac oko kvadrata tvore točno jedan L-oblik?''', r'''
-<p>Dodamo li kvadratu $[U,D] \times [L,R]$ red $r$ (ispod ili iznad) i stupac $c$ (desno ili lijevo), nova polja su $(r, j)$ za $j \in [L, R]$, $(i, c)$ za $i \in [U, D]$ i kutno polje $(r, c)$. To je upravo L-oblik s pregibom u $(r, c)$: jedan krak ide po stupcu $c$ preko starih redaka (duljina $s = D-U+1$), a drugi po retku $r$ preko starih stupaca (duljina $s$). Krakovi su neprazni jer je $s \ge 1$, pa je $h, w \ne 0$ zadovoljeno.</p>
-'''),
-        (r'''Kako osigurati da kvadrat nikad ne „izađe” iz ploče?''', r'''
-<p>Dok je $s \lt n$, kvadrat ne može istodobno dodirivati i gornji i donji rub (imao bi $n$ redaka), pa postoji barem jedan slobodan smjer po redcima; isto za stupce. Biramo dolje ako je $D \lt n$, inače gore; desno ako je $R \lt n$, inače lijevo. Svaki korak povećava $s$ za $1$, pa nakon točno $n-1$ koraka kvadrat je cijela ploča.</p>
-'''),
-        (r'''Zadovoljava li konstrukcija ograničenje na broj oblika $k \le \frac{n^2-1}{3}$?''', r'''
-<p>Koristimo $n-1$ oblika. Svaki L-oblik ima barem $3$ polja, a bijelih polja je $n^2 - 1$, pa svako rješenje ima najviše $\frac{n^2-1}{3}$ oblika – to je i razlog ograničenja. Za $n \ge 2$ je $n - 1 \le \frac{n^2-1}{3}$ jer je $3 \le n+1$; za $n = 1$ ispisujemo $0$ oblika.</p>
-'''),
-    ],
     'tips': [r'''<strong>Induktivno širenje.</strong> U konstruktivnim zadacima na mreži često je najlakše naći „jedan potez koji povećava riješeno područje za jedan red i jedan stupac” nego globalno popločavanje.''',
              r'''Kod L-oblika zapamti da negativan $h$ ili $w$ znači krak prema gore, odnosno ulijevo; provjeri na primjeru iz zadatka kako se predznaci čitaju prije nego što pišeš izlaz.''',
              r'''Za svaki konstruktivni zadatak napiši vlastiti validator (svako polje pokriveno točno jednom, oblici unutar ploče) i vrti ga na svim malim $n$ i svim položajima crnog polja – to je jedini pouzdan test.'''],
@@ -439,23 +349,6 @@ PROBLEMS = [
 ''', r'''
 <p>Zamjenom redoslijeda sumiranja koeficijent uz $\binom{n}{j} S_j$, gdje je $S_j = \sum_{t} \binom{n-1+d-j(t-1)}{n-1}$, postaje jednostavan binomni izraz; $S_j$ za sve $j$ odjednom je zbroj po višekratnicima, tj. Dirichletova sufiksna suma u $O(d \log\log d)$.</p>
 '''],
-    'coach': [
-        (r'''Zašto su svi konačni rasporedi kuglica jednako vjerojatni?''', r'''
-<p>Proces je Pólyina urna: kutija s $s$ kuglica bira se s težinom $s$. Fiksirajmo raspored $(x_1, \dots, x_n)$ i jedan konkretan redoslijed kojim kutije dobivaju svoje nove kuglice. Vjerojatnost tog redoslijeda je $\frac{\prod_k 1\cdot 2\cdots(x_k-1)}{\prod_{i=0}^{d-1}(n+i)} = \frac{\prod_k (x_k-1)!}{\prod_{i=0}^{d-1}(n+i)}$ – nazivnici su ukupni brojevi kuglica po koracima, a brojnici težine odabranih kutija, koji se samo permutiraju ako promijenimo redoslijed. Redoslijeda s istim brojevima je $\frac{d!}{\prod_k (x_k-1)!}$, pa je $P(x) = \frac{d!}{n(n+1)\cdots(n+d-1)} = \binom{n+d-1}{n-1}^{-1}$, neovisno o $x$. Vjerojatnosni zadatak postaje brojanje kompozicija.</p>
-'''),
-        (r'''Kako zbroj $r$ najvećih pretvoriti u brojanje?''', r'''
-<p>Za nenegativne cijele $x_i$: $x_i = \sum_{t \ge 1} [x_i \ge t]$. Zbroj $r$ najvećih je stoga $\sum_{t \ge 1} \min\big(r, \#\{i : x_i \ge t\}\big)$ – na razini $t$ doprinose sve kutije s bar $t$ kuglica, ali najviše $r$ njih (najvećih). Zato je očekivanje $\frac{1}{N}\sum_{t}\sum_{j} \min(r, j) \cdot E(t, j)$, gdje je $E(t,j)$ broj rasporeda s točno $j$ kutija $\ge t$ i $N = \binom{n+d-1}{n-1}$.</p>
-'''),
-        (r'''Kako izbrojiti rasporede s točno $j$ kutija koje imaju bar $t$ kuglica?''', r'''
-<p>Lakše je „zadano $j$ kutija ima $\ge t$”: oduzmemo im po $t - 1$ kuglica i preostaje kompozicija zbroja $n + d - j(t-1)$ na $n$ pozitivnih dijelova: $A_j(t) = \binom{n}{j}\binom{n+d-1-j(t-1)}{n-1}$. Binomna inverzija daje točno-$j$: $E(t,j) = \sum_{i \ge j} (-1)^{i-j}\binom{i}{j} A_i(t)$. Sumiranje po $t$ i $j$ i zamjena redoslijeda daje odgovor oblika $\frac{1}{N}\sum_{i} c_i \binom{n}{i} S_i$, gdje je $S_i = \sum_{t \ge 1}\binom{n-1+d-i(t-1)}{n-1}$ i $c_i = \sum_{j \le i} \min(r,j)(-1)^{i-j}\binom{i}{j}$.</p>
-'''),
-        (r'''Kako se koeficijent $c_i$ pojednostavljuje?''', r'''
-<p>$c_i = \sum_{j=0}^{i} \min(r, j) (-1)^{i-j}\binom{i}{j}$ je $i$-ta konačna razlika niza $\min(r, j)$. Niz je linearan ($=j$) do $r$ pa konstantan; razlike višeg reda linearnog niza su $0$, pa je $c_1 = 1$ i $c_i = 0$ za $2 \le i \le r$. Za $i \gt r$ raspišemo $\min(r,j) = j - \max(0, j - r)$: prvi dio daje $0$, a $\sum_j (j - r)^+ (-1)^{i-j}\binom{i}{j} = (-1)^{i-r}\binom{i-2}{r-1}$ (konačna razlika „odrezanog” linearnog niza; provjera indukcijom ili malim brute forceom). Dakle $c_i \in \{0, \pm\binom{i-2}{r-1}\}$ – bez dodatnih suma.</p>
-'''),
-        (r'''Kako izračunati sve $S_i$ u vremenu bližem $O(d)$?''', r'''
-<p>$S_i = \sum_{t \ge 1} h(i(t-1))$ uz $h(x) = \binom{n-1+d-x}{n-1}$ za $0 \le x \le d$ (izvan toga $0$): $S_i = h(0) + \sum_{m \ge 1,\ im \le d} h(im)$. Zbrojevi po višekratnicima za sve $i$ odjednom su Dirichletova sufiksna suma: za svaki prosti $p$ i $x$ od $\lfloor d/p \rfloor$ prema dolje: $H(x) \mathrel{+}= H(px)$. Nakon prolaza po svim prostima $H(i) = \sum_{m \ge 1} h(im)$, u $O(d \log\log d)$. Vrijednosti $h$ računamo unatrag iz $h(d) = 1$ množenjem s $\frac{n+d-x}{d-x+1}$ uz linearno predizračunate inverze.</p>
-'''),
-    ],
     'tips': [r'''<strong>Prepoznaj Pólyinu urnu.</strong> „Odaberi slučajnu kuglicu i dodaj još jednu iste vrste” daje uniformnu razdiobu nad kompozicijama – time se vjerojatnosni zadatak pretvara u čisto brojanje.''',
              r'''Zbroj $k$ najvećih $= \sum_t \min(k, \#\{x_i \ge t\})$ – rastavljanje po pragovima $t$ zamjenjuje sortiranje brojanjem, a „točno $j$” iz „bar $j$” dobiva se binomnom inverzijom.''',
              r'''Kad ti treba $\sum_m g(im)$ za sve $i$, to je Dirichletova (sufiksna) suma: $O(d \log\log d)$ prolazom po prostim brojevima umjesto harmonijskog $O(d \log d)$; uz $d = 1.5\cdot 10^7$ razlika je osjetna.''',
@@ -512,20 +405,6 @@ PROBLEMS = [
 ''', r'''
 <p>Maski ima najviše $61$. Za svaku zadrži samo bridove čija težina sadrži masku i izgradi komponente povezanosti (DSU). Upit $(u, v)$ je <code>Yes</code> ako su $u$ i $v$ u istoj komponenti za bar jednu masku.</p>
 '''],
-    'coach': [
-        (r'''Kako se uvjet $x \ge V$ za AND-vrijednost puta može svesti na uvjete o pojedinim bitovima?''', r'''
-<p>Za nenegativne cijele brojeve $x \ge V$ vrijedi točno onda kad je $x = V$ ili kad na najvišem bitu $i$ na kojem se razlikuju $x$ ima $1$ a $V$ ima $0$. U drugom slučaju bitovi iznad $i$ su jednaki bitovima $V$, bit $i$ je $1$, a bitovi ispod $i$ mogu biti bilo što. Dakle $x \ge V$ je unija od najviše $61$ „uzoraka”: $x = V$ te, za svaki $i$ s $V_i = 0$, uzorak $M_i = \left(\lfloor V / 2^{i} \rfloor \,|\, 1\right) \cdot 2^{i}$ u smislu „$x$ sadrži sve bitove od $M_i$”.</p>
-'''),
-        (r'''Zašto je „AND puta sadrži masku $M$” ekvivalentno tome da svaki brid na putu sadrži $M$?''', r'''
-<p>AND više brojeva ima bit $j$ postavljen točno onda kad ga imaju svi. Zato $(w_1 \,\&\, \dots \,\&\, w_t) \,\&\, M = M$ vrijedi točno kada $w_k \,\&\, M = M$ za svaki brid $k$. Uvjet o cijelom putu raspao se na uvjet o pojedinim bridovima – to je ključ: možemo jednostavno <em>izbaciti</em> bridove koji ne sadrže $M$ i pitati je li put uopće moguć.</p>
-'''),
-        (r'''Kad je uvjet po bridovima, koja struktura odgovara na $q$ upita povezanosti brzo?''', r'''
-<p>Za fiksnu masku pitanje „postoji li put od $u$ do $v$ koristeći samo dopuštene bridove” je pitanje povezanosti u statičnom grafu: DSU (unija-pronađi) nad dopuštenim bridovima, a zatim je svaki upit $O(1)$ usporedbom predstavnika. S $K \le 61$ maski gradimo $K$ takvih struktura, ukupno $O(K \cdot (n + m))$, i za svaki upit provjerimo $K$ maski.</p>
-'''),
-        (r'''Zašto je dovoljno provjeriti maske neovisno, a ne kombinirati ih?''', r'''
-<p>Put je dobar ako je njegova AND-vrijednost $x$ $\ge V$, a pokazali smo da je to unija slučajeva po masci. Ako postoji dobar put, njegova $x$ upada u bar jedan slučaj $M$, i tada su svi njegovi bridovi u grafu maske $M$, pa DSU za $M$ kaže „povezano”. Obrnuto, ako je $u$–$v$ povezano u grafu maske $M$, bilo koji put u tom grafu ima $x \supseteq M$, a svaki takav $x$ je $\ge V$ (jer se s $V$ podudara na višim bitovima i ima $1$ gdje $V$ ima $0$, ili je jednak $V$ ako je $M = V$). Nema potrebe za kombiniranjem.</p>
-'''),
-    ],
     'tips': [r'''<strong>Usporedba po najvišem različitom bitu.</strong> Uvjet „$f(\text{put}) \ge V$” za bitovne funkcije (AND, OR, XOR) gotovo se uvijek razbija na $O(\log V)$ neovisnih uzoraka „viši bitovi fiksni, bit $i$ zadan, niži slobodni”.''',
              r'''AND je monoton po podskupu bridova: dodavanjem bridova rezultat samo pada. Zato uvjet o cijelom putu postaje uvjet o svakom bridu, a upit povezanosti rješava DSU umjesto pretraživanja po putovima.''',
              r'''Pazi na $V = 2^{60} - 1$ i na slučaj $V = 0$: prvi ima samo masku $x = V$, drugi ima $61$ maski. Koristi <code>unsigned long long</code> i pomak <code>1ULL &lt;&lt; i</code>.'''],
@@ -577,23 +456,6 @@ PROBLEMS = [
 ''', r'''
 <p>Poništi umetanje (pomakni elemente ispod natrag gore, ukloni poziciju $n$) i provjeri koji je $b_n$ konzistentan: za <code>0</code> svi preskočeni moraju biti $\gt v_n$ i roditelj mora biti $\le v_n$; za <code>1</code> obrnuto. Stanje prije umetanja ne ovisi o izboru, pa uvijek biraj <code>0</code> ako je moguće i nastavi s $n-1$.</p>
 '''],
-    'coach': [
-        (r'''Zašto je prirodno rekonstruirati umetanja od posljednjeg prema prvom?''', r'''
-<p>Umetanje $v_i$ mijenja samo pozicije na putu od $i$ do korijena, a sve kasnije operacije dodaju nove pozicije $i+1, \dots, n$. Kad znamo konačni niz i poništimo posljednje umetanje, dobivamo točno niz nakon $n-1$ umetanja – problem se svodi na manji istog oblika. Unaprijed to ne ide, jer ne znamo kako je izgledao niz nakon svakog koraka.</p>
-'''),
-        (r'''Gdje je u konačnom nizu vrijednost $v_n$ i zašto je to jednoznačno?''', r'''
-<p>Umetnuti element počinje na poziciji $n$ i u svakom koraku zamijeni mjesto s roditeljem; stane kad roditelj zadovolji uvjet hrpe ($\le$ za min, $\ge$ za max), što uključuje jednakost. Dakle svi elementi koje je preskočio strogo su različiti od $v_n$ (svi $\gt v_n$ ili svi $\lt v_n$), a on završava na poziciji $p$ na putu $n \to 1$. Pozicije ispod $p$ na putu sad sadrže preskočene elemente ($\ne v_n$), pa je $p$ upravo <em>najdublja</em> pozicija na putu s vrijednošću $v_n$. Ako takve pozicije nema, niz $a$ nije mogao nastati i odgovor je <code>Impossible</code>.</p>
-'''),
-        (r'''Koji uvjeti odlučuju je li umetanje moglo biti min-umetanje ($b_n = 0$) ili max-umetanje ($b_n = 1$)?''', r'''
-<p>Za $b_n = 0$: svaki preskočeni element (na putu strogo ispod $p$) morao je biti $\gt v_n$ (inače bi penjanje stalo ranije), a roditelj pozicije $p$ (ako $p \gt 1$) mora biti $\le v_n$ (inače bi penjanje nastavilo). Za $b_n = 1$ simetrično: preskočeni $\lt v_n$, roditelj $\ge v_n$. Ta su dva skupa uvjeta sve što treba: ako vrijede, simulacija umetanja $v_n$ u poništeni niz zaista daje $a$.</p>
-'''),
-        (r'''Zašto smijemo pohlepno birati $b_n = 0$ kad god je moguće, bez straha da ćemo kasnije zapeti?''', r'''
-<p>Poništavanje umetanja (pomak elemenata ispod $p$ za jedno mjesto gore, uklanjanje pozicije $n$) ne ovisi o tome jesmo li odabrali <code>0</code> ili <code>1</code> – niz nakon $n-1$ umetanja je isti. Dakle izbor $b_n$ ne utječe na izvedivost ostatka. Tražimo leksikografski najmanji $b$, a odlučujemo od zadnjeg indeksa prema prvom; kako je za svaki $i$ skup dopuštenih vrijednosti $b_i$ neovisan o drugim izborima, uzimanje najmanje dopuštene vrijednosti na svakom indeksu daje leksikografski minimum.</p>
-'''),
-        (r'''Kolika je složenost i što je s jednakim vrijednostima $v$?''', r'''
-<p>Put $i \to 1$ ima $O(\log i)$ pozicija; za svaki $i$ radimo prolaz po putu, pa je ukupno $O(n \log n)$. Jednake vrijednosti pokriva pravilo „najdublja pozicija s vrijednošću $v_i$” i stroge nejednakosti za preskočene elemente; roditelj smije biti jednak $v_i$ jer jednakost zaustavlja penjanje.</p>
-'''),
-    ],
     'tips': [r'''<strong>Poništavaj operacije unatrag.</strong> Kad je zadan konačni rezultat niza operacija koje dodaju elemente, posljednja operacija obično je jednoznačno prepoznatljiva i njezino poništavanje vraća manji problem istog oblika.''',
              r'''U hrpi element koji se penje ostavlja trag: preskočeni elementi pomaknuti su za jedno mjesto dolje i svi su strogo na istoj strani od njega. Ta „stroga” svojstva određuju položaj čak i uz duplikate.''',
              r'''Pohlepni leksikografski izbor je siguran čim pokažeš da izbor na jednom indeksu ne mijenja skup mogućnosti na ostalima – provjeri to eksplicitno, ne pretpostavljaj.'''],
@@ -648,20 +510,6 @@ PROBLEMS = [
 ''', r'''
 <p>Ukloni bridove jednog najkraćeg puta (Dijkstra). Zbog stroge nejednakosti trokuta put koristi najviše jedan brid svakog trokuta, pa ostatak ostaje povezan; svi stupnjevi u ostatku su parni osim $(1,1)$ i $(n,n)$, pa Hierholzerov algoritam daje Eulerovu stazu duljine (ukupno $-\ d$).</p>
 '''],
-    'coach': [
-        (r'''Zašto je odgovor ograničen odozgo s (ukupna duljina) $-$ (najkraći put)?''', r'''
-<p>Prebrojimo stupnjeve: unutarnji vrh susjedan je $6$ cesta, vrh na stranici $4$, kut $2$ – svi parni. Staza od $s = (1,1)$ do $t = (n,n)$ koristi u $s$ i $t$ neparan, a u ostalim vrhovima paran broj cesta. Neiskorišteni skup $U$ ima stoga neparan stupanj točno u $s$ i $t$; komponenta od $s$ u grafu $(V, U)$ ima paran broj vrhova neparnog stupnja, pa mora sadržavati i $t$ – dakle $U$ sadrži put $s \to t$ i ukupna duljina u $U$ je $\ge d$, gdje je $d$ duljina najkraćeg puta. Staza dakle ima duljinu $\le \text{total} - d$.</p>
-'''),
-        (r'''Kako postići tu granicu – koje ceste izostaviti?''', r'''
-<p>Izostavimo točno bridove jednog najkraćeg puta $P$ od $s$ do $t$. U grafu $G - P$ stupnjevi su parni osim u $s$ i $t$ (put mijenja paritet samo u krajevima). Ako je $G - P$ povezan (na skupu vrhova sa stupnjem $\gt 0$), Eulerova staza od $s$ do $t$ postoji i koristi sve preostale bridove – duljina točno $\text{total} - d$.</p>
-'''),
-        (r'''Zašto ostatak $G - P$ ostaje povezan?''', r'''
-<p>Zbog <em>stroge</em> nejednakosti trokuta najkraći put nikad ne koristi dvije stranice istog trokuta: zamjena dviju stranica trećom dala bi strogo kraći put. Skup bridova $P$ dakle sadrži najviše jedan brid iz svakog trokuta. Rez u planarnom grafu odgovara ciklusu u dualnom grafu, a takav ciklus ulazi i izlazi iz svake unutarnje trokutaste plohe kroz koju prolazi – treba dva brida istog trokuta. Jedini rezovi koji koriste samo vanjsku plohu i jednu trokutastu jesu izolacije kutnih vrhova (dva rubna brida jednog trokuta), također dva brida istog trokuta. Zato $P$ ne sadrži nijedan rez i $G - P$ je povezan.</p>
-'''),
-        (r'''Kako konstruirati stazu i u kojoj složenosti?''', r'''
-<p>Dijkstra od $s$ na $V = \frac{n(n+1)}{2}$ vrhova i $E = \frac{3n(n-1)}{2}$ bridova daje $d$ i put $P$ preko roditeljskih bridova. Bridove iz $P$ označimo iskorištenima i pokrenemo iterativni Hierholzerov algoritam od $s$ nad preostalim bridovima; jer je $s$ jedan od dva neparna vrha, staza završava u $t$. Ispis ima $E - (|P|) + 1$ vrhova. Složenost $O(E \log V)$ po testu, s $n \le 300$ to je oko $1.4 \cdot 10^5$ bridova.</p>
-'''),
-    ],
     'tips': [r'''<strong>Paritet stupnjeva neiskorištenih bridova</strong> je standardni donji/gornji argument za „najdulja staza” zadatke: kad su svi stupnjevi parni, izostavljeni skup mora povezivati krajeve staze.''',
              r'''Stroga nejednakost trokuta u uvjetima nije ukras – ona osigurava da najkraći put dira svaki trokut najviše jednom, što je ključ za povezanost ostatka.''',
              r'''Hierholzer piši iterativno (eksplicitni stog) i s pokazivačem po listi susjedstva; rekurzija po $10^5$ bridova može prepuniti stog.'''],
@@ -729,23 +577,6 @@ PROBLEMS = [
 ''', r'''
 <p>Paritet broja prijelaza u sufiksu određen je isključivo prvim i posljednjim znakom ($s_i \ne s_n$ daje neparan). Zato fiksiraj posljednji znak (ako je <code>?</code>, probaj oba i uzmi manji rezultat); tada je skup dostižnih vrijednosti točno $\{f, f+2, \dots, g\}$ i pohlepni odabir je ispravan.</p>
 '''],
-    'coach': [
-        (r'''Kako se općenito gradi leksikografski najmanji niz i što nam za to treba znati o ostatku?''', r'''
-<p>Slijeva nadesno na svako mjesto stavimo najmanji znak za koji <em>postoji</em> dovršetak ostatka. Ispravnost je standardna: bilo koje rješenje koje na mjestu $i$ ima veći znak leksikografski je veće od bilo kojeg rješenja s manjim znakom na $i$ uz isti prefiks. Dakle trebamo brzo odgovoriti: „može li sufiks $i..n$, uz $s_i = j$, imati točno $k'$ prijelaza?”, gdje je $k'$ preostali broj prijelaza.</p>
-'''),
-        (r'''Zašto je skup mogućih brojeva prijelaza sufiksa opisan samo minimumom, maksimumom i paritetom?''', r'''
-<p>Broj prijelaza u nizu $s_i \dots s_n$ ima paritet $[s_i \ne s_n]$: svaki prijelaz mijenja znak, pa je znak na kraju jednak početnom točno kad je prijelaza paran broj. Uz fiksne $s_i$ i $s_n$ paritet je fiksan. Nadalje, ako neki popunjeni sufiks ima $t \ge f + 2$ prijelaza (gdje je $f$ minimum), možemo ga „popraviti” tako da broj prijelaza padne za točno $2$: uzmi neki blok <code>?</code>-ova koji doprinosi više nego što mora i promijeni jedan znak na rubu bloka – detaljan argument u detaljnom rješenju. Ponavljanjem dobivamo sve vrijednosti $f, f+2, \dots, g$.</p>
-'''),
-        (r'''Kako izračunati $f_{i,j}$ i $g_{i,j}$ za sve $i$ odjednom?''', r'''
-<p>DP zdesna: $f_{n,j} = 0$ ako je $s_n$ kompatibilan s $j$, inače $\infty$; $f_{i,j} = \min_{t} \big(f_{i+1,t} + [j \ne t]\big)$ po dopuštenim $t$, i analogno $g$ s maksimumom. To je $O(n)$ i daje za svaki $i$ i svaki izbor znaka najmanji i najveći broj prijelaza sufiksa.</p>
-'''),
-        (r'''Zašto posljednji znak fiksiramo unaprijed i što ako je <code>?</code>?''', r'''
-<p>Tvrdnja o dostižnosti $\{f, f+2, \dots, g\}$ vrijedi uz fiksan $s_n$; ako je $s_n$ slobodan, skup dostižnih vrijednosti je unija dvaju takvih skupova različitih pariteta i pohlepni test s intervalom i paritetom više ne bi bio točan. Zato ako je $s_n = $ <code>?</code>, riješimo zadatak dvaput (sa $s_n = 0$ i $s_n = 1$) i ispišemo leksikografski manji od dobivenih rezultata – to je i dalje $O(n)$.</p>
-'''),
-        (r'''Kako izgleda pohlepni korak i zašto je $O(1)$?''', r'''
-<p>Na mjestu $i$, uz prethodni znak $p$, probamo $j = 0$ pa $j = 1$ (samo ako je kompatibilan sa $s_i$): preostali broj prijelaza za sufiks je $k' = k - [p \ne j]$, a uvjet je $f_{i,j} \le k' \le g_{i,j}$ i $k' \equiv f_{i,j} \pmod 2$. Prvi $j$ koji prolazi stavimo i nastavimo s $k := k'$. Ako nijedan ne prolazi (moguće samo na prvom mjestu), odgovor je <code>Impossible</code>.</p>
-'''),
-    ],
     'tips': [r'''<strong>Pohlepno + „može li se ostatak dovršiti?”</strong> Leksikografski najmanji objekt gotovo uvijek se gradi slijeva uz DP koji za svaki sufiks opisuje skup dostižnih stanja – ovdje je taj skup interval s paritetom.''',
              r'''Kad skup dostižnih vrijednosti opisuješ kao interval, uvijek provjeri postoje li „rupe”; tipično ih uklanja argument pariteta (kao ovdje) ili argument „mogu smanjiti za $1$”.''',
              r'''Ako neki rubni parametar (posljednji znak) kvari lijepo svojstvo, fiksiraj ga i pokreni algoritam za svaku vrijednost – konstanta $2$ je jeftina, a dokaz postaje čist.'''],
@@ -795,23 +626,6 @@ $$f_{n,j} = \begin{cases}0 & \mathrm{ok}(n,j)\\ \infty & \text{inače}\end{cases
 ''', r'''
 <p>Nizove ne treba graditi eksplicitno: rangiraj vrhove po dubinama odozdo. Vektor vrha je $[0$ ako je ključan$]$ + sortirani rangovi djece; vektore uspoređuj leksikografski uz pravilo „pravi prefiks je veći”. Djeca sortirana po (rang, indeks) dobivaju $a, b, c, \dots$</p>
 '''],
-    'coach': [
-        (r'''Kako izgleda sortirani niz ključnih stringova podstabla i što o njemu odlučuje označavanje bridova?''', r'''
-<p>Neka je $\mathrm{seq}(x)$ sortirani niz stringova ključnih vrhova u podstablu $x$, bez zajedničkog prefiksa $s(x)$. Stringovi koji počinju manjim slovom su manji, pa je $$\mathrm{seq}(x) = [\varepsilon \text{ ako je } x \text{ ključan}] \;\Vert\; \big(\ell_1 + \mathrm{seq}(c_1)\big) \;\Vert\; \big(\ell_2 + \mathrm{seq}(c_2)\big) \;\Vert\; \dots$$ gdje su $c_1, c_2, \dots$ djeca poredana po slovima $\ell_1 \lt \ell_2 \lt \dots$ i „$\ell + \mathrm{seq}$” znači dodavanje slova ispred svakog stringa. Konkretna slova nisu bitna (uvijek ćemo koristiti $a, b, c, \dots$ redom radi minimalnog ispisa) – bitan je samo <em>redoslijed</em> djece. $B = \mathrm{seq}(\text{korijen})$.</p>
-'''),
-        (r'''Kako usporediti dva moguća redoslijeda djece i zašto se dobiva pravilo „pravi prefiks je veći”?''', r'''
-<p>Uzmimo dvoje djece $u, v$ i usporedimo $[a + \mathrm{seq}(u)] \Vert [b + \mathrm{seq}(v)]$ s $[a + \mathrm{seq}(v)] \Vert [b + \mathrm{seq}(u)]$ element po element. Dok su $\mathrm{seq}(u)$ i $\mathrm{seq}(v)$ jednaki, elementi su jednaki. Ako se razlikuju na nekom mjestu, pobjeđuje onaj s manjim stringom – dakle manji niz ide prvi. Ako je $\mathrm{seq}(u)$ pravi prefiks od $\mathrm{seq}(v)$, na mjestu $|\mathrm{seq}(u)|$ prvi redoslijed ima string koji počinje s $b$, a drugi string koji počinje s $a$ – drugi je manji, pa <em>dulji</em> niz $v$ ide prvi. To je poredak $\prec$ na nizovima: leksikografski, ali pravi prefiks je veći. Argument se doslovno prenosi na više djece (usporedba susjednih).</p>
-'''),
-        (r'''Zašto je dovoljno da svaki vrh neovisno minimizira svoj $\mathrm{seq}$ u poretku $\prec$?''', r'''
-<p>$\mathrm{seq}(x)$ je monoton u $\mathrm{seq}(c_i)$ s obzirom na $\prec$: ako $\mathrm{seq}(c_i)$ postane $\prec$-manji, blok $\ell_i + \mathrm{seq}(c_i)$ postane manji na prvom mjestu razlike (ili, ako je stari bio pravi prefiks novog, novi na tom mjestu ima string s $\ell_i$ umjesto $\ell_{i+1}$ – opet manji). Zato je optimalno najprije minimizirati nizove djece, a onda ih poredati po $\prec$. Na korijenu je $\prec$-minimum ujedno i običan leksikografski minimum, jer je konačni $B$ jednoznačno određen redoslijedom i samo taj redoslijed biramo.</p>
-'''),
-        (r'''Kako usporedbe nizova provesti efikasno, bez eksplicitnih stringova?''', r'''
-<p>Rangiramo vrhove po dubini, od najdublje razine. Vektor vrha: $[0]$ ako je ključan, zatim rangovi djece sortirani uzlazno (rangovi iz prethodne, dublje razine; $0$ je manji od svakog ranga, kao što je $\varepsilon$ manji od svakog stringa). Dva vrha iste razine uspoređujemo po vektorima uz pravilo „pravi prefiks je veći”; vrhovi s jednakim vektorima dobivaju isti rang. To je vjerna usporedba $\mathrm{seq}$-ova: blokovi se poklapaju redom, a unutar bloka slovo je isto pa odlučuje $\mathrm{seq}$ djeteta – tj. njegov rang. Zbroj duljina vektora je $O(n)$, sortiranje po razinama daje $O(n \log n)$.</p>
-'''),
-        (r'''Kako iz rangova dobiti leksikografski najmanji ispis $c_1 \dots c_n$?''', r'''
-<p>Za svaki vrh sortiramo djecu po (rang, indeks) i dodjeljujemo $a, b, c, \dots$ Rang određuje redoslijed koji minimizira $B$; djeca s jednakim rangom imaju jednake nizove, pa je njihov međusobni redoslijed za $B$ nevažan, a manjem indeksu dajemo manje slovo jer je izlazni string indeksiran vrhovima. Odluke u različitim vrhovima su neovisne.</p>
-'''),
-    ],
     'tips': [r'''<strong>Slova su samo redoslijed.</strong> U zadacima s označavanjem bridova trie-a slovima uvijek prvo shvati da je izbor slova ekvivalentan permutaciji djece; minimalna slova $a, b, c, \dots$ dobivaju se automatski.''',
              r'''Kad se uspoređuju „konkatenacije blokova”, pravilo za prefiks može biti obrnuto od uobičajenog – provjeri na primjeru što slijedi iza kraćeg bloka.''',
              r'''Rangiranje podstabala po razinama (kao kod kanonskih oblika stabala / AHU algoritma) zamjenjuje usporedbu nizova usporedbom kratkih vektora cijelih brojeva; ukupna veličina vektora je $O(n)$.'''],
