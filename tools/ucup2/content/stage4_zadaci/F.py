@@ -181,5 +181,5 @@ PROBLEM = {
 <li>Čest previd je zaboraviti da se $g(u)$ ne smije koristiti za pretka u kojeg se ulazi lakim bridom (tada bi se pogrešno uključilo podstablo iz kojeg dolazimo, a izostavilo teško), kao i zaboraviti zbrajanje na $T_2$ unutar podstabla od $y$.</li>
 </ul>
 ''',
-    'verified': r'''uzorci 3/3; 300 slučajnih malih testova ($n \le 9$, $q \le 8$, šest oblika stabla, težine iz malih raspona radi izjednačenja ili do $10^9$) protiv brute forcea koji za svaku informaciju doslovno mijenja podstablo i računa sve udaljenosti; veliki testovi s $n = q = 2 \cdot 10^5$ i težinama do $10^9$ (potpuno binarno stablo, binarno stablo s razvučenim bridovima, put, slučajno, duboko i zvjezdasto stablo): najviše 1.69 s uz ograničenje od 7 s.''',
+    'verified': r'''uzorci 3/3; 300 slučajnih malih testova ($n \le 9$, $q \le 8$, šest oblika stabla, težine iz malih raspona radi izjednačenja ili do $10^9$) protiv brute forcea koji za svaku informaciju doslovno mijenja podstablo i računa sve udaljenosti; veliki testovi s $n = q = 2 \cdot 10^5$ i težinama do $10^9$ (potpuno binarno stablo, binarno stablo s razvučenim bridovima, put, slučajno, duboko i zvjezdasto stablo): svi ispod 2 s uz ograničenje od 7 s.''',
 }
