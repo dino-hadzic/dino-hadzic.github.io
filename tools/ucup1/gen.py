@@ -35,6 +35,7 @@ MATHJAX = (
     '    <!-- UKLJUČIVANJE LATEX-A (MATHJAX) -->\n'
     f'    <script src="{ROOT}assets/js/asset-errors.js"></script>\n'
     f'    <script src="{ROOT}assets/js/mathjax-config.js"></script>\n'
+    f'    <script src="{ROOT}assets/js/matematika.js"></script>\n'
     '    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" '
     'integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"\n'
     '        onerror="reportAssetError(\'MathJax\', \'Matematički izrazi ostat će prikazani kao izvorni LaTeX kod.\')"></script>\n'
